@@ -152,11 +152,17 @@ export function CollegeBrochures({
         )}
       </div>
 
+      {canManage && (
+        <p className="px-5 pt-2.5 text-xs text-muted-foreground">
+          Accepted formats: <span className="font-medium">PDF, JPG, PNG or DOCX</span> · up to <span className="font-medium">20&nbsp;MB</span> each.
+        </p>
+      )}
+
       {loading ? (
         <div className="py-8 text-center"><Loader2 className="w-5 h-5 animate-spin mx-auto text-muted-foreground" /></div>
       ) : brochures.length === 0 ? (
         <p className="px-5 py-8 text-sm text-muted-foreground text-center">
-          No brochures {canManage ? "yet. Use “Add brochure” to upload a PDF or image." : "available."}
+          No brochures {canManage ? "yet. Use “Add brochure” to upload a PDF, image or Word file." : "available."}
         </p>
       ) : (
         <ul className="divide-y">

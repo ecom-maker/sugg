@@ -1,4 +1,4 @@
-import { createAdminClient } from "@/lib/supabase/server";
+import { createServiceClient } from "@/lib/supabase/service";
 
 // College documents (brochures, prospectus, etc.) live in the private "documents"
 // bucket and are served through short-lived signed URLs — mirrors student-storage.
@@ -31,7 +31,7 @@ export async function uploadCollegeDocument(
   file: Buffer,
   mimeType: string
 ): Promise<{ path: string } | { error: string }> {
-  const supabase = await createAdminClient();
+  const supabase = createServiceClient();
   const { error } = await supabase.storage.from(BUCKET).upload(path, file, {
     contentType: mimeType,
     upsert: false,
@@ -41,13 +41,13 @@ export async function uploadCollegeDocument(
 }
 
 export async function getSignedCollegeDocumentUrl(path: string, expiresIn = 300): Promise<string | null> {
-  const supabase = await createAdminClient();
+  const supabase = createServiceClient();
   const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(path, expiresIn);
   if (error || !data?.signedUrl) return null;
   return data.signedUrl;
 }
 
 export async function deleteCollegeDocumentFile(path: string): Promise<void> {
-  const supabase = await createAdminClient();
+  const supabase = createServiceClient();
   await supabase.storage.from(BUCKET).remove([path]);
 }
