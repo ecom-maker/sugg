@@ -42,6 +42,9 @@ const FIELD_LABELS: Record<string, string> = {
   // Terms acceptance
   acceptedBy: "Accepted By",
   termsVersion: "Version",
+  // Brochures
+  brochure: "Brochure",
+  file: "File",
 };
 
 function titleFor(action: string, courseName?: unknown): string {
@@ -49,6 +52,10 @@ function titleFor(action: string, courseName?: unknown): string {
   if (action === "COURSE_UPDATED") return courseName ? `Course updated — ${courseName}` : "Course updated";
   if (action === "TERMS_ACCEPTED") return "Terms & Conditions accepted";
   if (action === "UNIVERSITY_LINKED_TO_COLLEGE") return "University linked";
+  if (action === "COLLEGE_BROCHURE_ADDED") return "Brochure added";
+  if (action === "COLLEGE_BROCHURE_RENAMED") return "Brochure renamed";
+  if (action === "COLLEGE_BROCHURE_REPLACED") return "Brochure file replaced";
+  if (action === "COLLEGE_BROCHURE_REMOVED") return "Brochure removed";
   const m = action.match(/^COLLEGE_(APPROVED|REJECTED|SUSPENDED|ARCHIVED|PENDING)$/);
   if (m) {
     const s = m[1];

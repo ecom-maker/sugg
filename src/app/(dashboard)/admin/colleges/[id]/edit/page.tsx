@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { ArrowLeft, BookOpen } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { CollegeProfileForm } from "@/components/college/profile-form";
+import { CollegeBrochures } from "@/components/college/college-brochures";
 import { CollegeResetPassword } from "@/components/college/college-reset-password";
 
 export const metadata: Metadata = { title: "Edit College" };
@@ -49,6 +50,9 @@ export default async function AdminCollegeEditPage({ params }: { params: Promise
         <p className="text-muted-foreground text-sm mt-1">Update {college.name}&apos;s details.</p>
       </div>
       <CollegeProfileForm college={college} />
+
+      {/* Brochures */}
+      <CollegeBrochures collegeId={college.id} canManage />
 
       {/* Courses offered */}
       <div className="rounded-lg border bg-card overflow-hidden">

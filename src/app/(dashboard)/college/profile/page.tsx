@@ -3,6 +3,7 @@ import { FileText, ExternalLink, CheckCircle2 } from "lucide-react";
 import { requireRole } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { CollegeProfileForm } from "@/components/college/profile-form";
+import { CollegeBrochures } from "@/components/college/college-brochures";
 
 export const metadata: Metadata = { title: "College Profile" };
 
@@ -41,6 +42,9 @@ export default async function CollegeProfilePage() {
         <p className="text-muted-foreground text-sm mt-1">Manage your institution&apos;s public profile</p>
       </div>
       <CollegeProfileForm college={college} />
+
+      {/* Brochures */}
+      {college && <CollegeBrochures collegeId={college.id} canManage />}
 
       {/* Terms & Conditions */}
       <div className="rounded-lg border bg-card p-5 space-y-3">

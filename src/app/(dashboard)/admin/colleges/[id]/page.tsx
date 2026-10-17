@@ -6,6 +6,7 @@ import { Building2, CheckCircle, XCircle, Mail, Phone, Globe, MapPin, User, Book
 import Link from "next/link";
 import { CollegeApprovalActions } from "@/components/college/approval-actions";
 import { CollegeChangeHistory } from "@/components/college/change-history";
+import { CollegeBrochures } from "@/components/college/college-brochures";
 
 export const metadata: Metadata = { title: "College Details" };
 
@@ -261,6 +262,9 @@ export default async function AdminCollegeDetailPage({ params }: { params: Promi
           </div>
         </div>
       )}
+
+      {/* Brochures */}
+      <CollegeBrochures collegeId={college.id} canManage />
 
       {/* Change history */}
       <CollegeChangeHistory entries={history} />
