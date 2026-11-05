@@ -51,7 +51,7 @@ export default function LoginPage() {
         <div className="relative z-10">
           <div className="grid grid-cols-3 gap-6">
             {[
-              { value: "500+", label: "Colleges" },
+              { value: "531", label: "Colleges" },
               { value: "50K+", label: "Students" },
               { value: "₹2Cr+", label: "Commission Paid" },
             ].map((stat) => (
