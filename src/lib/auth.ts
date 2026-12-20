@@ -1,21 +1,28 @@
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
 import type { AuthUser, UserRole } from "@/types";
 import { capabilitiesAllow, type Capability } from "@/lib/capabilities";
 
-export async function getAuthUser(): Promise<AuthUser | null> {
+// Memoized per request: the dashboard layout and the page both call
+// requireAuth()/requireRole(), which used to repeat the Supabase Auth round trip
+// and the users lookup each time. React cache() collapses them into one.
+export const getAuthUser = cache(async (): Promise<AuthUser | null> => {
   const supabase = await createClient();
 
-  const {
-    data: { user },
-    error,
-  } = await supabase.auth.getUser();
+  // getClaims() verifies the JWT locally (cached JWKS) when the project uses
+  // asymmetric signing keys, avoiding a network call to Supabase Auth. On
+  // projects with a shared secret it falls back to a server check, so behavior
+  // is the same either way. Account deactivation is still enforced below via
+  // users.is_active on every request.
+  const { data, error } = await supabase.auth.getClaims();
+  const supabaseId = data?.claims?.sub;
 
-  if (error || !user) return null;
+  if (error || !supabaseId) return null;
 
   const dbUser = await prisma.user.findUnique({
-    where: { supabaseId: user.id },
+    where: { supabaseId },
     select: {
       id: true,
       supabaseId: true,
@@ -32,7 +39,7 @@ export async function getAuthUser(): Promise<AuthUser | null> {
   if (!dbUser || !dbUser.isActive) return null;
 
   return dbUser as AuthUser;
-}
+});
 
 /** True if the user has been granted the given capability. */
 export function hasCapability(user: AuthUser, capability: Capability): boolean {

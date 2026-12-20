@@ -63,9 +63,12 @@ export async function proxy(request: NextRequest) {
     }
   );
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // getClaims() validates the session JWT locally when the project uses
+  // asymmetric signing keys (no round trip to Supabase Auth on every request),
+  // and falls back to a server check otherwise. It also refreshes expired
+  // sessions, like getUser() did.
+  const { data: claimsData } = await supabase.auth.getClaims();
+  const user = claimsData?.claims?.sub ? { id: claimsData.claims.sub } : null;
 
   const { pathname } = request.nextUrl;
 
