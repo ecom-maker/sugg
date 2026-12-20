@@ -183,7 +183,7 @@ src/
 30+ tables covering:
 
 - **Identity**: `users`, `roles`, `permissions`, `audit_logs`
-- **Students & Leads**: `students`, `leads`, `lead_notes`, `lead_followups`
+- **Students & Leads**: `admission_students` (not `students`, which belongs to the chatbot when the Supabase project is shared; run `prisma/migrations/add_admission_students_table.sql` first), `leads`, `lead_notes`, `lead_followups`
 - **Communication**: `whatsapp_messages`, `calls`, `tasks`, `notifications`
 - **Colleges**: `colleges`, `courses`, `scholarships`, `hostels`, `documents`, `galleries`, `social_links`, `google_reviews`
 - **Applications**: `applications`, `application_status_history`

@@ -33,14 +33,14 @@ CREATE UNIQUE INDEX IF NOT EXISTS "agency_branches_branch_code_key" ON "agency_b
 CREATE UNIQUE INDEX IF NOT EXISTS "agency_branches_manager_id_key" ON "agency_branches"("manager_id") WHERE "manager_id" IS NOT NULL;
 
 ALTER TABLE "agency_users" ADD COLUMN IF NOT EXISTS "branch_id" TEXT;
-ALTER TABLE "students" ADD COLUMN IF NOT EXISTS "agency_id" TEXT;
-ALTER TABLE "students" ADD COLUMN IF NOT EXISTS "branch_id" TEXT;
-ALTER TABLE "students" ADD COLUMN IF NOT EXISTS "country_id" TEXT;
-ALTER TABLE "students" ADD COLUMN IF NOT EXISTS "state_id" TEXT;
-ALTER TABLE "students" ADD COLUMN IF NOT EXISTS "district_id" TEXT;
-ALTER TABLE "students" ADD COLUMN IF NOT EXISTS "mobile_number_normalized" TEXT;
-ALTER TABLE "students" ADD COLUMN IF NOT EXISTS "is_anonymized" BOOLEAN NOT NULL DEFAULT false;
-ALTER TABLE "students" ADD COLUMN IF NOT EXISTS "merged_into_id" TEXT;
+ALTER TABLE "admission_students" ADD COLUMN IF NOT EXISTS "agency_id" TEXT;
+ALTER TABLE "admission_students" ADD COLUMN IF NOT EXISTS "branch_id" TEXT;
+ALTER TABLE "admission_students" ADD COLUMN IF NOT EXISTS "country_id" TEXT;
+ALTER TABLE "admission_students" ADD COLUMN IF NOT EXISTS "state_id" TEXT;
+ALTER TABLE "admission_students" ADD COLUMN IF NOT EXISTS "district_id" TEXT;
+ALTER TABLE "admission_students" ADD COLUMN IF NOT EXISTS "mobile_number_normalized" TEXT;
+ALTER TABLE "admission_students" ADD COLUMN IF NOT EXISTS "is_anonymized" BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE "admission_students" ADD COLUMN IF NOT EXISTS "merged_into_id" TEXT;
 ALTER TABLE "leads" ADD COLUMN IF NOT EXISTS "branch_id" TEXT;
 ALTER TABLE "leads" ADD COLUMN IF NOT EXISTS "is_current" BOOLEAN NOT NULL DEFAULT true;
 ALTER TABLE "applications" ADD COLUMN IF NOT EXISTS "branch_id" TEXT;

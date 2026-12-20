@@ -55,17 +55,17 @@ ALTER TYPE "NotificationType" ADD VALUE IF NOT EXISTS 'STUDENT_ANONYMIZED';
 ALTER TABLE "leads" DROP CONSTRAINT IF EXISTS "leads_student_id_key";
 ALTER TABLE "leads" ADD COLUMN IF NOT EXISTS "is_current" BOOLEAN NOT NULL DEFAULT true;
 CREATE INDEX IF NOT EXISTS "leads_student_id_is_current_idx" ON "leads"("student_id", "is_current");
-ALTER TABLE "students" ADD COLUMN IF NOT EXISTS "mobile_number_normalized" TEXT;
-ALTER TABLE "students" ADD COLUMN IF NOT EXISTS "is_anonymized" BOOLEAN NOT NULL DEFAULT false;
-ALTER TABLE "students" ADD COLUMN IF NOT EXISTS "merged_into_id" TEXT;
+ALTER TABLE "admission_students" ADD COLUMN IF NOT EXISTS "mobile_number_normalized" TEXT;
+ALTER TABLE "admission_students" ADD COLUMN IF NOT EXISTS "is_anonymized" BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE "admission_students" ADD COLUMN IF NOT EXISTS "merged_into_id" TEXT;
 
 DO $$ BEGIN
-  ALTER TABLE "students" ADD CONSTRAINT "students_merged_into_id_fkey"
-    FOREIGN KEY ("merged_into_id") REFERENCES "students"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+  ALTER TABLE "admission_students" ADD CONSTRAINT "admission_students_merged_into_id_fkey"
+    FOREIGN KEY ("merged_into_id") REFERENCES "admission_students"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- 3. Backfill mobile_number_normalized (E.164 without +)
-UPDATE "students"
+UPDATE "admission_students"
 SET "mobile_number_normalized" = CASE
   WHEN LENGTH(REGEXP_REPLACE(mobile, '[^0-9]', '', 'g')) = 10
     THEN '91' || REGEXP_REPLACE(mobile, '[^0-9]', '', 'g')
@@ -74,7 +74,7 @@ END
 WHERE "mobile_number_normalized" IS NULL;
 
 -- Note: unique constraint on mobile_number_normalized added after collision resolution
--- CREATE UNIQUE INDEX students_mobile_normalized_unique ON students(mobile_number_normalized) WHERE mobile_number_normalized IS NOT NULL;
+-- CREATE UNIQUE INDEX admission_students_mobile_normalized_unique ON admission_students(mobile_number_normalized) WHERE mobile_number_normalized IS NOT NULL;
 
 -- 4. student_documents
 CREATE TABLE IF NOT EXISTS "student_documents" (
@@ -94,7 +94,7 @@ CREATE TABLE IF NOT EXISTS "student_documents" (
   "created_at"          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   "updated_at"          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   CONSTRAINT "student_documents_pkey" PRIMARY KEY ("id"),
-  CONSTRAINT "student_documents_student_id_fkey" FOREIGN KEY ("student_id") REFERENCES "students"("id") ON DELETE CASCADE,
+  CONSTRAINT "student_documents_student_id_fkey" FOREIGN KEY ("student_id") REFERENCES "admission_students"("id") ON DELETE CASCADE,
   CONSTRAINT "student_documents_verified_by_id_fkey" FOREIGN KEY ("verified_by_id") REFERENCES "users"("id") ON DELETE SET NULL,
   CONSTRAINT "student_documents_uploaded_by_id_fkey" FOREIGN KEY ("uploaded_by_id") REFERENCES "users"("id") ON DELETE CASCADE
 );
@@ -117,7 +117,7 @@ CREATE TABLE IF NOT EXISTS "student_education_history" (
   "created_at"           TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   "updated_at"           TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   CONSTRAINT "student_education_history_pkey" PRIMARY KEY ("id"),
-  CONSTRAINT "student_education_history_student_id_fkey" FOREIGN KEY ("student_id") REFERENCES "students"("id") ON DELETE CASCADE,
+  CONSTRAINT "student_education_history_student_id_fkey" FOREIGN KEY ("student_id") REFERENCES "admission_students"("id") ON DELETE CASCADE,
   CONSTRAINT "student_education_history_country_id_fkey" FOREIGN KEY ("country_id") REFERENCES "countries"("id") ON DELETE SET NULL
 );
 
@@ -134,7 +134,7 @@ CREATE TABLE IF NOT EXISTS "student_test_scores" (
   "created_at"      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   "updated_at"      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   CONSTRAINT "student_test_scores_pkey" PRIMARY KEY ("id"),
-  CONSTRAINT "student_test_scores_student_id_fkey" FOREIGN KEY ("student_id") REFERENCES "students"("id") ON DELETE CASCADE,
+  CONSTRAINT "student_test_scores_student_id_fkey" FOREIGN KEY ("student_id") REFERENCES "admission_students"("id") ON DELETE CASCADE,
   CONSTRAINT "student_test_scores_document_id_fkey" FOREIGN KEY ("document_id") REFERENCES "student_documents"("id") ON DELETE SET NULL
 );
 
@@ -152,7 +152,7 @@ CREATE TABLE IF NOT EXISTS "student_shortlists" (
   "created_at"        TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   "updated_at"        TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   CONSTRAINT "student_shortlists_pkey" PRIMARY KEY ("id"),
-  CONSTRAINT "student_shortlists_student_id_fkey" FOREIGN KEY ("student_id") REFERENCES "students"("id") ON DELETE CASCADE,
+  CONSTRAINT "student_shortlists_student_id_fkey" FOREIGN KEY ("student_id") REFERENCES "admission_students"("id") ON DELETE CASCADE,
   CONSTRAINT "student_shortlists_course_id_fkey" FOREIGN KEY ("course_id") REFERENCES "courses"("id") ON DELETE CASCADE,
   CONSTRAINT "student_shortlists_college_id_fkey" FOREIGN KEY ("college_id") REFERENCES "colleges"("id") ON DELETE CASCADE,
   CONSTRAINT "student_shortlists_shortlisted_by_id_fkey" FOREIGN KEY ("shortlisted_by_id") REFERENCES "users"("id") ON DELETE CASCADE,
@@ -172,7 +172,7 @@ CREATE TABLE IF NOT EXISTS "student_consents" (
   "captured_at"          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   "withdrawn_at"         TIMESTAMPTZ,
   CONSTRAINT "student_consents_pkey" PRIMARY KEY ("id"),
-  CONSTRAINT "student_consents_student_id_fkey" FOREIGN KEY ("student_id") REFERENCES "students"("id") ON DELETE CASCADE,
+  CONSTRAINT "student_consents_student_id_fkey" FOREIGN KEY ("student_id") REFERENCES "admission_students"("id") ON DELETE CASCADE,
   CONSTRAINT "student_consents_captured_by_id_fkey" FOREIGN KEY ("captured_by_id") REFERENCES "users"("id") ON DELETE SET NULL,
   CONSTRAINT "student_consents_student_id_consent_type_key" UNIQUE ("student_id", "consent_type")
 );
@@ -188,8 +188,8 @@ CREATE TABLE IF NOT EXISTS "student_duplicate_flags" (
   "reviewed_at"    TIMESTAMPTZ,
   "created_at"     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   CONSTRAINT "student_duplicate_flags_pkey" PRIMARY KEY ("id"),
-  CONSTRAINT "student_duplicate_flags_student_a_id_fkey" FOREIGN KEY ("student_a_id") REFERENCES "students"("id") ON DELETE CASCADE,
-  CONSTRAINT "student_duplicate_flags_student_b_id_fkey" FOREIGN KEY ("student_b_id") REFERENCES "students"("id") ON DELETE CASCADE,
+  CONSTRAINT "student_duplicate_flags_student_a_id_fkey" FOREIGN KEY ("student_a_id") REFERENCES "admission_students"("id") ON DELETE CASCADE,
+  CONSTRAINT "student_duplicate_flags_student_b_id_fkey" FOREIGN KEY ("student_b_id") REFERENCES "admission_students"("id") ON DELETE CASCADE,
   CONSTRAINT "student_duplicate_flags_reviewed_by_id_fkey" FOREIGN KEY ("reviewed_by_id") REFERENCES "users"("id") ON DELETE SET NULL,
   CONSTRAINT "student_duplicate_flags_student_a_id_student_b_id_key" UNIQUE ("student_a_id", "student_b_id")
 );
@@ -197,8 +197,8 @@ CREATE TABLE IF NOT EXISTS "student_duplicate_flags" (
 -- Flag mobile collisions for manual review
 INSERT INTO "student_duplicate_flags" ("id", "student_a_id", "student_b_id", "reason", "status", "created_at")
 SELECT gen_random_uuid()::text, s1.id, s2.id, 'MOBILE_COLLISION', 'PENDING', NOW()
-FROM "students" s1
-JOIN "students" s2 ON s1."mobile_number_normalized" = s2."mobile_number_normalized" AND s1.id < s2.id
+FROM "admission_students" s1
+JOIN "admission_students" s2 ON s1."mobile_number_normalized" = s2."mobile_number_normalized" AND s1.id < s2.id
 WHERE s1."mobile_number_normalized" IS NOT NULL
 ON CONFLICT DO NOTHING;
 
@@ -223,7 +223,7 @@ SELECT
   'ACTIVE'::"EducationRecordStatus",
   NOW(),
   NOW()
-FROM "students" s
+FROM "admission_students" s
 WHERE (s.education_level IS NOT NULL OR s.qualification IS NOT NULL)
   AND NOT EXISTS (
     SELECT 1 FROM "student_education_history" eh WHERE eh.student_id = s.id AND eh.migrated_from_legacy = true

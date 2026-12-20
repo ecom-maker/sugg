@@ -5,6 +5,6 @@
 -- Run via `prisma db execute --url "$DIRECT_URL"`.
 -- ============================================================
 
-ALTER TABLE "students" ADD COLUMN IF NOT EXISTS "budget_min" DECIMAL(12,2);
+ALTER TABLE "admission_students" ADD COLUMN IF NOT EXISTS "budget_min" DECIMAL(12,2);
 
 -- Done.

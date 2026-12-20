@@ -87,14 +87,14 @@ ALTER TABLE "agency_users"
   ADD CONSTRAINT "agency_users_branch_id_fkey" FOREIGN KEY ("branch_id") REFERENCES "agency_branches"("id") ON DELETE SET NULL;
 
 -- 9. Update students table
-ALTER TABLE "students"
+ALTER TABLE "admission_students"
   ADD COLUMN IF NOT EXISTS "agency_id" TEXT,
   ADD COLUMN IF NOT EXISTS "branch_id" TEXT;
 
-ALTER TABLE "students"
-  ADD CONSTRAINT IF NOT EXISTS "students_agency_id_fkey" FOREIGN KEY ("agency_id") REFERENCES "agencies"("id") ON DELETE SET NULL;
-ALTER TABLE "students"
-  ADD CONSTRAINT IF NOT EXISTS "students_branch_id_fkey" FOREIGN KEY ("branch_id") REFERENCES "agency_branches"("id") ON DELETE SET NULL;
+ALTER TABLE "admission_students"
+  ADD CONSTRAINT IF NOT EXISTS "admission_students_agency_id_fkey" FOREIGN KEY ("agency_id") REFERENCES "agencies"("id") ON DELETE SET NULL;
+ALTER TABLE "admission_students"
+  ADD CONSTRAINT IF NOT EXISTS "admission_students_branch_id_fkey" FOREIGN KEY ("branch_id") REFERENCES "agency_branches"("id") ON DELETE SET NULL;
 
 -- 10. Update leads table
 ALTER TABLE "leads"
@@ -130,8 +130,8 @@ ALTER TABLE "commission_payouts"
 -- 14. Create indexes for performance
 CREATE INDEX IF NOT EXISTS "idx_agency_branches_agency_id" ON "agency_branches"("agency_id");
 CREATE INDEX IF NOT EXISTS "idx_agency_users_branch_id" ON "agency_users"("branch_id");
-CREATE INDEX IF NOT EXISTS "idx_students_agency_id" ON "students"("agency_id");
-CREATE INDEX IF NOT EXISTS "idx_students_branch_id" ON "students"("branch_id");
+CREATE INDEX IF NOT EXISTS "idx_admission_students_agency_id" ON "admission_students"("agency_id");
+CREATE INDEX IF NOT EXISTS "idx_admission_students_branch_id" ON "admission_students"("branch_id");
 CREATE INDEX IF NOT EXISTS "idx_leads_branch_id" ON "leads"("branch_id");
 CREATE INDEX IF NOT EXISTS "idx_applications_branch_id" ON "applications"("branch_id");
 CREATE INDEX IF NOT EXISTS "idx_commission_transactions_branch_id" ON "commission_transactions"("branch_id");

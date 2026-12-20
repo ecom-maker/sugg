@@ -93,7 +93,7 @@ ALTER TABLE "colleges"
   ADD COLUMN IF NOT EXISTS "state_id"    TEXT,
   ADD COLUMN IF NOT EXISTS "district_id" TEXT;
 
-ALTER TABLE "students"
+ALTER TABLE "admission_students"
   ADD COLUMN IF NOT EXISTS "country_id"  TEXT,
   ADD COLUMN IF NOT EXISTS "state_id"    TEXT,
   ADD COLUMN IF NOT EXISTS "district_id" TEXT;
@@ -130,17 +130,17 @@ DO $$ BEGIN
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 DO $$ BEGIN
-  ALTER TABLE "students" ADD CONSTRAINT "students_country_id_fkey"
+  ALTER TABLE "admission_students" ADD CONSTRAINT "admission_students_country_id_fkey"
     FOREIGN KEY ("country_id") REFERENCES "countries"("id") ON DELETE SET NULL;
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 DO $$ BEGIN
-  ALTER TABLE "students" ADD CONSTRAINT "students_state_id_fkey"
+  ALTER TABLE "admission_students" ADD CONSTRAINT "admission_students_state_id_fkey"
     FOREIGN KEY ("state_id") REFERENCES "states"("id") ON DELETE SET NULL;
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 DO $$ BEGIN
-  ALTER TABLE "students" ADD CONSTRAINT "students_district_id_fkey"
+  ALTER TABLE "admission_students" ADD CONSTRAINT "admission_students_district_id_fkey"
     FOREIGN KEY ("district_id") REFERENCES "districts"("id") ON DELETE SET NULL;
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
