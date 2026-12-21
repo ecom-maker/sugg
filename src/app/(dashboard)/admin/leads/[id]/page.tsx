@@ -50,8 +50,8 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
       student: true,
       assignedTo: { select: { fullName: true, email: true } },
       createdBy: { select: { fullName: true, email: true } },
-      suggBranch: { select: { name: true } },
-      branch: { select: { name: true } },
+      suggBranch: { select: { branchName: true } },
+      branch: { select: { branchName: true } },
     },
   });
   if (!lead) notFound();
@@ -92,8 +92,8 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
     ["Score", fmt(lead.score)],
     ["Assigned counselor", lead.assignedTo?.fullName ?? "Unassigned"],
     ["Created by", lead.createdBy?.fullName ?? lead.createdBy?.email ?? "—"],
-    ["Sugg branch", fmt(lead.suggBranch?.name)],
-    ["Agency branch", fmt(lead.branch?.name)],
+    ["Sugg branch", fmt(lead.suggBranch?.branchName)],
+    ["Agency branch", fmt(lead.branch?.branchName)],
     ["Assignment rule", fmt(lead.assignmentRule)],
     ["Last contacted", fmt(lead.lastContactedAt)],
     ["Next follow-up", fmt(lead.nextFollowUpAt)],
