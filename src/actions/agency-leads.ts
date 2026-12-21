@@ -105,6 +105,7 @@ export async function createAgencyLead(formData: FormData) {
         score,
         isCurrent: true,
         assignedToId: user.id, // default: creating counselor
+        createdById: user.id,
         branchId,
         assignmentRule: "MANUAL",
         expectedClosingDate: data.expectedClosingDate ? new Date(data.expectedClosingDate) : null,

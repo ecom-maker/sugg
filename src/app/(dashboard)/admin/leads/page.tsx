@@ -17,7 +17,7 @@ export default async function AdminLeadsPage() {
     orderBy: { createdAt: "desc" },
     include: {
       student: { select: { name: true, email: true, mobile: true } },
-      assignedTo: { select: { fullName: true } },
+      createdBy: { select: { fullName: true, email: true } },
     },
   });
 
@@ -48,7 +48,7 @@ export default async function AdminLeadsPage() {
               <th className="text-left px-4 py-3 font-medium">Student</th>
               <th className="text-left px-4 py-3 font-medium">Contact</th>
               <th className="text-left px-4 py-3 font-medium">Source</th>
-              <th className="text-left px-4 py-3 font-medium">Counselor</th>
+              <th className="text-left px-4 py-3 font-medium">Created By</th>
               <th className="text-left px-4 py-3 font-medium">Status</th>
               <th className="text-left px-4 py-3 font-medium">Date</th>
             </tr>
@@ -60,15 +60,17 @@ export default async function AdminLeadsPage() {
               leads.map((lead) => (
                 <tr key={lead.id} className="hover:bg-muted/30 transition-colors">
                   <td className="px-4 py-3">
-                    <div className="font-medium">{lead.student.name}</div>
-                    {lead.code && <div className="font-mono text-xs text-muted-foreground">{lead.code}</div>}
+                    <Link href={`/admin/leads/${lead.id}`} className="group block">
+                      <div className="font-medium text-primary group-hover:underline">{lead.student.name}</div>
+                      {lead.code && <div className="font-mono text-xs text-muted-foreground">{lead.code}</div>}
+                    </Link>
                   </td>
                   <td className="px-4 py-3 text-muted-foreground">
                     <div>{lead.student.email ?? "—"}</div>
                     <div>{lead.student.mobile}</div>
                   </td>
                   <td className="px-4 py-3 text-muted-foreground">{lead.source}</td>
-                  <td className="px-4 py-3">{lead.assignedTo?.fullName ?? <span className="text-muted-foreground">Unassigned</span>}</td>
+                  <td className="px-4 py-3">{lead.createdBy?.fullName ?? lead.createdBy?.email ?? <span className="text-muted-foreground">—</span>}</td>
                   <td className="px-4 py-3">
                     <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-medium ${leadStatusClass(lead.status as LeadStatus)}`}>
                       {leadStatusLabel(lead.status as LeadStatus)}
