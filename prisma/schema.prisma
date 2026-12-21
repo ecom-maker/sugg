@@ -468,6 +468,7 @@ model User {
   counselor        Counselor?
 
   assignedLeads    Lead[]    @relation("AssignedCounselor")
+  createdLeads     Lead[]    @relation("LeadCreator")
   leadNotes        LeadNote[]
   leadFollowups    LeadFollowup[]
   sentMessages     WhatsappMessage[] @relation("MessageSender")
@@ -599,6 +600,7 @@ model Lead {
   score             Int        @default(0)
   isCurrent         Boolean    @default(true) @map("is_current")
   assignedToId      String?    @map("assigned_to_id")
+  createdById       String?    @map("created_by_id")
   branchId          String?    @map("branch_id")
   suggBranchId      String?    @map("sugg_branch_id")
   assignmentRule    AssignmentRule? @map("assignment_rule")
@@ -612,6 +614,7 @@ model Lead {
   // Relations
   student           Student      @relation(fields: [studentId], references: [id], onDelete: Cascade)
   assignedTo        User?        @relation("AssignedCounselor", fields: [assignedToId], references: [id], onDelete: SetNull)
+  createdBy         User?        @relation("LeadCreator", fields: [createdById], references: [id], onDelete: SetNull)
   branch            AgencyBranch? @relation(fields: [branchId], references: [id], onDelete: SetNull)
   suggBranch        SuggBranch?  @relation("SuggBranchLeads", fields: [suggBranchId], references: [id], onDelete: SetNull)
   notes             LeadNote[]

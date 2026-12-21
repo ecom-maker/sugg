@@ -230,6 +230,7 @@ export async function createStudentAndLead(formData: FormData) {
       score,
       isCurrent: true,
       assignedToId: isCounselor ? user.id : undefined,
+      createdById: user.id,
       expectedClosingDate: data.expectedClosingDate ? new Date(data.expectedClosingDate) : null,
     },
   });
@@ -302,6 +303,7 @@ export async function createSuggBranchLead(formData: FormData) {
       score,
       isCurrent: true,
       suggBranchId: scope.suggBranchId,
+      createdById: user.id,
       expectedClosingDate: data.expectedClosingDate ? new Date(data.expectedClosingDate) : null,
     },
   });
