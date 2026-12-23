@@ -23,6 +23,11 @@ function fmt(v: unknown): string {
   return String(v).replace(/_/g, " ");
 }
 
+function fmtTime(d: Date | null | undefined): string {
+  if (!d) return "";
+  return new Date(d).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+}
+
 function DataTable({ rows }: { rows: [string, React.ReactNode][] }) {
   return (
     <div className="rounded-lg border bg-card overflow-hidden">
@@ -57,6 +62,12 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
   if (!lead) notFound();
 
   const s = lead.student;
+
+  const messages = await prisma.whatsappMessage.findMany({
+    where: { studentId: s.id },
+    orderBy: { createdAt: "asc" },
+    include: { sender: { select: { fullName: true } } },
+  });
 
   const statusBadge = (
     <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-medium ${leadStatusClass(lead.status as LeadStatus)}`}>
@@ -123,6 +134,61 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
       <section className="space-y-2">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Lead details</h2>
         <DataTable rows={leadRows} />
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+          WhatsApp chat history{messages.length > 0 ? ` (${messages.length})` : ""}
+        </h2>
+        <div className="rounded-lg border bg-card p-4">
+          {messages.length === 0 ? (
+            <p className="py-6 text-center text-sm text-muted-foreground">No WhatsApp messages for this student.</p>
+          ) : (
+            <div className="max-h-[600px] space-y-3 overflow-y-auto pr-1">
+              {messages.map((m) => {
+                const outbound = m.direction === "OUTBOUND";
+                return (
+                  <div key={m.id} className={`flex ${outbound ? "justify-end" : "justify-start"}`}>
+                    <div
+                      className={`max-w-[75%] rounded-2xl px-3 py-2 text-sm ${
+                        outbound ? "rounded-br-sm bg-primary/10" : "rounded-bl-sm bg-muted"
+                      }`}
+                    >
+                      {m.type !== "text" && (
+                        <div className="mb-0.5 text-xs font-medium capitalize">{m.type}</div>
+                      )}
+                      {m.content && <p className="whitespace-pre-wrap break-words">{m.content}</p>}
+                      {m.mediaUrl && (
+                        <a
+                          href={m.mediaUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs underline"
+                        >
+                          view media
+                        </a>
+                      )}
+                      {!m.content && !m.mediaUrl && (
+                        <p className="italic text-muted-foreground">[empty message]</p>
+                      )}
+                      <div className="mt-1 flex items-center gap-1.5 text-[10px] text-muted-foreground">
+                        <span>{fmtTime(m.sentAt ?? m.createdAt)}</span>
+                        {outbound && (
+                          <>
+                            <span>·</span>
+                            <span>{m.sender?.fullName ?? "Sugg"}</span>
+                            <span>·</span>
+                            <span className="uppercase">{m.status}</span>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </section>
     </div>
   );
