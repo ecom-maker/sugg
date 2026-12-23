@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { leadStatusClass, leadStatusLabel, type LeadStatus } from "@/types";
+import { ChatScroll } from "./chat-scroll";
 
 export const metadata: Metadata = { title: "Student & Lead" };
 
@@ -195,7 +196,7 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
               No WhatsApp conversation found for this student{last10 ? ` (…${last10})` : " (no phone on file)"}.
             </p>
           ) : (
-            <div className="max-h-[640px] space-y-6 overflow-y-auto pr-1">
+            <ChatScroll className="max-h-[640px] space-y-6 overflow-y-auto pr-1">
               {chatSessions.map(({ row, turns }, si) => (
                 <div key={si} className="space-y-3">
                   {chatSessions.length > 1 && (
@@ -231,7 +232,7 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
                   )}
                 </div>
               ))}
-            </div>
+            </ChatScroll>
           )}
         </div>
       </section>
