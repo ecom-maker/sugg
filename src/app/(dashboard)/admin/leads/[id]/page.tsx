@@ -23,6 +23,35 @@ function fmt(v: unknown): string {
   return String(v).replace(/_/g, " ");
 }
 
+function fmtTime(d: Date | null | undefined): string {
+  if (!d) return "";
+  return new Date(d).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+}
+
+type ChatTurn = { role: "in" | "out"; text: string };
+
+// The chat_history.conversation column is a single plain-text blob with inline
+// role labels (e.g. "Student: ... AI: ..."). Split it on those labels into turns.
+// Student/User => inbound (left), AI/Assistant/Bot => outbound (right).
+function parseConversation(text: string | null | undefined): ChatTurn[] {
+  if (!text) return [];
+  const re = /\b(Student|User|Human|AI|Assistant|Bot|Agent)\s*:/gi;
+  const matches = [...text.matchAll(re)];
+  if (matches.length === 0) return [];
+  const turns: ChatTurn[] = [];
+  for (let i = 0; i < matches.length; i++) {
+    const m = matches[i];
+    const label = m[1].toLowerCase();
+    const start = (m.index ?? 0) + m[0].length;
+    const end = i + 1 < matches.length ? (matches[i + 1].index ?? text.length) : text.length;
+    const body = text.slice(start, end).trim();
+    if (!body) continue;
+    const outbound = label === "ai" || label === "assistant" || label === "bot" || label === "agent";
+    turns.push({ role: outbound ? "out" : "in", text: body });
+  }
+  return turns;
+}
+
 function DataTable({ rows }: { rows: [string, React.ReactNode][] }) {
   return (
     <div className="rounded-lg border bg-card overflow-hidden">
@@ -57,6 +86,37 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
   if (!lead) notFound();
 
   const s = lead.student;
+
+  // WhatsApp history lives in the `chat_history` table (not a Prisma model),
+  // keyed by phone number with no `+`/spaces (e.g. "919846354584"). Match on the
+  // last 10 digits so it works regardless of country-code / formatting on either side.
+  const phoneCandidates = [s.mobile, s.mobileNumberNormalized, s.whatsappId]
+    .map((p) => (p ?? "").replace(/[^0-9]/g, ""))
+    .filter((p) => p.length >= 10)
+    .map((p) => p.slice(-10));
+  const last10 = phoneCandidates[0];
+
+  type ChatRow = {
+    phone: string;
+    conversation: string | null;
+    turns: number | null;
+    last_modified: Date | null;
+    created_at: Date | null;
+  };
+  let chatRows: ChatRow[] = [];
+  if (last10) {
+    chatRows = await prisma.$queryRaw<ChatRow[]>`
+      SELECT phone, conversation, turns, last_modified, created_at
+      FROM chat_history
+      WHERE right(regexp_replace(phone, '[^0-9]', '', 'g'), 10) = ${last10}
+      ORDER BY created_at ASC NULLS LAST, last_modified ASC NULLS LAST
+    `;
+  }
+  const chatSessions = chatRows.map((row) => ({
+    row,
+    turns: parseConversation(row.conversation),
+  }));
+  const totalTurns = chatSessions.reduce((n, c) => n + c.turns.length, 0);
 
   const statusBadge = (
     <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-medium ${leadStatusClass(lead.status as LeadStatus)}`}>
@@ -123,6 +183,57 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
       <section className="space-y-2">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Lead details</h2>
         <DataTable rows={leadRows} />
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+          WhatsApp chat history{totalTurns > 0 ? ` (${totalTurns})` : ""}
+        </h2>
+        <div className="rounded-lg border bg-card p-4">
+          {chatSessions.length === 0 ? (
+            <p className="py-6 text-center text-sm text-muted-foreground">
+              No WhatsApp conversation found for this student{last10 ? ` (…${last10})` : " (no phone on file)"}.
+            </p>
+          ) : (
+            <div className="max-h-[640px] space-y-6 overflow-y-auto pr-1">
+              {chatSessions.map(({ row, turns }, si) => (
+                <div key={si} className="space-y-3">
+                  {chatSessions.length > 1 && (
+                    <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+                      <span className="h-px flex-1 bg-border" />
+                      <span>{fmtTime(row.last_modified ?? row.created_at) || `Conversation ${si + 1}`}</span>
+                      <span className="h-px flex-1 bg-border" />
+                    </div>
+                  )}
+                  {turns.length === 0 ? (
+                    // Fallback: couldn't detect role labels — show the raw transcript faithfully.
+                    <pre className="whitespace-pre-wrap break-words rounded-lg bg-muted p-3 text-sm">
+                      {row.conversation ?? "[empty conversation]"}
+                    </pre>
+                  ) : (
+                    turns.map((t, ti) => {
+                      const outbound = t.role === "out";
+                      return (
+                        <div key={ti} className={`flex ${outbound ? "justify-end" : "justify-start"}`}>
+                          <div
+                            className={`max-w-[75%] rounded-2xl px-3 py-2 text-sm ${
+                              outbound ? "rounded-br-sm bg-primary/10" : "rounded-bl-sm bg-muted"
+                            }`}
+                          >
+                            <div className="mb-0.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                              {outbound ? "Sugg AI" : "Student"}
+                            </div>
+                            <p className="whitespace-pre-wrap break-words">{t.text}</p>
+                          </div>
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </section>
     </div>
   );
