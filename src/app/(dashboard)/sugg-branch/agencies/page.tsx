@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getSuggBranchScope } from "@/lib/sugg-branch-scope";
 import { Badge } from "@/components/ui/badge";
-import { Briefcase } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Briefcase, Plus } from "lucide-react";
 
 export const metadata: Metadata = { title: "Branch Agencies" };
 
@@ -29,11 +31,20 @@ export default async function BranchAgenciesPage() {
 
   return (
     <div className="p-6 space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">Agencies</h1>
-        <p className="text-muted-foreground text-sm mt-1">
-          {scope ? `${agencies.length} agencies mapped under ${scope.branchName} · read-only` : "No Sugg Branch assigned to you yet."}
-        </p>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold">Agencies</h1>
+          <p className="text-muted-foreground text-sm mt-1">
+            {scope ? `${agencies.length} agencies mapped under ${scope.branchName}` : "No Sugg Branch assigned to you yet."}
+          </p>
+        </div>
+        {scope && (
+          <Button asChild size="sm" className="gap-2 shrink-0">
+            <Link href="/sugg-branch/agencies/new">
+              <Plus className="w-4 h-4" /> New Agency
+            </Link>
+          </Button>
+        )}
       </div>
 
       <div className="rounded-lg border bg-card overflow-x-auto">

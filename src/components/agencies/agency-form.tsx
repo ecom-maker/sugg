@@ -64,7 +64,14 @@ export interface AgencyFormData {
   approvalStatus?: "PENDING" | "APPROVED" | "REJECTED" | "SUSPENDED" | "ARCHIVED";
 }
 
-export function AgencyForm({ agency }: { agency?: AgencyFormData }) {
+export function AgencyForm({
+  agency,
+  afterCreateHref,
+}: {
+  agency?: AgencyFormData;
+  /** Where to go after a successful create (default: the admin agency area). */
+  afterCreateHref?: string;
+}) {
   const router = useRouter();
   const isEdit = Boolean(agency?.id);
 
@@ -178,7 +185,11 @@ export function AgencyForm({ agency }: { agency?: AgencyFormData }) {
       }
 
       const id = data.agency?.id ?? agency?.id;
-      router.push(id ? `/admin/agencies/${id}` : "/admin/agencies");
+      if (!isEdit && afterCreateHref) {
+        router.push(afterCreateHref);
+      } else {
+        router.push(id ? `/admin/agencies/${id}` : "/admin/agencies");
+      }
       router.refresh();
     } catch {
       toast({ title: "Error", description: "Something went wrong", variant: "destructive" });
