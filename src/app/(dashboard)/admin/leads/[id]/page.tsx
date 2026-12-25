@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { leadStatusClass, leadStatusLabel, type LeadStatus } from "@/types";
 import { ChatScroll } from "./chat-scroll";
+import { AssignControls } from "./assign-controls";
 
 export const metadata: Metadata = { title: "Student & Lead" };
 
@@ -87,6 +88,25 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
   if (!lead) notFound();
 
   const s = lead.student;
+
+  // Options for the "Assign to" dropdowns (Super Admin view).
+  const [suggBranchList, agencyBranchList] = await Promise.all([
+    prisma.suggBranch.findMany({
+      where: { status: "ACTIVE" },
+      select: { id: true, branchName: true },
+      orderBy: { branchName: "asc" },
+    }),
+    prisma.agencyBranch.findMany({
+      where: { status: "ACTIVE" },
+      select: { id: true, branchName: true, agency: { select: { name: true } } },
+      orderBy: [{ agency: { name: "asc" } }, { branchName: "asc" }],
+    }),
+  ]);
+  const suggBranchOptions = suggBranchList.map((b) => ({ id: b.id, label: b.branchName }));
+  const agencyBranchOptions = agencyBranchList.map((b) => ({
+    id: b.id,
+    label: `${b.agency.name} — ${b.branchName}`,
+  }));
 
   // WhatsApp history lives in the `chat_history` table (not a Prisma model),
   // keyed by phone number with no `+`/spaces (e.g. "919846354584"). Match on the
@@ -174,6 +194,13 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
         <h1 className="text-2xl font-bold">{s.name}</h1>
         {statusBadge}
         {lead.code && <span className="font-mono text-sm text-muted-foreground">{lead.code}</span>}
+        <AssignControls
+          leadId={lead.id}
+          suggBranchId={lead.suggBranchId}
+          branchId={lead.branchId}
+          suggBranches={suggBranchOptions}
+          agencyBranches={agencyBranchOptions}
+        />
       </div>
 
       <section className="space-y-2">
