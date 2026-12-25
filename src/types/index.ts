@@ -39,7 +39,7 @@ export type LeadStatus =
   | "ADMISSION_CONFIRMED"
   | "LOST";
 
-export type LeadSource = "WHATSAPP" | "AGENCY_REFERRAL" | "MANUAL_ENTRY";
+export type LeadSource = "WHATSAPP" | "AGENCY_REFERRAL" | "MANUAL_ENTRY" | "VOICE_CALL";
 
 export type CollegeStatus =
   | "PENDING"

@@ -51,6 +51,7 @@ const sourceLabels: Record<LeadSource, string> = {
   WHATSAPP: "WhatsApp",
   AGENCY_REFERRAL: "Agency",
   MANUAL_ENTRY: "Manual",
+  VOICE_CALL: "Voice Call",
 };
 
 export function LeadsPage({ leads, boardLeads, total, page, limit, searchParams }: LeadsPageProps) {
