@@ -26,6 +26,17 @@ function tempPassword(): string {
   return `Sugg-${rand}${digits}`;
 }
 
+/** Turn a raw GoTrue/admin error into an actionable message for admins. */
+function friendlyAuthError(msg?: string): string {
+  if (!msg) return "Could not create the login account";
+  // createAdminClient already throws precise, actionable messages.
+  if (msg.startsWith("Supabase admin client:")) return msg;
+  if (/invalid api key/i.test(msg)) {
+    return "Invalid API key — SUPABASE_SERVICE_ROLE_KEY doesn't match this Supabase project. Set the live project's service_role key in the environment and redeploy.";
+  }
+  return msg;
+}
+
 /**
  * Create or reset the Supabase auth account for one app user and reconcile
  * their supabaseId. Email is auto-confirmed so they can sign in immediately.
@@ -74,12 +85,16 @@ export async function provisionLogin(target: {
       return { ...base, password: shown, emailSent: notify.sent };
     }
 
-    return { ...base, error: error?.message ?? "Could not create the login account" };
+    return { ...base, error: friendlyAuthError(error?.message) };
   } catch (err) {
     console.error("[provisionLogin]", err);
+    const msg = err instanceof Error ? err.message : String(err);
+    // Surface the precise config error from createAdminClient; otherwise a hint.
     return {
       ...base,
-      error: "Provisioning failed — check SUPABASE_SERVICE_ROLE_KEY and Supabase Auth settings.",
+      error: msg.startsWith("Supabase admin client:")
+        ? msg
+        : "Provisioning failed — check SUPABASE_SERVICE_ROLE_KEY and Supabase Auth settings.",
     };
   }
 }
