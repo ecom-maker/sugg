@@ -586,3 +586,64 @@ export async function assignLeadManually(leadId: string, counselorId: string) {
   revalidatePath(`/admin/leads/${leadId}`);
   return { success: true };
 }
+
+/**
+ * Assign a lead to a Sugg branch and/or an agency branch (Super Admin only).
+ * Pass `null` for either field to clear that assignment; omit a field to leave
+ * it unchanged. Each change is recorded to the audit log.
+ */
+export async function assignLeadBranches(
+  leadId: string,
+  data: { suggBranchId?: string | null; branchId?: string | null }
+) {
+  const actor = await requireRole(["SUPER_ADMIN"]);
+
+  const lead = await prisma.lead.findUnique({
+    where: { id: leadId },
+    select: { id: true, suggBranchId: true, branchId: true },
+  });
+  if (!lead) return { error: "Lead not found" };
+
+  const update: { suggBranchId?: string | null; branchId?: string | null } = {};
+
+  if (data.suggBranchId !== undefined) {
+    if (data.suggBranchId) {
+      const ok = await prisma.suggBranch.findUnique({
+        where: { id: data.suggBranchId },
+        select: { id: true },
+      });
+      if (!ok) return { error: "Sugg branch not found" };
+    }
+    update.suggBranchId = data.suggBranchId;
+  }
+
+  if (data.branchId !== undefined) {
+    if (data.branchId) {
+      const ok = await prisma.agencyBranch.findUnique({
+        where: { id: data.branchId },
+        select: { id: true },
+      });
+      if (!ok) return { error: "Agency branch not found" };
+    }
+    update.branchId = data.branchId;
+  }
+
+  if (Object.keys(update).length === 0) return { success: true };
+
+  await prisma.lead.update({ where: { id: leadId }, data: update });
+
+  await prisma.auditLog.create({
+    data: {
+      userId: actor.id,
+      action: "ASSIGN_LEAD_BRANCHES",
+      resource: "lead",
+      resourceId: leadId,
+      oldValue: { suggBranchId: lead.suggBranchId, branchId: lead.branchId },
+      newValue: update,
+    },
+  });
+
+  revalidatePath("/admin/leads");
+  revalidatePath(`/admin/leads/${leadId}`);
+  return { success: true };
+}
