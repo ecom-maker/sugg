@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAuthUser } from "@/lib/auth";
 import { resolveSuggBranch } from "@/lib/sugg-territory";
+import { getSuggBranchScope } from "@/lib/sugg-branch-scope";
 import { NotificationMessages } from "@/lib/notifications";
 import { ensureHeadOfficeBranch } from "@/lib/agency-onboarding";
 import { normalizeMobileE164 } from "@/lib/mobile-normalize";
@@ -116,9 +117,18 @@ export async function GET(request: NextRequest) {
  * Manager is notified; if not, Super Admins get an unassigned-territory alert.
  */
 export async function POST(request: NextRequest) {
+  // Agency creation: Super Admin, or a Sugg Branch Manager scoped to their branch.
   const user = await getAuthUser();
-  if (!user || user.role !== "SUPER_ADMIN") {
+  if (!user || (user.role !== "SUPER_ADMIN" && user.role !== "SUGG_BRANCH_MANAGER")) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  const branchScope =
+    user.role === "SUGG_BRANCH_MANAGER" ? await getSuggBranchScope(user) : null;
+  if (user.role === "SUGG_BRANCH_MANAGER" && !branchScope) {
+    return NextResponse.json(
+      { error: "No Sugg branch is assigned to your account" },
+      { status: 403 }
+    );
   }
 
   try {
@@ -166,6 +176,20 @@ export async function POST(request: NextRequest) {
         ? prisma.state.findUnique({ where: { id: data.stateId }, select: { stateName: true } })
         : Promise.resolve(null),
     ]);
+
+    // A Sugg Branch Manager can only create agencies within their own branch's
+    // territory. Reject if the location resolves to a different branch, and force
+    // the agency's covering branch to theirs.
+    if (branchScope && covering && covering.id !== branchScope.suggBranchId) {
+      return NextResponse.json(
+        {
+          error:
+            "This location falls under a different Sugg branch. You can only create agencies within your branch's territory.",
+        },
+        { status: 403 }
+      );
+    }
+    const effectiveSuggBranchId = branchScope ? branchScope.suggBranchId : covering?.id ?? null;
 
     // Provision Supabase auth users (admin-created agencies are pre-approved).
     const ownerSupabaseId = data.ownerEmail
@@ -219,7 +243,7 @@ export async function POST(request: NextRequest) {
           countryId: data.countryId || null,
           stateId: data.stateId || null,
           districtId: data.districtId || null,
-          suggBranchId: covering?.id ?? null,
+          suggBranchId: effectiveSuggBranchId,
           approvalStatus: "APPROVED",
           onboardingSource: "ADMIN_CREATED",
           isVerified: true,
@@ -271,7 +295,7 @@ export async function POST(request: NextRequest) {
           action: "CREATE_AGENCY",
           resource: "agency",
           resourceId: created.id,
-          newValue: { name: created.name, onboardingSource: "ADMIN_CREATED", suggBranchId: covering?.id ?? null },
+          newValue: { name: created.name, onboardingSource: "ADMIN_CREATED", suggBranchId: effectiveSuggBranchId },
         },
       });
 
