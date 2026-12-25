@@ -67,6 +67,8 @@ enum AgencyUserStatus {
   PENDING
   ACTIVE
   INACTIVE
+  SUSPENDED
+  TERMINATED
   ARCHIVED
 }
 

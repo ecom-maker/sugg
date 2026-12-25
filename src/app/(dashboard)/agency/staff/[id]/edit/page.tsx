@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { AgencyStaffEditForm } from "@/components/agency/agency-staff-edit-form";
+import { AgencyStaffStatusControl } from "@/components/agency/agency-staff-status-control";
 import { ChangeHistory } from "@/components/shared/change-history";
 
 export const metadata: Metadata = { title: "Edit Staff" };
@@ -66,6 +67,15 @@ export default async function EditAgencyStaffPage({
           isOwner: agencyUser.user.role === "AGENCY_OWNER",
         }}
         branchOptions={branchOptions}
+      />
+      <AgencyStaffStatusControl
+        staffUserId={agencyUser.user.id}
+        currentStatus={agencyUser.status}
+        disabledReason={
+          agencyUser.user.role === "AGENCY_OWNER"
+            ? "The agency owner's status can't be changed."
+            : undefined
+        }
       />
       <ChangeHistory entries={history} title="Change history" />
     </div>
