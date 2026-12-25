@@ -98,7 +98,11 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
     }),
     prisma.agencyBranch.findMany({
       where: { status: "ACTIVE" },
-      select: { id: true, branchName: true, agency: { select: { name: true } } },
+      select: {
+        id: true,
+        branchName: true,
+        agency: { select: { name: true, suggBranchId: true } },
+      },
       orderBy: [{ agency: { name: "asc" } }, { branchName: "asc" }],
     }),
   ]);
@@ -106,6 +110,7 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
   const agencyBranchOptions = agencyBranchList.map((b) => ({
     id: b.id,
     label: `${b.agency.name} — ${b.branchName}`,
+    suggBranchId: b.agency.suggBranchId,
   }));
 
   // WhatsApp history lives in the `chat_history` table (not a Prisma model),
