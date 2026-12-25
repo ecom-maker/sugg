@@ -160,7 +160,7 @@ const createStudentSchema = z.object({
   budget: z.string().optional(),
   budgetMin: z.string().optional(),
   expectedClosingDate: z.string().optional(),
-  source: z.enum(["WHATSAPP", "AGENCY_REFERRAL", "MANUAL_ENTRY"]).default("MANUAL_ENTRY"),
+  source: z.enum(["WHATSAPP", "AGENCY_REFERRAL", "MANUAL_ENTRY", "VOICE_CALL"]).default("MANUAL_ENTRY"),
 });
 
 export async function createStudentAndLead(formData: FormData) {

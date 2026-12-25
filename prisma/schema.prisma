@@ -134,6 +134,7 @@ enum LeadSource {
   WHATSAPP
   AGENCY_REFERRAL
   MANUAL_ENTRY
+  VOICE_CALL
 }
 
 enum ApplicationStatus {
