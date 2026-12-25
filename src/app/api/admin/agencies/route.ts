@@ -347,7 +347,14 @@ export async function POST(request: NextRequest) {
     });
 
     return NextResponse.json(
-      { agency, coveringSuggBranch: covering ?? null },
+      {
+        agency,
+        coveringSuggBranch:
+          covering ??
+          (branchScope
+            ? { id: branchScope.suggBranchId, branchName: branchScope.branchName }
+            : null),
+      },
       { status: 201 }
     );
   } catch (err) {
