@@ -54,6 +54,46 @@ function parseConversation(text: string | null | undefined): ChatTurn[] {
   return turns;
 }
 
+// Call transcripts live on the admission_students row, written by the
+// `log_voice_call` Supabase function. call_history_json is one object per call.
+type CallSpeakerTurn = { speaker?: string | null; text?: string | null; at?: string | null };
+type CallEntry = {
+  call_id?: string | null;
+  called_at?: string | null;
+  duration_sec?: number | null;
+  status?: string | null;
+  summary?: string | null;
+  recording_url?: string | null;
+  transcript?: CallSpeakerTurn[] | null;
+};
+
+function parseCallHistoryJson(v: unknown): CallEntry[] {
+  if (!v) return [];
+  let data: unknown = v;
+  if (typeof v === "string") {
+    try {
+      data = JSON.parse(v);
+    } catch {
+      return [];
+    }
+  }
+  if (!Array.isArray(data)) data = data && typeof data === "object" ? [data] : [];
+  return (data as CallEntry[]).filter((e) => e && typeof e === "object");
+}
+
+// A transcript line is "outbound" (the Sugg AI / agent side) vs "inbound" (the caller).
+function isAgentSpeaker(speaker: string | null | undefined): boolean {
+  const s = (speaker ?? "").toLowerCase();
+  return /ai|assistant|bot|agent|sugg|system/.test(s);
+}
+
+function fmtDuration(sec: number | null | undefined): string {
+  if (!sec || sec < 0) return "";
+  const m = Math.floor(sec / 60);
+  const r = sec % 60;
+  return m > 0 ? `${m}m ${r}s` : `${r}s`;
+}
+
 function DataTable({ rows }: { rows: [string, React.ReactNode][] }) {
   return (
     <div className="rounded-lg border bg-card overflow-hidden">
@@ -143,6 +183,33 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
     turns: parseConversation(row.conversation),
   }));
   const totalTurns = chatSessions.reduce((n, c) => n + c.turns.length, 0);
+
+  // Call transcripts (for VOICE_CALL leads) live on the same admission_students
+  // row the lead links to. Read them directly by student id. Wrapped defensively
+  // so a missing column never breaks the whole lead page.
+  type CallHistoryRow = { call_history: string | null; call_history_json: unknown };
+  let callHistoryText = "";
+  let callEntries: CallEntry[] = [];
+  if (s?.id) {
+    try {
+      const rows = await prisma.$queryRaw<CallHistoryRow[]>`
+        SELECT call_history, call_history_json
+        FROM admission_students
+        WHERE id = ${s.id}
+        LIMIT 1
+      `;
+      const row = rows[0];
+      if (row) {
+        callHistoryText = (row.call_history ?? "").trim();
+        callEntries = parseCallHistoryJson(row.call_history_json);
+      }
+    } catch {
+      // columns not present / not reachable — treat as no call data
+    }
+  }
+  const hasCallData = callEntries.length > 0 || callHistoryText.length > 0;
+  const showCallSection = lead.source === "VOICE_CALL" || hasCallData;
+  const callTextTurns = callEntries.length === 0 ? parseConversation(callHistoryText) : [];
 
   const statusBadge = (
     <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-medium ${leadStatusClass(lead.status as LeadStatus)}`}>
@@ -268,6 +335,101 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
           )}
         </div>
       </section>
+
+      {showCallSection && (
+        <section className="space-y-2">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+            Call transcript{callEntries.length > 0 ? ` (${callEntries.length})` : ""}
+          </h2>
+          <div className="rounded-lg border bg-card p-4">
+            {!hasCallData ? (
+              <p className="py-6 text-center text-sm text-muted-foreground">
+                No call transcript found for this lead yet.
+              </p>
+            ) : callEntries.length > 0 ? (
+              <ChatScroll className="max-h-[640px] space-y-6 overflow-y-auto pr-1">
+                {callEntries.map((call, ci) => {
+                  const turns = (call.transcript ?? []).filter((t) => (t?.text ?? "").trim());
+                  const header = [fmtTime(call.called_at ? new Date(call.called_at) : null), fmtDuration(call.duration_sec), call.status ? String(call.status).replace(/_/g, " ") : ""]
+                    .filter(Boolean)
+                    .join(" · ");
+                  return (
+                    <div key={call.call_id ?? ci} className="space-y-3">
+                      <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+                        <span className="h-px flex-1 bg-border" />
+                        <span>{header || `Call ${ci + 1}`}</span>
+                        <span className="h-px flex-1 bg-border" />
+                      </div>
+                      {call.summary && (
+                        <p className="rounded-lg bg-muted/60 p-3 text-sm">
+                          <span className="font-medium">Summary: </span>
+                          {call.summary}
+                        </p>
+                      )}
+                      {turns.length === 0 ? (
+                        <p className="py-2 text-center text-xs text-muted-foreground">No transcript captured for this call.</p>
+                      ) : (
+                        turns.map((t, ti) => {
+                          const outbound = isAgentSpeaker(t.speaker);
+                          return (
+                            <div key={ti} className={`flex ${outbound ? "justify-end" : "justify-start"}`}>
+                              <div
+                                className={`max-w-[75%] rounded-2xl px-3 py-2 text-sm ${
+                                  outbound ? "rounded-br-sm bg-primary/10" : "rounded-bl-sm bg-muted"
+                                }`}
+                              >
+                                <div className="mb-0.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                                  {t.speaker ? String(t.speaker) : outbound ? "Sugg AI" : "Caller"}
+                                </div>
+                                <p className="whitespace-pre-wrap break-words">{t.text}</p>
+                              </div>
+                            </div>
+                          );
+                        })
+                      )}
+                      {call.recording_url && (
+                        <a
+                          href={call.recording_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-block text-xs text-primary underline underline-offset-2"
+                        >
+                          Listen to recording
+                        </a>
+                      )}
+                    </div>
+                  );
+                })}
+              </ChatScroll>
+            ) : (
+              // No structured JSON — fall back to the readable call_history text.
+              <ChatScroll className="max-h-[640px] space-y-6 overflow-y-auto pr-1">
+                {callTextTurns.length === 0 ? (
+                  <pre className="whitespace-pre-wrap break-words rounded-lg bg-muted p-3 text-sm">{callHistoryText}</pre>
+                ) : (
+                  callTextTurns.map((t, ti) => {
+                    const outbound = t.role === "out";
+                    return (
+                      <div key={ti} className={`flex ${outbound ? "justify-end" : "justify-start"}`}>
+                        <div
+                          className={`max-w-[75%] rounded-2xl px-3 py-2 text-sm ${
+                            outbound ? "rounded-br-sm bg-primary/10" : "rounded-bl-sm bg-muted"
+                          }`}
+                        >
+                          <div className="mb-0.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                            {outbound ? "Sugg AI" : "Caller"}
+                          </div>
+                          <p className="whitespace-pre-wrap break-words">{t.text}</p>
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+              </ChatScroll>
+            )}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
