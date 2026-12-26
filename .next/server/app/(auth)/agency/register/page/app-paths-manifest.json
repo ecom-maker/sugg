@@ -1,0 +1,3 @@
+{
+  "/(auth)/agency/register/page": "app/(auth)/agency/register/page.js"
+}

@@ -10,7 +10,7 @@ import { calculateLeadScore } from "@/lib/utils";
 import { createNotification, NotificationMessages } from "@/lib/notifications";
 import { getSuggBranchScope } from "@/lib/sugg-branch-scope";
 import { resolveLeadAccess } from "@/lib/lead-access";
-import { getAgencyLeadWhere } from "@/lib/agency-access";
+import { applyLeadFormEdit } from "@/lib/lead-form-edit";
 import { Prisma } from "@prisma/client";
 import type { LeadStatus } from "@/types";
 
@@ -669,155 +669,16 @@ export async function assignLeadBranches(
 }
 
 /**
- * Admin edit of a lead's student record (the fields shown on the admin lead
- * detail page). Super Admin only. Mobile is re-normalized and checked for
- * uniqueness; every changed field is written to the audit log.
+ * Admin edit of a lead using the full capture form (course picker, preferred
+ * colleges, fee range, expected closing date). Super Admin only.
  */
-const editLeadStudentSchema = z.object({
-  name: z.string().trim().min(1, "Name is required"),
-  mobile: z.string().trim().min(10, "Enter a valid mobile number"),
-  email: z.string().trim().optional().nullable(),
-  city: z.string().trim().optional().nullable(),
-  country: z.string().trim().optional().nullable(),
-  educationLevel: z.string().trim().optional().nullable(),
-  qualification: z.string().trim().optional().nullable(),
-  interestedCourse: z.string().trim().optional().nullable(),
-  preferredCollege: z.string().trim().optional().nullable(),
-  preferredCountry: z.string().trim().optional().nullable(),
-  shortlistedCollege: z.string().trim().optional().nullable(),
-  budget: z.string().trim().optional().nullable(),
-  budgetMin: z.string().trim().optional().nullable(),
-});
-
-/**
- * Shared writer for the lead/student edit form. The caller is responsible for
- * authorization + scope (fetching the lead it is allowed to edit); this applies
- * the validated field changes, checks mobile uniqueness, writes the student and
- * an audit-log diff, and revalidates the given paths.
- */
-async function applyLeadStudentEdit(
-  userId: string,
-  lead: { id: string; student: Prisma.StudentGetPayload<object> },
-  input: z.input<typeof editLeadStudentSchema>,
-  revalidatePaths: string[]
-) {
-  const parsed = editLeadStudentSchema.safeParse(input);
-  if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
-  }
-  const d = parsed.data;
-  const leadId = lead.id;
-  const s = lead.student;
-  const txt = (v: string | null | undefined) => (v && v.trim() !== "" ? v.trim() : null);
-  const num = (v: string | null | undefined) => (v && v.trim() !== "" ? parseFloat(v) : null);
-
-  const normalizedMobile = normalizeMobileE164(d.mobile);
-  const mobileChanged = d.mobile !== s.mobile;
-  if (mobileChanged) {
-    const clash = await prisma.student.findFirst({
-      where: {
-        id: { not: s.id },
-        OR: [{ mobile: d.mobile }, { mobileNumberNormalized: normalizedMobile }],
-      },
-      select: { id: true },
-    });
-    if (clash) return { error: "Another student already uses this mobile number" };
-  }
-
-  const next = {
-    name: d.name.trim(),
-    mobile: d.mobile.trim(),
-    mobileNumberNormalized: normalizedMobile,
-    email: txt(d.email),
-    city: txt(d.city),
-    country: txt(d.country),
-    educationLevel: txt(d.educationLevel),
-    qualification: txt(d.qualification),
-    interestedCourse: txt(d.interestedCourse),
-    preferredCollege: txt(d.preferredCollege),
-    preferredCountry: txt(d.preferredCountry),
-    shortlistedCollege: txt(d.shortlistedCollege),
-    budget: num(d.budget),
-    budgetMin: num(d.budgetMin),
-  };
-
-  // Diff for the audit log (ignore the derived normalized-mobile field).
-  const oldValue: Record<string, unknown> = {};
-  const newValue: Record<string, unknown> = {};
-  (Object.keys(next) as (keyof typeof next)[]).forEach((k) => {
-    if (k === "mobileNumberNormalized") return;
-    const prev =
-      k === "budget" || k === "budgetMin"
-        ? s[k] != null
-          ? Number(s[k])
-          : null
-        : (s[k] as unknown) ?? null;
-    const nv = next[k] ?? null;
-    if (prev !== nv) {
-      oldValue[k] = prev;
-      newValue[k] = nv;
-    }
-  });
-
-  if (Object.keys(newValue).length === 0) return { success: true };
-
-  try {
-    await prisma.$transaction(async (tx) => {
-      await tx.student.update({ where: { id: s.id }, data: next });
-      await tx.auditLog.create({
-        data: {
-          userId,
-          action: "UPDATE_LEAD_DETAILS",
-          resource: "lead",
-          resourceId: leadId,
-          oldValue: oldValue as Prisma.InputJsonValue,
-          newValue: newValue as Prisma.InputJsonValue,
-        },
-      });
-    });
-  } catch (err) {
-    if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
-      return { error: "Another student already uses this mobile number" };
-    }
-    return { error: "Could not save the lead" };
-  }
-
-  revalidatePaths.forEach((p) => revalidatePath(p));
-  return { success: true };
-}
-
-/**
- * Admin edit of a lead's student record. Super Admin only.
- */
-export async function updateLeadStudentDetails(
-  leadId: string,
-  input: z.input<typeof editLeadStudentSchema>
-) {
+export async function updateLeadFromForm(leadId: string, formData: FormData) {
   const user = await requireRole(["SUPER_ADMIN"]);
   const lead = await prisma.lead.findUnique({
     where: { id: leadId },
-    select: { id: true, student: true },
+    select: { id: true, expectedClosingDate: true, student: true },
   });
   if (!lead) return { error: "Lead not found" };
 
-  return applyLeadStudentEdit(user.id, lead, input, [`/admin/leads/${leadId}`, "/admin/leads"]);
-}
-
-/**
- * Agency-side edit of a lead's student record. Agency owner/admin (whole agency)
- * and branch manager (own branch) may edit leads within their scope.
- */
-export async function updateAgencyLeadStudentDetails(
-  leadId: string,
-  input: z.input<typeof editLeadStudentSchema>
-) {
-  const user = await requireRole(["AGENCY_OWNER", "AGENCY_ADMIN", "BRANCH_MANAGER"]);
-  const scopeWhere = await getAgencyLeadWhere(user);
-  const lead = await prisma.lead.findFirst({
-    where: { id: leadId, ...scopeWhere } as Prisma.LeadWhereInput,
-    select: { id: true, student: true },
-  });
-  if (!lead) return { error: "Lead not found" };
-
-  return applyLeadStudentEdit(user.id, lead, input, [`/agency/leads/${leadId}`, "/agency/leads"]);
+  return applyLeadFormEdit(user.id, lead, formData, [`/admin/leads/${leadId}`, "/admin/leads"]);
 }

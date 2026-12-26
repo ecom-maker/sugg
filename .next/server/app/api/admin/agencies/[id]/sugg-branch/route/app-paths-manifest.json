@@ -1,0 +1,3 @@
+{
+  "/api/admin/agencies/[id]/sugg-branch/route": "app/api/admin/agencies/[id]/sugg-branch/route.js"
+}

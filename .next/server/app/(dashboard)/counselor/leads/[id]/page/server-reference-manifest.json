@@ -1,0 +1,77 @@
+{
+  "node": {
+    "00365adae2ef84fdca014050eb705afccd1725c894": {
+      "workers": {
+        "app/(dashboard)/counselor/leads/[id]/page": {
+          "moduleId": 82525,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        }
+      },
+      "exportedName": "acceptCollegeTerms",
+      "filename": "src/actions/college-terms.ts"
+    },
+    "00e882bf23e1353a0d4518e6257440054cadcce4ed": {
+      "workers": {
+        "app/(dashboard)/counselor/leads/[id]/page": {
+          "moduleId": 82525,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        }
+      },
+      "exportedName": "acceptAgencyTerms",
+      "filename": "src/actions/agency-terms.ts"
+    },
+    "7c39601f840eed43bd2e39483898c382c1ccf7f265": {
+      "workers": {
+        "app/(dashboard)/counselor/leads/[id]/page": {
+          "moduleId": 82525,
+          "async": false,
+          "exportedName": "updateLeadStatus",
+          "filename": "src/actions/leads.ts"
+        }
+      },
+      "exportedName": "updateLeadStatus",
+      "filename": "src/actions/leads.ts"
+    },
+    "60543347b2d8743c043adabf712a451980fdf5b40e": {
+      "workers": {
+        "app/(dashboard)/counselor/leads/[id]/page": {
+          "moduleId": 82525,
+          "async": false,
+          "exportedName": "addLeadNote",
+          "filename": "src/actions/leads.ts"
+        }
+      },
+      "exportedName": "addLeadNote",
+      "filename": "src/actions/leads.ts"
+    },
+    "60bed7ecd473cc519a627e366dab6825e2a44d6665": {
+      "workers": {
+        "app/(dashboard)/counselor/leads/[id]/page": {
+          "moduleId": 82525,
+          "async": false,
+          "exportedName": "updateLeadDetails",
+          "filename": "src/actions/leads.ts"
+        }
+      },
+      "exportedName": "updateLeadDetails",
+      "filename": "src/actions/leads.ts"
+    },
+    "60654e163726bf1075fc735192e961921446b7b82c": {
+      "workers": {
+        "app/(dashboard)/counselor/leads/[id]/page": {
+          "moduleId": 82525,
+          "async": false,
+          "exportedName": "updateExpectedClosingDate",
+          "filename": "src/actions/leads.ts"
+        }
+      },
+      "exportedName": "updateExpectedClosingDate",
+      "filename": "src/actions/leads.ts"
+    }
+  },
+  "edge": {}
+}

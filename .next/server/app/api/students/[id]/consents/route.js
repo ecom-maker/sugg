@@ -1,6 +1,6 @@
 var R=require("../../../../../chunks/[turbopack]_runtime.js")("server/app/api/students/[id]/consents/route.js")
-R.c("server/chunks/[root-of-the-server]__18ik-po._.js")
-R.c("server/chunks/[root-of-the-server]__04wwl64._.js")
+R.c("server/chunks/_20j9ibh._.js")
+R.c("server/chunks/[root-of-the-server]__0nlt63w._.js")
 R.c("server/chunks/src_actions_student-profile_ts_0gljvp6._.js")
 R.c("server/chunks/node_modules_zod_v3_external_1pf3m_7.js")
 R.c("server/chunks/[root-of-the-server]__20-_5um._.js")

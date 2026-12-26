@@ -1,0 +1,3 @@
+module.exports=[65361,a=>{"use strict";var b=a.i(87924),c=a.i(72131);let d={weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit",hour12:!0};a.s(["LocalDateTime",0,function({value:a,options:e}){let f=e??d,[g,h]=(0,c.useState)(()=>new Date(a).toLocaleString("en-IN",{...f,timeZone:"UTC"}));return(0,c.useEffect)(()=>{h(new Date(a).toLocaleString(void 0,f))},["object"==typeof a?+a:a]),(0,b.jsx)("span",{suppressHydrationWarning:!0,children:g})}])}];
+
+//# sourceMappingURL=src_components_ui_local-datetime_tsx_10f6mb6._.js.map

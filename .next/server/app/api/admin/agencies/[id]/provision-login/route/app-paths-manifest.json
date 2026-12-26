@@ -1,0 +1,3 @@
+{
+  "/api/admin/agencies/[id]/provision-login/route": "app/api/admin/agencies/[id]/provision-login/route.js"
+}

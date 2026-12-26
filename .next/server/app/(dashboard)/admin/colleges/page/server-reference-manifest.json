@@ -1,9 +1,33 @@
 {
   "node": {
-    "706ee476dd0c721ba95fb6558ba9f28a469e3800da": {
+    "00365adae2ef84fdca014050eb705afccd1725c894": {
       "workers": {
         "app/(dashboard)/admin/colleges/page": {
-          "moduleId": 14032,
+          "moduleId": 17098,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        }
+      },
+      "exportedName": "acceptCollegeTerms",
+      "filename": "src/actions/college-terms.ts"
+    },
+    "00e882bf23e1353a0d4518e6257440054cadcce4ed": {
+      "workers": {
+        "app/(dashboard)/admin/colleges/page": {
+          "moduleId": 17098,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        }
+      },
+      "exportedName": "acceptAgencyTerms",
+      "filename": "src/actions/agency-terms.ts"
+    },
+    "703db5a99282c2b891daf4ca249bca430b595423d6": {
+      "workers": {
+        "app/(dashboard)/admin/colleges/page": {
+          "moduleId": 17098,
           "async": false,
           "exportedName": "updateCollegeStatus",
           "filename": "src/actions/colleges.ts"

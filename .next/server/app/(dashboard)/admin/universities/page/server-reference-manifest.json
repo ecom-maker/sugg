@@ -1,9 +1,33 @@
 {
   "node": {
-    "40ffccf11600637138bcc11f6d1dced0e6c76705f5": {
+    "00365adae2ef84fdca014050eb705afccd1725c894": {
       "workers": {
         "app/(dashboard)/admin/universities/page": {
-          "moduleId": 95660,
+          "moduleId": 85348,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        }
+      },
+      "exportedName": "acceptCollegeTerms",
+      "filename": "src/actions/college-terms.ts"
+    },
+    "00e882bf23e1353a0d4518e6257440054cadcce4ed": {
+      "workers": {
+        "app/(dashboard)/admin/universities/page": {
+          "moduleId": 85348,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        }
+      },
+      "exportedName": "acceptAgencyTerms",
+      "filename": "src/actions/agency-terms.ts"
+    },
+    "40456b97ac26aa240883ac825edc985d8aa8e159f5": {
+      "workers": {
+        "app/(dashboard)/admin/universities/page": {
+          "moduleId": 85348,
           "async": false,
           "exportedName": "archiveUniversity",
           "filename": "src/actions/universities.ts"
@@ -12,10 +36,10 @@
       "exportedName": "archiveUniversity",
       "filename": "src/actions/universities.ts"
     },
-    "4000ff4044ba03afa5827da7d22b9b7b8da1c58cf2": {
+    "40d4c71c3254400d45fb9532f94d268aaebf59aa9c": {
       "workers": {
         "app/(dashboard)/admin/universities/page": {
-          "moduleId": 95660,
+          "moduleId": 85348,
           "async": false,
           "exportedName": "deleteUniversity",
           "filename": "src/actions/universities.ts"
@@ -24,10 +48,10 @@
       "exportedName": "deleteUniversity",
       "filename": "src/actions/universities.ts"
     },
-    "606c75a46c411aa4bb31d87d381def3d1896e11b9a": {
+    "60c9f324fff6ed12aa353e083eac138733edb05fc8": {
       "workers": {
         "app/(dashboard)/admin/universities/page": {
-          "moduleId": 95660,
+          "moduleId": 85348,
           "async": false,
           "exportedName": "setUniversityStatus",
           "filename": "src/actions/universities.ts"

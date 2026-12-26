@@ -5,9 +5,16 @@ import { requireRole } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
-import { LeadEditForm, type LeadEditValues } from "@/components/leads/lead-edit-form";
+import { LeadCaptureForm } from "@/components/leads/lead-capture-form";
+import { updateLeadFromForm } from "@/actions/leads";
 
 export const metadata: Metadata = { title: "Edit lead" };
+
+const splitList = (v: string | null) =>
+  (v ?? "")
+    .split(",")
+    .map((x) => x.trim())
+    .filter(Boolean);
 
 export default async function EditLeadPage({ params }: { params: Promise<{ id: string }> }) {
   await requireRole(["SUPER_ADMIN"]);
@@ -15,41 +22,39 @@ export default async function EditLeadPage({ params }: { params: Promise<{ id: s
 
   const lead = await prisma.lead.findUnique({
     where: { id },
-    select: { id: true, code: true, student: true },
+    select: { id: true, code: true, expectedClosingDate: true, student: true },
   });
   if (!lead) notFound();
 
   const s = lead.student;
-  const initial: LeadEditValues = {
+  const initial = {
     name: s.name ?? "",
     mobile: s.mobile ?? "",
     email: s.email ?? "",
     city: s.city ?? "",
-    country: s.country ?? "",
-    educationLevel: s.educationLevel ?? "",
     qualification: s.qualification ?? "",
-    interestedCourse: s.interestedCourse ?? "",
-    preferredCollege: s.preferredCollege ?? "",
-    preferredCountry: s.preferredCountry ?? "",
-    shortlistedCollege: s.shortlistedCollege ?? "",
-    budget: s.budget != null ? String(s.budget) : "",
-    budgetMin: s.budgetMin != null ? String(s.budgetMin) : "",
+    expectedClosingDate: lead.expectedClosingDate ? lead.expectedClosingDate.toISOString().slice(0, 10) : "",
+    feeMin: s.budgetMin != null ? Number(s.budgetMin) : 0,
+    feeMax: s.budget != null ? Number(s.budget) : undefined,
+    courses: splitList(s.interestedCourse),
+    preferredColleges: splitList(s.preferredCollege),
   };
 
   return (
-    <div className="p-6 space-y-5 max-w-3xl">
-      <Button asChild variant="ghost" size="sm" className="-ml-2">
+    <div className="p-6 space-y-4 max-w-3xl">
+      <Button asChild variant="ghost" size="sm" className="-ml-2 gap-2">
         <Link href={`/admin/leads/${id}`}>
-          <ArrowLeft className="w-4 h-4 mr-2" /> Back to lead
+          <ArrowLeft className="w-4 h-4" /> Back to lead
         </Link>
       </Button>
-
-      <div className="flex items-center gap-3 flex-wrap">
-        <h1 className="text-2xl font-bold">Edit lead</h1>
-        {lead.code && <span className="font-mono text-sm text-muted-foreground">{lead.code}</span>}
-      </div>
-
-      <LeadEditForm leadId={lead.id} initial={initial} />
+      <LeadCaptureForm
+        mode="edit"
+        action={updateLeadFromForm.bind(null, lead.id)}
+        redirectTo={`/admin/leads/${id}`}
+        initial={initial}
+        title="Edit Lead"
+        subtitle={lead.code ? `Update lead ${lead.code}.` : "Update this student lead."}
+      />
     </div>
   );
 }

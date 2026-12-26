@@ -1,9 +1,33 @@
 {
   "node": {
-    "60bdbb4e67e9e4e4059f06e5e61a2d447167c0eddd": {
+    "00365adae2ef84fdca014050eb705afccd1725c894": {
       "workers": {
         "app/(dashboard)/students/[id]/page": {
-          "moduleId": 98699,
+          "moduleId": 62104,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        }
+      },
+      "exportedName": "acceptCollegeTerms",
+      "filename": "src/actions/college-terms.ts"
+    },
+    "00e882bf23e1353a0d4518e6257440054cadcce4ed": {
+      "workers": {
+        "app/(dashboard)/students/[id]/page": {
+          "moduleId": 62104,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        }
+      },
+      "exportedName": "acceptAgencyTerms",
+      "filename": "src/actions/agency-terms.ts"
+    },
+    "6028990b2df1c45cb3513c5aeb7f19e906bed3a3bc": {
+      "workers": {
+        "app/(dashboard)/students/[id]/page": {
+          "moduleId": 62104,
           "async": false,
           "exportedName": "createEducationHistory",
           "filename": "src/actions/student-profile.ts"

@@ -1,0 +1,65 @@
+{
+  "node": {
+    "00365adae2ef84fdca014050eb705afccd1725c894": {
+      "workers": {
+        "app/(dashboard)/admin/colleges/[id]/edit/page": {
+          "moduleId": 40000,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        }
+      },
+      "exportedName": "acceptCollegeTerms",
+      "filename": "src/actions/college-terms.ts"
+    },
+    "00e882bf23e1353a0d4518e6257440054cadcce4ed": {
+      "workers": {
+        "app/(dashboard)/admin/colleges/[id]/edit/page": {
+          "moduleId": 40000,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        }
+      },
+      "exportedName": "acceptAgencyTerms",
+      "filename": "src/actions/agency-terms.ts"
+    },
+    "60c8ad542a5d320ae4a51b0a75b29d1dcd88953d50": {
+      "workers": {
+        "app/(dashboard)/admin/colleges/[id]/edit/page": {
+          "moduleId": 40000,
+          "async": false,
+          "exportedName": "updateCollegeProfile",
+          "filename": "src/actions/college-profile.ts"
+        }
+      },
+      "exportedName": "updateCollegeProfile",
+      "filename": "src/actions/college-profile.ts"
+    },
+    "60f29bfe458246ae4b7ad0944163e5f1a06b706136": {
+      "workers": {
+        "app/(dashboard)/admin/colleges/[id]/edit/page": {
+          "moduleId": 40000,
+          "async": false,
+          "exportedName": "resetCollegeLogin",
+          "filename": "src/actions/college-login.ts"
+        }
+      },
+      "exportedName": "resetCollegeLogin",
+      "filename": "src/actions/college-login.ts"
+    },
+    "60d96e2f8a94eb97e58c9c65dacdca732e138ee1fc": {
+      "workers": {
+        "app/(dashboard)/admin/colleges/[id]/edit/page": {
+          "moduleId": 40000,
+          "async": false,
+          "exportedName": "changeCollegeLoginEmail",
+          "filename": "src/actions/college-login.ts"
+        }
+      },
+      "exportedName": "changeCollegeLoginEmail",
+      "filename": "src/actions/college-login.ts"
+    }
+  },
+  "edge": {}
+}

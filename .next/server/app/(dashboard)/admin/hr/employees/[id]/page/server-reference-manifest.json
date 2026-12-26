@@ -1,0 +1,65 @@
+{
+  "node": {
+    "00365adae2ef84fdca014050eb705afccd1725c894": {
+      "workers": {
+        "app/(dashboard)/admin/hr/employees/[id]/page": {
+          "moduleId": 43429,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        }
+      },
+      "exportedName": "acceptCollegeTerms",
+      "filename": "src/actions/college-terms.ts"
+    },
+    "00e882bf23e1353a0d4518e6257440054cadcce4ed": {
+      "workers": {
+        "app/(dashboard)/admin/hr/employees/[id]/page": {
+          "moduleId": 43429,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        }
+      },
+      "exportedName": "acceptAgencyTerms",
+      "filename": "src/actions/agency-terms.ts"
+    },
+    "604fa31169759e099982a2f3405a7c8545d56d4801": {
+      "workers": {
+        "app/(dashboard)/admin/hr/employees/[id]/page": {
+          "moduleId": 43429,
+          "async": false,
+          "exportedName": "provisionEmployeeLogin",
+          "filename": "src/actions/employees.ts"
+        }
+      },
+      "exportedName": "provisionEmployeeLogin",
+      "filename": "src/actions/employees.ts"
+    },
+    "6095b10a0720b40e72cc95ac0d53e1c6c2a7631dc6": {
+      "workers": {
+        "app/(dashboard)/admin/hr/employees/[id]/page": {
+          "moduleId": 43429,
+          "async": false,
+          "exportedName": "setEmployeeCapabilities",
+          "filename": "src/actions/employees.ts"
+        }
+      },
+      "exportedName": "setEmployeeCapabilities",
+      "filename": "src/actions/employees.ts"
+    },
+    "70530adf8106c2d1d2e76588abd41339b6cb8025eb": {
+      "workers": {
+        "app/(dashboard)/admin/hr/employees/[id]/page": {
+          "moduleId": 43429,
+          "async": false,
+          "exportedName": "updateEmployeeStatus",
+          "filename": "src/actions/employees.ts"
+        }
+      },
+      "exportedName": "updateEmployeeStatus",
+      "filename": "src/actions/employees.ts"
+    }
+  },
+  "edge": {}
+}

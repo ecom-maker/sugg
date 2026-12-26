@@ -1,4 +1,41 @@
 {
-  "node": {},
+  "node": {
+    "00365adae2ef84fdca014050eb705afccd1725c894": {
+      "workers": {
+        "app/(dashboard)/agency/branches/[id]/page": {
+          "moduleId": 40118,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        }
+      },
+      "exportedName": "acceptCollegeTerms",
+      "filename": "src/actions/college-terms.ts"
+    },
+    "00e882bf23e1353a0d4518e6257440054cadcce4ed": {
+      "workers": {
+        "app/(dashboard)/agency/branches/[id]/page": {
+          "moduleId": 40118,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        }
+      },
+      "exportedName": "acceptAgencyTerms",
+      "filename": "src/actions/agency-terms.ts"
+    },
+    "705ef73022e9c06e1b482621bf86fe89b87481b23a": {
+      "workers": {
+        "app/(dashboard)/agency/branches/[id]/page": {
+          "moduleId": 40118,
+          "async": false,
+          "exportedName": "updateAgencyStaffStatus",
+          "filename": "src/actions/agency-staff.ts"
+        }
+      },
+      "exportedName": "updateAgencyStaffStatus",
+      "filename": "src/actions/agency-staff.ts"
+    }
+  },
   "edge": {}
 }
