@@ -27,13 +27,32 @@ interface Rec {
   fee: number | null;
 }
 
+export interface LeadCaptureInitial {
+  name?: string;
+  mobile?: string;
+  email?: string;
+  city?: string;
+  qualification?: string;
+  expectedClosingDate?: string;
+  feeMin?: number;
+  feeMax?: number;
+  courses?: string[];
+  preferredColleges?: string[];
+}
+
 interface Props {
-  /** Server action that creates the lead from FormData. */
+  /** Server action that creates/updates the lead from FormData. */
   action: (formData: FormData) => Promise<{ error?: unknown; success?: boolean; leadId?: string } | void>;
-  /** Where to go after a successful create. */
+  /** Where to go after a successful submit. */
   redirectTo: string;
   /** Optional branch targeting (e.g. an agency owner/admin picking a branch). */
   branchOptions?: { value: string; label: string }[];
+  /** "create" (default) or "edit" — edit prefills and relaxes the closing-date requirement. */
+  mode?: "create" | "edit";
+  /** Prefilled values for edit mode. */
+  initial?: LeadCaptureInitial;
+  title?: string;
+  subtitle?: string;
 }
 
 function money(n: number | null) {
@@ -44,24 +63,25 @@ function money(n: number | null) {
 const MAX_FEE = 5000000; // ₹50 lakh cap for the Max Fees slider
 const FEE_STEP = 25000;
 
-export function LeadCaptureForm({ action, redirectTo, branchOptions }: Props) {
+export function LeadCaptureForm({ action, redirectTo, branchOptions, mode = "create", initial, title, subtitle }: Props) {
   const router = useRouter();
-  const [name, setName] = useState("");
-  const [mobile, setMobile] = useState("");
-  const [email, setEmail] = useState("");
-  const [city, setCity] = useState("");
-  const [qualification, setQualification] = useState("");
-  const [expectedClosingDate, setExpectedClosingDate] = useState("");
+  const isEdit = mode === "edit";
+  const [name, setName] = useState(initial?.name ?? "");
+  const [mobile, setMobile] = useState(initial?.mobile ?? "");
+  const [email, setEmail] = useState(initial?.email ?? "");
+  const [city, setCity] = useState(initial?.city ?? "");
+  const [qualification, setQualification] = useState(initial?.qualification ?? "");
+  const [expectedClosingDate, setExpectedClosingDate] = useState(initial?.expectedClosingDate ?? "");
   const [branchId, setBranchId] = useState("");
-  const [feeMin, setFeeMin] = useState(0);
-  const [feeMax, setFeeMax] = useState(MAX_FEE);
-  const [courses, setCourses] = useState<string[]>([]);
+  const [feeMin, setFeeMin] = useState(initial?.feeMin ?? 0);
+  const [feeMax, setFeeMax] = useState(initial?.feeMax ?? MAX_FEE);
+  const [courses, setCourses] = useState<string[]>(initial?.courses ?? []);
   const [courseInput, setCourseInput] = useState("");
   const [courseResults, setCourseResults] = useState<CatalogCourse[]>([]);
   const [courseOpen, setCourseOpen] = useState(false);
   const [courseLoading, setCourseLoading] = useState(false);
   const courseBoxRef = useRef<HTMLDivElement>(null);
-  const [preferredColleges, setPreferredColleges] = useState<string[]>([]);
+  const [preferredColleges, setPreferredColleges] = useState<string[]>(initial?.preferredColleges ?? []);
   const [preferredInput, setPreferredInput] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -155,7 +175,7 @@ export function LeadCaptureForm({ action, redirectTo, branchOptions }: Props) {
       toast({ title: "Name and a valid mobile number are required", variant: "destructive" });
       return;
     }
-    if (!expectedClosingDate) {
+    if (!isEdit && !expectedClosingDate) {
       toast({ title: "Expected closing date is required", variant: "destructive" });
       return;
     }
@@ -183,7 +203,7 @@ export function LeadCaptureForm({ action, redirectTo, branchOptions }: Props) {
         toast({ title: "Error", description: msg ?? "Could not add lead", variant: "destructive" });
         return;
       }
-      toast({ title: "Lead added" });
+      toast({ title: isEdit ? "Lead updated" : "Lead added" });
       router.push(redirectTo);
       router.refresh();
     } finally {
@@ -194,8 +214,10 @@ export function LeadCaptureForm({ action, redirectTo, branchOptions }: Props) {
   return (
     <form onSubmit={submit} className="space-y-6 max-w-3xl">
       <div>
-        <h1 className="text-2xl font-bold">Add Lead</h1>
-        <p className="text-muted-foreground text-sm mt-1">Create a new student lead.</p>
+        <h1 className="text-2xl font-bold">{title ?? (isEdit ? "Edit Lead" : "Add Lead")}</h1>
+        <p className="text-muted-foreground text-sm mt-1">
+          {subtitle ?? (isEdit ? "Update this student lead." : "Create a new student lead.")}
+        </p>
       </div>
 
       <div className="rounded-lg border bg-card p-5 grid gap-4 sm:grid-cols-2">
@@ -220,8 +242,8 @@ export function LeadCaptureForm({ action, redirectTo, branchOptions }: Props) {
           <Input value={qualification} onChange={(e) => setQualification(e.target.value)} placeholder="e.g. 12th, Diploma" />
         </div>
         <div className="space-y-1.5">
-          <Label>Expected Closing Date *</Label>
-          <Input type="date" required value={expectedClosingDate} onChange={(e) => setExpectedClosingDate(e.target.value)} />
+          <Label>Expected Closing Date {!isEdit && "*"}</Label>
+          <Input type="date" required={!isEdit} value={expectedClosingDate} onChange={(e) => setExpectedClosingDate(e.target.value)} />
         </div>
         {branchOptions && branchOptions.length > 0 && (
           <div className="space-y-1.5 sm:col-span-2">
@@ -399,7 +421,7 @@ export function LeadCaptureForm({ action, redirectTo, branchOptions }: Props) {
         <Button type="button" variant="outline" onClick={() => router.back()} disabled={loading}>Cancel</Button>
         <Button type="submit" disabled={loading} className="gap-2">
           {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <UserPlus className="w-4 h-4" />}
-          Add Lead
+          {isEdit ? "Save changes" : "Add Lead"}
         </Button>
       </div>
     </form>
