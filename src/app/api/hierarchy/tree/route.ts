@@ -4,7 +4,7 @@ import { getAuthUser } from "@/lib/auth";
 import { canAccessHierarchy, getHierarchyScope } from "@/lib/hierarchy-scope";
 import { getNodeMetrics } from "@/lib/hierarchy-metrics";
 
-type TreeLevel = "country" | "state" | "district" | "branch" | "team" | "counselor";
+type TreeLevel = "country" | "state" | "district" | "agency" | "counselor";
 
 export async function GET(request: NextRequest) {
   const user = await getAuthUser();
@@ -73,70 +73,63 @@ async function loadTreeLevel(
       const districts = await prisma.district.findMany({
         where: { stateId: parentId, status: "ACTIVE" },
         orderBy: { districtName: "asc" },
+        // Each district maps to a single Sugg branch — surface its name inline.
+        include: {
+          suggBranches: {
+            where: { status: "ACTIVE" },
+            select: { branchName: true },
+            take: 1,
+          },
+        },
       });
       return districts.map((d) => ({
         id: d.id,
         type: "district" as const,
         label: d.districtName,
+        subtitle: d.suggBranches[0]?.branchName,
         hasChildren: true,
       }));
     }
 
-    case "branch": {
+    // Agencies mapped to the Sugg branch that covers this district.
+    case "agency": {
       if (!parentId) throw new Error("parentId required");
-      const branchWhere = {
-        districtId: parentId,
-        status: "ACTIVE" as const,
-        ...(scope.agencyId ? { agencyId: scope.agencyId } : {}),
-        ...(scope.branchId ? { id: scope.branchId } : {}),
-      };
-      const branches = await prisma.agencyBranch.findMany({
-        where: branchWhere,
-        orderBy: { branchName: "asc" },
-        include: { agency: { select: { name: true } } },
+      const agencies = await prisma.agency.findMany({
+        where: {
+          suggBranch: { districtId: parentId },
+          approvalStatus: "APPROVED",
+          ...(scope.agencyId ? { id: scope.agencyId } : {}),
+        },
+        orderBy: { name: "asc" },
+        select: { id: true, name: true, city: true },
       });
-      return branches.map((b) => ({
-        id: b.id,
-        type: "branch" as const,
-        label: b.branchName,
-        subtitle: b.agency.name,
+      return agencies.map((a) => ({
+        id: a.id,
+        type: "agency" as const,
+        label: a.name,
+        subtitle: a.city ?? undefined,
         hasChildren: true,
       }));
     }
 
-    case "team": {
-      if (!parentId) throw new Error("parentId required");
-      const teams = await prisma.team.findMany({
-        where: { branchId: parentId, status: { not: "ARCHIVED" } },
-        orderBy: { teamName: "asc" },
-      });
-      return teams.map((t) => ({
-        id: t.id,
-        type: "team" as const,
-        label: t.teamName,
-        subtitle: t.needsReview ? "Needs review" : undefined,
-        hasChildren: true,
-        needsReview: t.needsReview,
-      }));
-    }
-
+    // Counselors belonging to the agency.
     case "counselor": {
       if (!parentId) throw new Error("parentId required");
-      const members = await prisma.teamMember.findMany({
-        where: { teamId: parentId, status: "ACTIVE" },
-        include: {
-          counselor: {
-            include: { user: { select: { id: true, fullName: true, role: true } } },
-          },
+      const members = await prisma.agencyUser.findMany({
+        where: {
+          agencyId: parentId,
+          status: "ACTIVE",
+          user: { role: "AGENCY_COUNSELOR" },
         },
+        include: { user: { select: { id: true, fullName: true, role: true } } },
       });
       return members.map((m) => ({
-        id: m.counselor.user.id,
+        id: m.user.id,
         type: "counselor" as const,
-        label: m.counselor.user.fullName,
-        subtitle: m.counselor.user.role.replace(/_/g, " "),
+        label: m.user.fullName,
+        subtitle: m.user.role.replace(/_/g, " "),
         hasChildren: false,
-        agencyUserId: m.counselor.id,
+        agencyUserId: m.id,
       }));
     }
 

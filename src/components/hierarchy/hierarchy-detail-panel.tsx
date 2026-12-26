@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
-type NodeType = "country" | "state" | "district" | "branch" | "team" | "counselor";
+type NodeType = "country" | "state" | "district" | "agency" | "counselor";
 
 interface SelectedNode {
   id: string;
@@ -27,9 +27,8 @@ interface HierarchyDetailPanelProps {
 const TYPE_LABELS: Record<NodeType, string> = {
   country: "Country",
   state: "State",
-  district: "District",
-  branch: "Branch",
-  team: "Team",
+  district: "District / Branch",
+  agency: "Agency",
   counselor: "Counselor",
 };
 
@@ -74,7 +73,7 @@ export function HierarchyDetailPanel({ node, breadcrumb }: HierarchyDetailPanelP
         {node.needsReview && (
           <div className="flex items-center gap-1.5 mt-2 text-amber-700 text-xs bg-amber-50 border border-amber-200 rounded-md px-2 py-1.5">
             <AlertTriangle className="w-3.5 h-3.5" />
-            Branch district changed — team needs review
+            Needs review
           </div>
         )}
       </div>
@@ -98,14 +97,9 @@ export function HierarchyDetailPanel({ node, breadcrumb }: HierarchyDetailPanelP
         )}
       </div>
 
-      {node.type === "team" && (
+      {node.type === "agency" && (
         <Button variant="outline" size="sm" asChild className="w-full">
-          <Link href={`/agency/teams/${node.id}`}>Manage Team</Link>
-        </Button>
-      )}
-      {node.type === "branch" && (
-        <Button variant="outline" size="sm" asChild className="w-full">
-          <Link href={`/agency/branches/${node.id}`}>View Branch</Link>
+          <Link href={`/admin/agencies/${node.id}`}>View Agency</Link>
         </Button>
       )}
     </div>

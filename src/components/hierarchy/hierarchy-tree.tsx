@@ -6,7 +6,6 @@ import {
   ChevronDown,
   Globe,
   Map,
-  MapPin,
   Building2,
   Users,
   User,
@@ -16,7 +15,7 @@ import { cn } from "@/lib/utils";
 import { MetricsBadge } from "./metrics-badge";
 import type { HierarchyMetrics } from "@/lib/hierarchy-metrics";
 
-type NodeType = "country" | "state" | "district" | "branch" | "team" | "counselor";
+type NodeType = "country" | "state" | "district" | "agency" | "counselor";
 
 interface TreeNode {
   id: string;
@@ -32,18 +31,16 @@ interface TreeNode {
 const ICONS: Record<NodeType, React.ElementType> = {
   country: Globe,
   state: Map,
-  district: MapPin,
-  branch: Building2,
-  team: Users,
+  district: Building2,
+  agency: Users,
   counselor: User,
 };
 
 const CHILD_LEVEL: Partial<Record<NodeType, NodeType>> = {
   country: "state",
   state: "district",
-  district: "branch",
-  branch: "team",
-  team: "counselor",
+  district: "agency",
+  agency: "counselor",
 };
 
 interface HierarchyTreeProps {
@@ -119,7 +116,7 @@ export function HierarchyTree({ onSelectNode, readOnly = false }: HierarchyTreeP
           className={cn(
             "w-full flex items-start gap-2 px-3 py-2.5 rounded-lg text-left transition-colors",
             isSelected ? "bg-primary/10 border border-primary/20" : "hover:bg-muted/50",
-            readOnly && node.type === "branch" && depth === 0 && "cursor-default"
+            readOnly && node.type === "district" && depth === 0 && "cursor-default"
           )}
           style={{ paddingLeft: `${12 + depth * 20}px` }}
         >
