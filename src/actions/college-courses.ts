@@ -26,7 +26,11 @@ interface CourseData {
   commissionRules?: SlabRule[];
 }
 
-export async function upsertCourse(courseId: string | undefined, data: CourseData) {
+export async function upsertCourse(
+  courseId: string | undefined,
+  data: CourseData,
+  collegeId?: string
+) {
   const user = await getAuthUser();
   if (!user || !["COLLEGE_ADMIN", "SUPER_ADMIN"].includes(user.role)) {
     return { error: "Unauthorized" };
@@ -102,10 +106,32 @@ export async function upsertCourse(courseId: string | undefined, data: CourseDat
       });
     }
     revalidatePath(`/admin/colleges/${existing.collegeId}`);
+    revalidatePath(`/admin/colleges/${existing.collegeId}/edit`);
   } else {
-    if (!college) return { error: "No college found for your account" };
-    await prisma.course.create({ data: { ...payload, collegeId: college.id } });
-    revalidatePath(`/admin/colleges/${college.id}`);
+    // College admin creates for their own college; Super Admin may target any
+    // college via collegeId.
+    const targetCollegeId = college?.id ?? (user.role === "SUPER_ADMIN" ? collegeId : undefined);
+    if (!targetCollegeId) return { error: "No college specified" };
+    if (!college) {
+      const exists = await prisma.college.findUnique({
+        where: { id: targetCollegeId },
+        select: { id: true, name: true },
+      });
+      if (!exists) return { error: "College not found" };
+    }
+
+    const created = await prisma.course.create({ data: { ...payload, collegeId: targetCollegeId } });
+    await prisma.auditLog.create({
+      data: {
+        userId: user.id,
+        action: "COURSE_CREATED",
+        resource: "College",
+        resourceId: targetCollegeId,
+        newValue: { course: created.name, degreeType: created.degreeType } as Prisma.InputJsonValue,
+      },
+    });
+    revalidatePath(`/admin/colleges/${targetCollegeId}`);
+    revalidatePath(`/admin/colleges/${targetCollegeId}/edit`);
   }
 
   revalidatePath("/college/courses");
