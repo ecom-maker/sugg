@@ -647,3 +647,122 @@ export async function assignLeadBranches(
   revalidatePath(`/admin/leads/${leadId}`);
   return { success: true };
 }
+
+/**
+ * Admin edit of a lead's student record (the fields shown on the admin lead
+ * detail page). Super Admin only. Mobile is re-normalized and checked for
+ * uniqueness; every changed field is written to the audit log.
+ */
+const editLeadStudentSchema = z.object({
+  name: z.string().trim().min(1, "Name is required"),
+  mobile: z.string().trim().min(10, "Enter a valid mobile number"),
+  email: z.string().trim().optional().nullable(),
+  city: z.string().trim().optional().nullable(),
+  country: z.string().trim().optional().nullable(),
+  educationLevel: z.string().trim().optional().nullable(),
+  qualification: z.string().trim().optional().nullable(),
+  interestedCourse: z.string().trim().optional().nullable(),
+  preferredCollege: z.string().trim().optional().nullable(),
+  preferredCountry: z.string().trim().optional().nullable(),
+  shortlistedCollege: z.string().trim().optional().nullable(),
+  budget: z.string().trim().optional().nullable(),
+  budgetMin: z.string().trim().optional().nullable(),
+});
+
+export async function updateLeadStudentDetails(
+  leadId: string,
+  input: z.input<typeof editLeadStudentSchema>
+) {
+  const user = await requireRole(["SUPER_ADMIN"]);
+
+  const parsed = editLeadStudentSchema.safeParse(input);
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
+  }
+  const d = parsed.data;
+
+  const lead = await prisma.lead.findUnique({
+    where: { id: leadId },
+    select: { id: true, studentId: true, student: true },
+  });
+  if (!lead) return { error: "Lead not found" };
+
+  const s = lead.student;
+  const txt = (v: string | null | undefined) => (v && v.trim() !== "" ? v.trim() : null);
+  const num = (v: string | null | undefined) => (v && v.trim() !== "" ? parseFloat(v) : null);
+
+  const normalizedMobile = normalizeMobileE164(d.mobile);
+  const mobileChanged = d.mobile !== s.mobile;
+  if (mobileChanged) {
+    const clash = await prisma.student.findFirst({
+      where: {
+        id: { not: s.id },
+        OR: [{ mobile: d.mobile }, { mobileNumberNormalized: normalizedMobile }],
+      },
+      select: { id: true },
+    });
+    if (clash) return { error: "Another student already uses this mobile number" };
+  }
+
+  const next = {
+    name: d.name.trim(),
+    mobile: d.mobile.trim(),
+    mobileNumberNormalized: normalizedMobile,
+    email: txt(d.email),
+    city: txt(d.city),
+    country: txt(d.country),
+    educationLevel: txt(d.educationLevel),
+    qualification: txt(d.qualification),
+    interestedCourse: txt(d.interestedCourse),
+    preferredCollege: txt(d.preferredCollege),
+    preferredCountry: txt(d.preferredCountry),
+    shortlistedCollege: txt(d.shortlistedCollege),
+    budget: num(d.budget),
+    budgetMin: num(d.budgetMin),
+  };
+
+  // Diff for the audit log (ignore the derived normalized-mobile field).
+  const oldValue: Record<string, unknown> = {};
+  const newValue: Record<string, unknown> = {};
+  (Object.keys(next) as (keyof typeof next)[]).forEach((k) => {
+    if (k === "mobileNumberNormalized") return;
+    const prev =
+      k === "budget" || k === "budgetMin"
+        ? s[k] != null
+          ? Number(s[k])
+          : null
+        : (s[k] as unknown) ?? null;
+    const nv = next[k] ?? null;
+    if (prev !== nv) {
+      oldValue[k] = prev;
+      newValue[k] = nv;
+    }
+  });
+
+  if (Object.keys(newValue).length === 0) return { success: true };
+
+  try {
+    await prisma.$transaction(async (tx) => {
+      await tx.student.update({ where: { id: s.id }, data: next });
+      await tx.auditLog.create({
+        data: {
+          userId: user.id,
+          action: "UPDATE_LEAD_DETAILS",
+          resource: "lead",
+          resourceId: leadId,
+          oldValue: oldValue as Prisma.InputJsonValue,
+          newValue: newValue as Prisma.InputJsonValue,
+        },
+      });
+    });
+  } catch (err) {
+    if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
+      return { error: "Another student already uses this mobile number" };
+    }
+    return { error: "Could not save the lead" };
+  }
+
+  revalidatePath(`/admin/leads/${leadId}`);
+  revalidatePath("/admin/leads");
+  return { success: true };
+}
