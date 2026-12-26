@@ -1,15 +1,25 @@
 import type { Metadata } from "next";
 import { requireRole } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Building2, Users, TrendingUp, DollarSign, MapPin, Phone, Mail, UserCheck } from "lucide-react";
 import Link from "next/link";
+import { AgencyStaffStatusControl } from "@/components/agency/agency-staff-status-control";
 
 export const metadata: Metadata = { title: "Branch Details" };
 
 export default async function BranchDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireRole(["AGENCY_OWNER", "AGENCY_ADMIN", "SUPER_ADMIN"]);
+  const user = await requireRole(["AGENCY_OWNER", "AGENCY_ADMIN", "BRANCH_MANAGER", "SUPER_ADMIN"]);
   const { id } = await params;
+
+  // An agency Branch Manager may only view the branch they belong to.
+  if (user.role === "BRANCH_MANAGER") {
+    const membership = await prisma.agencyUser.findFirst({
+      where: { branchId: id, user: { supabaseId: user.supabaseId } },
+      select: { id: true },
+    });
+    if (!membership) redirect("/unauthorized");
+  }
 
   const branch = await prisma.agencyBranch.findUnique({
     where: { id },
@@ -129,22 +139,29 @@ export default async function BranchDetailPage({ params }: { params: Promise<{ i
                 <th className="text-left px-4 py-3 font-medium">Name</th>
                 <th className="text-left px-4 py-3 font-medium">Role</th>
                 <th className="text-left px-4 py-3 font-medium">Email</th>
-                <th className="text-left px-4 py-3 font-medium">Status</th>
+                <th className="text-left px-4 py-3 font-medium">Status &amp; actions</th>
               </tr>
             </thead>
             <tbody className="divide-y">
               {branch.agencyUsers.length === 0 ? (
                 <tr><td colSpan={4} className="text-center py-8 text-muted-foreground">No staff in this branch</td></tr>
               ) : (
-                branch.agencyUsers.map(({ user: u }) => (
-                  <tr key={u.id} className="hover:bg-muted/30">
-                    <td className="px-4 py-3 font-medium">{u.fullName}</td>
-                    <td className="px-4 py-3 text-muted-foreground">{u.role.replace(/_/g, " ")}</td>
-                    <td className="px-4 py-3 text-muted-foreground">{u.email}</td>
+                branch.agencyUsers.map((au) => (
+                  <tr key={au.user.id} className="hover:bg-muted/30 align-top">
+                    <td className="px-4 py-3 font-medium">{au.user.fullName}</td>
+                    <td className="px-4 py-3 text-muted-foreground">{au.user.role.replace(/_/g, " ")}</td>
+                    <td className="px-4 py-3 text-muted-foreground">{au.user.email}</td>
                     <td className="px-4 py-3">
-                      <span className={`text-xs px-2 py-0.5 rounded-full ${u.isActive ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
-                        {u.isActive ? "Active" : "Inactive"}
-                      </span>
+                      <AgencyStaffStatusControl
+                        staffUserId={au.user.id}
+                        currentStatus={au.status}
+                        variant="inline"
+                        disabledReason={
+                          au.user.role === "AGENCY_OWNER"
+                            ? "Owner — status can't be changed"
+                            : undefined
+                        }
+                      />
                     </td>
                   </tr>
                 ))
