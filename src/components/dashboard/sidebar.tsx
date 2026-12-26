@@ -75,8 +75,8 @@ function getNavSections(role: AuthUser["role"]): NavSection[] {
           { title: "Universities", href: "/admin/universities", icon: GraduationCap },
           { title: "Colleges", href: "/admin/colleges", icon: Building2 },
           { title: "Course Catalog", href: "/admin/courses", icon: BookOpen },
-          { title: "Agencies", href: "/admin/agencies", icon: Briefcase },
           { title: "Sugg Branches", href: "/admin/sugg-branches", icon: GitBranch },
+          { title: "Agencies", href: "/admin/agencies", icon: Briefcase },
         ],
       },
       {

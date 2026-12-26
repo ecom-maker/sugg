@@ -67,13 +67,17 @@ export interface AgencyFormData {
 export function AgencyForm({
   agency,
   afterCreateHref,
+  suggBranches,
 }: {
   agency?: AgencyFormData;
   /** Where to go after a successful create (default: the admin agency area). */
   afterCreateHref?: string;
+  /** When provided (Super Admin create), lets the agency be mapped to a branch. */
+  suggBranches?: { id: string; branchName: string }[];
 }) {
   const router = useRouter();
   const isEdit = Boolean(agency?.id);
+  const [suggBranchId, setSuggBranchId] = useState<string>(NONE_ID);
 
   const [name, setName] = useState(agency?.name ?? "");
   const [email, setEmail] = useState(agency?.email ?? "");
@@ -154,6 +158,7 @@ export function AgencyForm({
         stateId: geo.stateId,
         districtId: geo.districtId,
         ...(isEdit ? { approvalStatus } : {}),
+        ...(!isEdit && suggBranches && suggBranchId !== NONE_ID ? { suggBranchId } : {}),
       };
 
       const res = await fetch(
@@ -277,6 +282,28 @@ export function AgencyForm({
           </div>
         </div>
         <GeoPicker value={geo} onChange={handleGeoChange} />
+
+        {!isEdit && suggBranches && (
+          <div className="space-y-1.5 border-t pt-4">
+            <Label>Map to Sugg Branch</Label>
+            <Select value={suggBranchId} onValueChange={setSuggBranchId}>
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={NONE_ID}>Auto (resolve from location)</SelectItem>
+                {suggBranches.map((b) => (
+                  <SelectItem key={b.id} value={b.id}>
+                    {b.branchName}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <p className="text-xs text-muted-foreground">
+              Leave on Auto to route by territory, or pick a branch to map this agency to it directly.
+            </p>
+          </div>
+        )}
       </div>
 
       <div className="rounded-lg border bg-card p-5 space-y-4">
