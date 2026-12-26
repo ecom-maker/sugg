@@ -10,6 +10,7 @@ import { calculateLeadScore } from "@/lib/utils";
 import { createNotification, NotificationMessages } from "@/lib/notifications";
 import { getSuggBranchScope } from "@/lib/sugg-branch-scope";
 import { resolveLeadAccess } from "@/lib/lead-access";
+import { getAgencyLeadWhere } from "@/lib/agency-access";
 import { Prisma } from "@prisma/client";
 import type { LeadStatus } from "@/types";
 
@@ -688,24 +689,24 @@ const editLeadStudentSchema = z.object({
   budgetMin: z.string().trim().optional().nullable(),
 });
 
-export async function updateLeadStudentDetails(
-  leadId: string,
-  input: z.input<typeof editLeadStudentSchema>
+/**
+ * Shared writer for the lead/student edit form. The caller is responsible for
+ * authorization + scope (fetching the lead it is allowed to edit); this applies
+ * the validated field changes, checks mobile uniqueness, writes the student and
+ * an audit-log diff, and revalidates the given paths.
+ */
+async function applyLeadStudentEdit(
+  userId: string,
+  lead: { id: string; student: Prisma.StudentGetPayload<object> },
+  input: z.input<typeof editLeadStudentSchema>,
+  revalidatePaths: string[]
 ) {
-  const user = await requireRole(["SUPER_ADMIN"]);
-
   const parsed = editLeadStudentSchema.safeParse(input);
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
   }
   const d = parsed.data;
-
-  const lead = await prisma.lead.findUnique({
-    where: { id: leadId },
-    select: { id: true, studentId: true, student: true },
-  });
-  if (!lead) return { error: "Lead not found" };
-
+  const leadId = lead.id;
   const s = lead.student;
   const txt = (v: string | null | undefined) => (v && v.trim() !== "" ? v.trim() : null);
   const num = (v: string | null | undefined) => (v && v.trim() !== "" ? parseFloat(v) : null);
@@ -765,7 +766,7 @@ export async function updateLeadStudentDetails(
       await tx.student.update({ where: { id: s.id }, data: next });
       await tx.auditLog.create({
         data: {
-          userId: user.id,
+          userId,
           action: "UPDATE_LEAD_DETAILS",
           resource: "lead",
           resourceId: leadId,
@@ -781,7 +782,42 @@ export async function updateLeadStudentDetails(
     return { error: "Could not save the lead" };
   }
 
-  revalidatePath(`/admin/leads/${leadId}`);
-  revalidatePath("/admin/leads");
+  revalidatePaths.forEach((p) => revalidatePath(p));
   return { success: true };
+}
+
+/**
+ * Admin edit of a lead's student record. Super Admin only.
+ */
+export async function updateLeadStudentDetails(
+  leadId: string,
+  input: z.input<typeof editLeadStudentSchema>
+) {
+  const user = await requireRole(["SUPER_ADMIN"]);
+  const lead = await prisma.lead.findUnique({
+    where: { id: leadId },
+    select: { id: true, student: true },
+  });
+  if (!lead) return { error: "Lead not found" };
+
+  return applyLeadStudentEdit(user.id, lead, input, [`/admin/leads/${leadId}`, "/admin/leads"]);
+}
+
+/**
+ * Agency-side edit of a lead's student record. Agency owner/admin (whole agency)
+ * and branch manager (own branch) may edit leads within their scope.
+ */
+export async function updateAgencyLeadStudentDetails(
+  leadId: string,
+  input: z.input<typeof editLeadStudentSchema>
+) {
+  const user = await requireRole(["AGENCY_OWNER", "AGENCY_ADMIN", "BRANCH_MANAGER"]);
+  const scopeWhere = await getAgencyLeadWhere(user);
+  const lead = await prisma.lead.findFirst({
+    where: { id: leadId, ...scopeWhere } as Prisma.LeadWhereInput,
+    select: { id: true, student: true },
+  });
+  if (!lead) return { error: "Lead not found" };
+
+  return applyLeadStudentEdit(user.id, lead, input, [`/agency/leads/${leadId}`, "/agency/leads"]);
 }

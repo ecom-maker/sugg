@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Loader2 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
-import { updateLeadStudentDetails } from "@/actions/leads";
+import { updateLeadStudentDetails, updateAgencyLeadStudentDetails } from "@/actions/leads";
 
 export type LeadEditValues = {
   name: string;
@@ -44,13 +44,18 @@ const FIELDS: { key: keyof LeadEditValues; label: string; type?: string; require
 export function LeadEditForm({
   leadId,
   initial,
+  surface = "admin",
 }: {
   leadId: string;
   initial: LeadEditValues;
+  /** Which area this form lives in — picks the action + redirect target. */
+  surface?: "admin" | "agency";
 }) {
   const router = useRouter();
   const [values, setValues] = useState<LeadEditValues>(initial);
   const [busy, setBusy] = useState(false);
+  const basePath = surface === "agency" ? "/agency/leads" : "/admin/leads";
+  const save = surface === "agency" ? updateAgencyLeadStudentDetails : updateLeadStudentDetails;
 
   const set = (key: keyof LeadEditValues, v: string) => setValues((p) => ({ ...p, [key]: v }));
 
@@ -66,13 +71,13 @@ export function LeadEditForm({
     }
     setBusy(true);
     try {
-      const res = await updateLeadStudentDetails(leadId, values);
+      const res = await save(leadId, values);
       if (res?.error) {
         toast({ title: "Couldn't save", description: res.error, variant: "destructive" });
         return;
       }
       toast({ title: "Lead updated" });
-      router.push(`/admin/leads/${leadId}`);
+      router.push(`${basePath}/${leadId}`);
       router.refresh();
     } catch {
       toast({ title: "Error", description: "Something went wrong", variant: "destructive" });
@@ -100,7 +105,7 @@ export function LeadEditForm({
         ))}
       </div>
       <div className="flex justify-end gap-2">
-        <Button type="button" variant="outline" onClick={() => router.push(`/admin/leads/${leadId}`)} disabled={busy}>
+        <Button type="button" variant="outline" onClick={() => router.push(`${basePath}/${leadId}`)} disabled={busy}>
           Cancel
         </Button>
         <Button type="submit" disabled={busy} className="gap-2">

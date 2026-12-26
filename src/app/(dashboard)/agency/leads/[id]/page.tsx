@@ -7,7 +7,7 @@ import { getHierarchyScope } from "@/lib/hierarchy-scope";
 import { getAgencyLeadWhere } from "@/lib/agency-access";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Mail, Phone, GraduationCap, MapPin, History } from "lucide-react";
+import { ArrowLeft, Mail, Phone, GraduationCap, MapPin, History, Pencil } from "lucide-react";
 import { AgencyLeadActions } from "@/components/agency/agency-lead-actions";
 import { ChangeHistory } from "@/components/shared/change-history";
 import type { LeadStatus } from "@/types";
@@ -40,6 +40,9 @@ export default async function AgencyLeadDetailPage({ params }: { params: Promise
     },
   });
   if (!lead) notFound();
+
+  const canEdit =
+    user.role === "AGENCY_OWNER" || user.role === "AGENCY_ADMIN" || user.role === "BRANCH_MANAGER";
 
   const history = await prisma.auditLog.findMany({
     where: { resource: "lead", resourceId: id },
@@ -84,7 +87,16 @@ export default async function AgencyLeadDetailPage({ params }: { params: Promise
             {lead.assignedTo ? `Assigned to ${lead.assignedTo.fullName}` : "Unassigned"}
           </p>
         </div>
-        <Badge>{label(lead.status)}</Badge>
+        <div className="flex items-center gap-2">
+          {canEdit && (
+            <Button variant="outline" size="sm" asChild className="gap-2">
+              <Link href={`/agency/leads/${lead.id}/edit`}>
+                <Pencil className="w-4 h-4" /> Edit lead
+              </Link>
+            </Button>
+          )}
+          <Badge>{label(lead.status)}</Badge>
+        </div>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
