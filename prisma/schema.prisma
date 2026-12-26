@@ -1563,6 +1563,12 @@ enum EmployeeType {
   DRIVER
 }
 
+enum EmployeeStatus {
+  ACTIVE
+  SUSPENDED
+  TERMINATED
+}
+
 enum EmployeeIdType {
   AADHAAR
   PASSPORT
@@ -1588,6 +1594,7 @@ model Employee {
   nationalIdType    EmployeeIdType? @map("national_id_type")
   nationalIdNumber  String?         @map("national_id_number")
   employeeType      EmployeeType    @map("employee_type")
+  status            EmployeeStatus  @default(ACTIVE)
   isActive          Boolean         @default(true) @map("is_active")
   userId            String?         @unique @map("user_id")
   branchId          String?         @map("branch_id")

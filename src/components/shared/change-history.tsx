@@ -55,6 +55,7 @@ const ACTION_TITLES: Record<string, string> = {
   UPDATE_EMPLOYEE_CAPABILITIES: "Capabilities updated",
   CREATE_EMPLOYEE: "Employee created",
   UPDATE_EMPLOYEE: "Employee updated",
+  UPDATE_EMPLOYEE_STATUS: "Status changed",
   UPDATE_AGENCY_STAFF_STATUS: "Status changed",
   ASSIGN_SUGG_BRANCH_MANAGER: "Manager assigned",
   CREATE_SUGG_BRANCH: "Branch created",
@@ -89,6 +90,7 @@ function fmt(v: unknown): string {
 const dotColor: Record<string, string> = {
   UPDATE_LEAD_STATUS: "bg-blue-500",
   UPDATE_APPLICATION_STATUS: "bg-blue-500",
+  UPDATE_EMPLOYEE_STATUS: "bg-amber-500",
   UPDATE_AGENCY_STAFF_STATUS: "bg-amber-500",
   ASSIGN_SUGG_BRANCH_MANAGER: "bg-purple-500",
   CREATE_LEAD: "bg-green-500",

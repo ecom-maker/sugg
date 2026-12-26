@@ -129,3 +129,67 @@ export async function setEmployeeCapabilities(employeeId: string, capabilities: 
   revalidatePath(`/admin/hr/employees/${employeeId}`);
   return { success: true };
 }
+
+/**
+ * Change an employee's employment status (ACTIVE / SUSPENDED / TERMINATED) with
+ * a mandatory reason. Allowed for whoever can manage the employee (Super Admin,
+ * or the Sugg Branch Manager of the employee's branch). Suspending or
+ * terminating also deactivates the employee and disables their linked login;
+ * reactivating re-enables it. The change (with reason) is written to the audit
+ * log and surfaces in the employee's Change History.
+ */
+export async function updateEmployeeStatus(
+  employeeId: string,
+  status: "ACTIVE" | "SUSPENDED" | "TERMINATED",
+  reason: string
+) {
+  const actor = await getAuthUser();
+  if (!actor) return { error: "Unauthorized" };
+  const scope = await getEmployeeScope(actor);
+  if (!scope) return { error: "Unauthorized" };
+
+  if (!["ACTIVE", "SUSPENDED", "TERMINATED"].includes(status)) {
+    return { error: "Invalid status" };
+  }
+  const trimmedReason = reason?.trim() ?? "";
+  if (!trimmedReason) return { error: "A reason is required to change status" };
+
+  const employee = await prisma.employee.findUnique({
+    where: { id: employeeId },
+    select: { id: true, status: true, branchId: true, employeeType: true, userId: true },
+  });
+  if (!employee) return { error: "Employee not found" };
+  if (!scopeCanManage(scope, employee.branchId, employee.employeeType)) {
+    return { error: "You cannot manage this employee" };
+  }
+  if (employee.status === status) {
+    return { error: "Employee already has this status" };
+  }
+
+  const active = status === "ACTIVE";
+
+  await prisma.$transaction(async (tx) => {
+    await tx.employee.update({
+      where: { id: employeeId },
+      data: { status, isActive: active },
+    });
+    // Enable/disable the linked login in step with the status.
+    if (employee.userId) {
+      await tx.user.update({ where: { id: employee.userId }, data: { isActive: active } });
+    }
+    await tx.auditLog.create({
+      data: {
+        userId: actor.id,
+        action: "UPDATE_EMPLOYEE_STATUS",
+        resource: "employee",
+        resourceId: employeeId,
+        oldValue: { status: employee.status },
+        newValue: { status, reason: trimmedReason },
+      },
+    });
+  });
+
+  revalidatePath(`/admin/hr/employees/${employeeId}`);
+  revalidatePath("/admin/hr/employees");
+  return { success: true };
+}
