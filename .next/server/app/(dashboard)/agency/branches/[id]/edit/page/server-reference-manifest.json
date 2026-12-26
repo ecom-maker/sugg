@@ -1,0 +1,53 @@
+{
+  "node": {
+    "00365adae2ef84fdca014050eb705afccd1725c894": {
+      "workers": {
+        "app/(dashboard)/agency/branches/[id]/edit/page": {
+          "moduleId": 4475,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        }
+      },
+      "exportedName": "acceptCollegeTerms",
+      "filename": "src/actions/college-terms.ts"
+    },
+    "00e882bf23e1353a0d4518e6257440054cadcce4ed": {
+      "workers": {
+        "app/(dashboard)/agency/branches/[id]/edit/page": {
+          "moduleId": 4475,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        }
+      },
+      "exportedName": "acceptAgencyTerms",
+      "filename": "src/actions/agency-terms.ts"
+    },
+    "40f5bc2c9bcdc158069ee7eeb135425cbbdc92230b": {
+      "workers": {
+        "app/(dashboard)/agency/branches/[id]/edit/page": {
+          "moduleId": 4475,
+          "async": false,
+          "exportedName": "createBranch",
+          "filename": "src/actions/branches.ts"
+        }
+      },
+      "exportedName": "createBranch",
+      "filename": "src/actions/branches.ts"
+    },
+    "6033a76f5931665466203f6fe7cfadbc231fe67201": {
+      "workers": {
+        "app/(dashboard)/agency/branches/[id]/edit/page": {
+          "moduleId": 4475,
+          "async": false,
+          "exportedName": "updateBranch",
+          "filename": "src/actions/branches.ts"
+        }
+      },
+      "exportedName": "updateBranch",
+      "filename": "src/actions/branches.ts"
+    }
+  },
+  "edge": {}
+}

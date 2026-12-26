@@ -9,6 +9,7 @@ import { normalizeMobileE164 } from "@/lib/mobile-normalize";
 import { calculateLeadScore } from "@/lib/utils";
 import { createNotification, NotificationMessages } from "@/lib/notifications";
 import { getAgencyLeadWhere } from "@/lib/agency-access";
+import { applyLeadFormEdit } from "@/lib/lead-form-edit";
 import { Prisma } from "@prisma/client";
 
 const createSchema = z.object({
@@ -139,24 +140,10 @@ export async function createAgencyLead(formData: FormData) {
   return { success: true, leadId: lead.id };
 }
 
-const editSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
-  mobile: z.string().min(10, "Enter a valid mobile number"),
-  email: z.string().email().optional().or(z.literal("")),
-  city: z.string().optional(),
-  qualification: z.string().optional(),
-  interestedCourse: z.string().optional(),
-  preferredCollege: z.string().optional(),
-  budget: z.string().optional(),
-  budgetMin: z.string().optional(),
-  expectedClosingDate: z.string().optional(),
-});
-
 /**
  * Agency-side edit of a lead using the full capture form (course picker,
  * preferred colleges, fee range, expected closing date). Owner/Admin (whole
  * agency) and Branch Manager (own branch) may edit leads within their scope.
- * Updates the student record + the lead's expected closing date.
  */
 export async function updateAgencyLeadFromForm(leadId: string, formData: FormData) {
   const user = await requireRole(["AGENCY_OWNER", "AGENCY_ADMIN", "BRANCH_MANAGER"]);
@@ -167,87 +154,7 @@ export async function updateAgencyLeadFromForm(leadId: string, formData: FormDat
   });
   if (!lead) return { error: "Lead not found" };
 
-  const parsed = editSchema.safeParse(Object.fromEntries(formData.entries()));
-  if (!parsed.success) return { error: parsed.error.flatten().fieldErrors };
-  const d = parsed.data;
-  const s = lead.student;
-
-  const normalizedMobile = normalizeMobileE164(d.mobile);
-  if (d.mobile !== s.mobile) {
-    const clash = await prisma.student.findFirst({
-      where: { id: { not: s.id }, OR: [{ mobile: d.mobile }, { mobileNumberNormalized: normalizedMobile }] },
-      select: { id: true },
-    });
-    if (clash) return { error: { mobile: ["Another student already uses this mobile number"] } };
-  }
-
-  const txt = (v?: string | null) => (v && v.trim() !== "" ? v.trim() : null);
-  const num = (v?: string | null) => (v && v.trim() !== "" ? parseFloat(v) : null);
-  const studentNext = {
-    name: d.name.trim(),
-    mobile: d.mobile.trim(),
-    mobileNumberNormalized: normalizedMobile,
-    email: txt(d.email),
-    city: txt(d.city),
-    qualification: txt(d.qualification),
-    interestedCourse: txt(d.interestedCourse),
-    preferredCollege: txt(d.preferredCollege),
-    budget: num(d.budget),
-    budgetMin: num(d.budgetMin),
-  };
-  const prevClosing = lead.expectedClosingDate ? lead.expectedClosingDate.toISOString().slice(0, 10) : null;
-  const nextClosing = d.expectedClosingDate && d.expectedClosingDate.trim() !== "" ? d.expectedClosingDate : null;
-
-  // Diff for the audit log.
-  const oldValue: Record<string, unknown> = {};
-  const newValue: Record<string, unknown> = {};
-  const diff = (key: string, prev: unknown, next: unknown) => {
-    if ((prev ?? null) !== (next ?? null)) {
-      oldValue[key] = prev ?? null;
-      newValue[key] = next ?? null;
-    }
-  };
-  diff("name", s.name, studentNext.name);
-  diff("mobile", s.mobile, studentNext.mobile);
-  diff("email", s.email, studentNext.email);
-  diff("city", s.city, studentNext.city);
-  diff("qualification", s.qualification, studentNext.qualification);
-  diff("interestedCourse", s.interestedCourse, studentNext.interestedCourse);
-  diff("preferredCollege", s.preferredCollege, studentNext.preferredCollege);
-  diff("budget", s.budget != null ? Number(s.budget) : null, studentNext.budget);
-  diff("budgetMin", s.budgetMin != null ? Number(s.budgetMin) : null, studentNext.budgetMin);
-  diff("expectedClosingDate", prevClosing, nextClosing);
-
-  if (Object.keys(newValue).length === 0) return { success: true };
-
-  try {
-    await prisma.$transaction(async (tx) => {
-      await tx.student.update({ where: { id: s.id }, data: studentNext });
-      await tx.lead.update({
-        where: { id: leadId },
-        data: { expectedClosingDate: nextClosing ? new Date(nextClosing) : null },
-      });
-      await tx.auditLog.create({
-        data: {
-          userId: user.id,
-          action: "UPDATE_LEAD_DETAILS",
-          resource: "lead",
-          resourceId: leadId,
-          oldValue: oldValue as Prisma.InputJsonValue,
-          newValue: newValue as Prisma.InputJsonValue,
-        },
-      });
-    });
-  } catch (err) {
-    if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
-      return { error: { mobile: ["Another student already uses this mobile number"] } };
-    }
-    return { error: "Could not save the lead" };
-  }
-
-  revalidatePath(`/agency/leads/${leadId}`);
-  revalidatePath("/agency/leads");
-  return { success: true };
+  return applyLeadFormEdit(user.id, lead, formData, [`/agency/leads/${leadId}`, "/agency/leads"]);
 }
 
 /**

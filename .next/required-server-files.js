@@ -114,7 +114,7 @@ self.__SERVER_FILES_MANIFEST={
         "transform": "lodash/{{member}}"
       }
     },
-    "outputFileTracingRoot": "/Users/ramsheedm/Garden/Sugg",
+    "outputFileTracingRoot": "/Users/prabhalmohandas/Documents/Claude/sugg",
     "cacheComponents": false,
     "cacheLife": {
       "default": {
@@ -176,7 +176,7 @@ self.__SERVER_FILES_MANIFEST={
       "proxyPrefetch": "flexible",
       "optimisticClientCache": true,
       "manualClientBasePath": false,
-      "cpus": 1,
+      "cpus": 9,
       "memoryBasedWorkersCount": false,
       "imgOptConcurrency": null,
       "imgOptTimeoutInSeconds": 7,
@@ -319,11 +319,11 @@ self.__SERVER_FILES_MANIFEST={
     "bundlePagesRouterDependencies": false,
     "configFileName": "next.config.ts",
     "turbopack": {
-      "root": "/Users/ramsheedm/Garden/Sugg"
+      "root": "/Users/prabhalmohandas/Documents/Claude/sugg"
     },
     "distDirRoot": ".next"
   },
-  "appDir": "/Users/ramsheedm/Garden/Sugg",
+  "appDir": "/Users/prabhalmohandas/Documents/Claude/sugg",
   "relativeAppDir": "",
   "files": [
     ".next/package.json",

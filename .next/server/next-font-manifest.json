@@ -1,253 +1,382 @@
 {
   "app": {
+    "[project]/src/app/(auth)/agency/pending/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(auth)/agency/register/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(auth)/agency/verify/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
     "[project]/src/app/(auth)/college/pending/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(auth)/college/register/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(auth)/college/verify/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(auth)/forgot-password/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(auth)/login/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(auth)/reset-password/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/admin/agencies/[id]/edit/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/admin/agencies/[id]/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/admin/agencies/new/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/agencies/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/analytics/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/applications/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/audit-logs/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/admin/colleges/[id]/courses/[courseId]/edit/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/admin/colleges/[id]/courses/new/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/admin/colleges/[id]/edit/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/colleges/[id]/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/colleges/new/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/colleges/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/commission-report/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/commissions/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/counselors/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/courses/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/hierarchy/compare/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/hierarchy/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/hierarchy/teams/compare/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/admin/hr/employees/[id]/edit/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/admin/hr/employees/[id]/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/admin/hr/employees/new/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/admin/hr/employees/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/admin/leads/[id]/edit/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/admin/leads/[id]/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/admin/leads/new/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/leads/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/notifications/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/payouts/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/settings/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/students/duplicates/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/admin/sugg-branches/[id]/edit/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/admin/sugg-branches/[id]/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/admin/sugg-branches/new/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/admin/sugg-branches/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/universities/[id]/edit/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/universities/[id]/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/universities/new/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/admin/universities/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/agency/add-referral/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/agency/admin/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/agency/analytics/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/agency/branches/[id]/edit/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/agency/branches/[id]/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/agency/branches/new/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/agency/branches/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/agency/colleges/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/agency/commissions/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/agency/counselors/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/agency/courses/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/agency/leads/[id]/edit/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/agency/leads/[id]/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/agency/leads/create/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/agency/leads/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/agency/my-referrals/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/agency/owner/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/agency/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/agency/payouts/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/agency/profile/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/agency/referrals/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/agency/reports/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/agency/staff/[id]/edit/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/agency/staff/new/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/agency/staff/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/agency/students/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/agency/teams/[id]/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/agency/teams/create/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/agency/teams/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/branch/applications/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/branch/commissions/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/branch/counselors/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/branch/followups/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/branch/leads/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/branch/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/branch/reports/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/branch/students/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/branch/tasks/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/branch/teams/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/college/analytics/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/college/applications/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/college/commission-report/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/college/commissions/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/college/courses/[id]/edit/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/college/courses/new/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/college/courses/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/college/gallery/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/college/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/college/profile/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/colleges/[id]/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/counselor/applications/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/counselor/calls/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/counselor/commissions/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/counselor/followups/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/counselor/leads/[id]/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/counselor/leads/new/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/counselor/leads/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/counselor/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/counselor/performance/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/counselor/tasks/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/counselor/whatsapp/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/dashboard/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/staff/commissions/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/(dashboard)/students/[id]/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/sugg-branch/agencies/new/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/sugg-branch/agencies/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/sugg-branch/colleges/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/sugg-branch/leads/new/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/sugg-branch/leads/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/(dashboard)/sugg-branch/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/_not-found/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/agency-blocked/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/agency-terms/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
+    ],
+    "[project]/src/app/college-terms/page": [
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ],
     "[project]/src/app/unauthorized/page": [
-      "static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2"
     ]
   },
   "appUsingSizeAdjust": true,

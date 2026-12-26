@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/college-terms/layout,_N_T_/college-terms/page,_N_T_/college-terms"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/college-terms/__PAGE__",
+    "/college-terms",
+    "/_index",
+    "/_head"
+  ]
+}

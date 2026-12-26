@@ -1,9 +1,33 @@
 {
   "node": {
-    "40aedf95db5c0f8ca20913c05228f4bc3b67398ece": {
+    "00365adae2ef84fdca014050eb705afccd1725c894": {
       "workers": {
         "app/(dashboard)/admin/commissions/page": {
-          "moduleId": 99072,
+          "moduleId": 75010,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        }
+      },
+      "exportedName": "acceptCollegeTerms",
+      "filename": "src/actions/college-terms.ts"
+    },
+    "00e882bf23e1353a0d4518e6257440054cadcce4ed": {
+      "workers": {
+        "app/(dashboard)/admin/commissions/page": {
+          "moduleId": 75010,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        }
+      },
+      "exportedName": "acceptAgencyTerms",
+      "filename": "src/actions/agency-terms.ts"
+    },
+    "40ed6dde494c2d3bec4d0b3a97a2b2991bc7e175b8": {
+      "workers": {
+        "app/(dashboard)/admin/commissions/page": {
+          "moduleId": 75010,
           "async": false,
           "exportedName": "approveCommission",
           "filename": "src/actions/commissions.ts"

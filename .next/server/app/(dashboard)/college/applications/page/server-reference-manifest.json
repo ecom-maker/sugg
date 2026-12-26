@@ -1,16 +1,28 @@
 {
   "node": {
-    "601aacd203c4e129b518ef25ba84660a0ce2841d48": {
+    "00365adae2ef84fdca014050eb705afccd1725c894": {
       "workers": {
         "app/(dashboard)/college/applications/page": {
-          "moduleId": 85090,
+          "moduleId": 35111,
           "async": false,
-          "exportedName": "updateApplicationStatus",
-          "filename": "src/actions/college-applications.ts"
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
         }
       },
-      "exportedName": "updateApplicationStatus",
-      "filename": "src/actions/college-applications.ts"
+      "exportedName": "acceptCollegeTerms",
+      "filename": "src/actions/college-terms.ts"
+    },
+    "00e882bf23e1353a0d4518e6257440054cadcce4ed": {
+      "workers": {
+        "app/(dashboard)/college/applications/page": {
+          "moduleId": 35111,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        }
+      },
+      "exportedName": "acceptAgencyTerms",
+      "filename": "src/actions/agency-terms.ts"
     }
   },
   "edge": {}

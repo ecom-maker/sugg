@@ -1,8 +1,10 @@
 var R=require("../../../../chunks/ssr/[turbopack]_runtime.js")("server/app/(auth)/college/pending/page.js")
-R.c("server/chunks/ssr/[root-of-the-server]__16s36lx._.js")
-R.c("server/chunks/ssr/node_modules_next_dist_esm_build_templates_app-page_1hnkinz.js")
-R.c("server/chunks/ssr/[root-of-the-server]__1dnwz7b._.js")
-R.c("server/chunks/ssr/[root-of-the-server]__1bjhrky._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__0b1qt4o._.js")
+R.c("server/chunks/ssr/node_modules_next_dist_0alesp5._.js")
+R.c("server/chunks/ssr/node_modules_next_dist_esm_build_templates_app-page_1_03dx0.js")
+R.c("server/chunks/ssr/node_modules_next_dist_17i19if._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__0g30qer._.js")
+R.c("server/chunks/ssr/node_modules_next_dist_0jlf4i0._.js")
 R.c("server/chunks/ssr/node_modules_next_dist_compiled_@opentelemetry_api_index_1oy1nwh.js")
 R.c("server/chunks/ssr/[root-of-the-server]__1__33u4._.js")
 R.c("server/chunks/ssr/node_modules_next_dist_client_components_0wpq8j3._.js")
@@ -11,5 +13,5 @@ R.c("server/chunks/ssr/node_modules_next_dist_client_components_builtin_unauthor
 R.c("server/chunks/ssr/node_modules_next_dist_client_components_builtin_global-error_0-o-goa.js")
 R.c("server/chunks/ssr/src_app_(auth)_layout_tsx_1gtd5vn._.js")
 R.c("server/chunks/ssr/_next-internal_server_app_(auth)_college_pending_page_actions_1bxfexi.js")
-R.m(73804)
-module.exports=R.m(73804).exports
+R.m(82378)
+module.exports=R.m(82378).exports

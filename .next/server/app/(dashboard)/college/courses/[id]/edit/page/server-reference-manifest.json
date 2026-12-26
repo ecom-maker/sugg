@@ -1,9 +1,33 @@
 {
   "node": {
-    "6079ce0437b1ddf786543ebd842faf3a332b448b70": {
+    "00365adae2ef84fdca014050eb705afccd1725c894": {
       "workers": {
         "app/(dashboard)/college/courses/[id]/edit/page": {
-          "moduleId": 78429,
+          "moduleId": 70556,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        }
+      },
+      "exportedName": "acceptCollegeTerms",
+      "filename": "src/actions/college-terms.ts"
+    },
+    "00e882bf23e1353a0d4518e6257440054cadcce4ed": {
+      "workers": {
+        "app/(dashboard)/college/courses/[id]/edit/page": {
+          "moduleId": 70556,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        }
+      },
+      "exportedName": "acceptAgencyTerms",
+      "filename": "src/actions/agency-terms.ts"
+    },
+    "70fc88cc4ff997adea61ccef9e5817fd28d0d41a39": {
+      "workers": {
+        "app/(dashboard)/college/courses/[id]/edit/page": {
+          "moduleId": 70556,
           "async": false,
           "exportedName": "upsertCourse",
           "filename": "src/actions/college-courses.ts"
@@ -12,10 +36,10 @@
       "exportedName": "upsertCourse",
       "filename": "src/actions/college-courses.ts"
     },
-    "40d142bb4c310371ec308b34e90cb01ce77d741221": {
+    "4095d1e235523ac49af729ba6a6c13f4a046cd5bb7": {
       "workers": {
         "app/(dashboard)/college/courses/[id]/edit/page": {
-          "moduleId": 78429,
+          "moduleId": 70556,
           "async": false,
           "exportedName": "deleteCourse",
           "filename": "src/actions/college-courses.ts"

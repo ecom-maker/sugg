@@ -1,0 +1,3 @@
+{
+  "/(dashboard)/admin/colleges/[id]/courses/[courseId]/edit/page": "app/(dashboard)/admin/colleges/[id]/courses/[courseId]/edit/page.js"
+}

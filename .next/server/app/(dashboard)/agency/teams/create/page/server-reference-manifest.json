@@ -1,9 +1,33 @@
 {
   "node": {
-    "40b109fe38ca153182a775859e55b345bc3d781fb7": {
+    "00365adae2ef84fdca014050eb705afccd1725c894": {
       "workers": {
         "app/(dashboard)/agency/teams/create/page": {
-          "moduleId": 64772,
+          "moduleId": 75778,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        }
+      },
+      "exportedName": "acceptCollegeTerms",
+      "filename": "src/actions/college-terms.ts"
+    },
+    "00e882bf23e1353a0d4518e6257440054cadcce4ed": {
+      "workers": {
+        "app/(dashboard)/agency/teams/create/page": {
+          "moduleId": 75778,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        }
+      },
+      "exportedName": "acceptAgencyTerms",
+      "filename": "src/actions/agency-terms.ts"
+    },
+    "40600f88deee801a8be27f7245768bcd459295701e": {
+      "workers": {
+        "app/(dashboard)/agency/teams/create/page": {
+          "moduleId": 75778,
           "async": false,
           "exportedName": "createTeam",
           "filename": "src/actions/teams.ts"

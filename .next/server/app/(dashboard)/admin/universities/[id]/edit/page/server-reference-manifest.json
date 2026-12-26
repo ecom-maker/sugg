@@ -1,9 +1,33 @@
 {
   "node": {
-    "405bd00f1944ef03dd3db18133fb2d4ee55e7e7b0f": {
+    "00365adae2ef84fdca014050eb705afccd1725c894": {
       "workers": {
         "app/(dashboard)/admin/universities/[id]/edit/page": {
-          "moduleId": 36696,
+          "moduleId": 9714,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        }
+      },
+      "exportedName": "acceptCollegeTerms",
+      "filename": "src/actions/college-terms.ts"
+    },
+    "00e882bf23e1353a0d4518e6257440054cadcce4ed": {
+      "workers": {
+        "app/(dashboard)/admin/universities/[id]/edit/page": {
+          "moduleId": 9714,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        }
+      },
+      "exportedName": "acceptAgencyTerms",
+      "filename": "src/actions/agency-terms.ts"
+    },
+    "40ee7c13012abb42f16103b06984a7ce7d6129fe69": {
+      "workers": {
+        "app/(dashboard)/admin/universities/[id]/edit/page": {
+          "moduleId": 9714,
           "async": false,
           "exportedName": "createUniversity",
           "filename": "src/actions/universities.ts"
@@ -12,10 +36,10 @@
       "exportedName": "createUniversity",
       "filename": "src/actions/universities.ts"
     },
-    "6014928e0cd1abfc7e7b25947fd25fdf13122eb628": {
+    "60d8d9fe322a85f13461315f64ae9a277edbb61cfb": {
       "workers": {
         "app/(dashboard)/admin/universities/[id]/edit/page": {
-          "moduleId": 36696,
+          "moduleId": 9714,
           "async": false,
           "exportedName": "updateUniversity",
           "filename": "src/actions/universities.ts"

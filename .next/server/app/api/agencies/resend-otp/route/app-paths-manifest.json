@@ -1,0 +1,3 @@
+{
+  "/api/agencies/resend-otp/route": "app/api/agencies/resend-otp/route.js"
+}

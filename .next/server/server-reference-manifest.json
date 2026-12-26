@@ -1,9 +1,1365 @@
 {
   "node": {
-    "706ee476dd0c721ba95fb6558ba9f28a469e3800da": {
+    "4095ced3973ff8feb9022f59b8f1ccd934dea9b6ad": {
+      "workers": {
+        "app/(auth)/forgot-password/page": {
+          "moduleId": 41790,
+          "async": false,
+          "exportedName": "requestPasswordReset",
+          "filename": "src/actions/auth.ts"
+        }
+      },
+      "filename": "src/actions/auth.ts",
+      "exportedName": "requestPasswordReset"
+    },
+    "00365adae2ef84fdca014050eb705afccd1725c894": {
+      "workers": {
+        "app/(dashboard)/admin/agencies/[id]/edit/page": {
+          "moduleId": 86143,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/agencies/[id]/page": {
+          "moduleId": 6776,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/agencies/new/page": {
+          "moduleId": 77777,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/agencies/page": {
+          "moduleId": 62636,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/analytics/page": {
+          "moduleId": 94057,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/applications/page": {
+          "moduleId": 79585,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/audit-logs/page": {
+          "moduleId": 81264,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/colleges/[id]/courses/[courseId]/edit/page": {
+          "moduleId": 9876,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/colleges/[id]/courses/new/page": {
+          "moduleId": 36067,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/colleges/[id]/edit/page": {
+          "moduleId": 40000,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/colleges/[id]/page": {
+          "moduleId": 63050,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/colleges/new/page": {
+          "moduleId": 6799,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/colleges/page": {
+          "moduleId": 17098,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/commission-report/page": {
+          "moduleId": 98006,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/commissions/page": {
+          "moduleId": 75010,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/counselors/page": {
+          "moduleId": 17802,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/courses/page": {
+          "moduleId": 61004,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/hierarchy/compare/page": {
+          "moduleId": 90477,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/hierarchy/page": {
+          "moduleId": 62336,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/hierarchy/teams/compare/page": {
+          "moduleId": 17116,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/hr/employees/[id]/edit/page": {
+          "moduleId": 2125,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/hr/employees/[id]/page": {
+          "moduleId": 43429,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/hr/employees/new/page": {
+          "moduleId": 33361,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/hr/employees/page": {
+          "moduleId": 96800,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/leads/[id]/edit/page": {
+          "moduleId": 29905,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/leads/[id]/page": {
+          "moduleId": 1760,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/leads/new/page": {
+          "moduleId": 3041,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/leads/page": {
+          "moduleId": 21773,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/notifications/page": {
+          "moduleId": 42696,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/page": {
+          "moduleId": 70631,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/payouts/page": {
+          "moduleId": 47184,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/settings/page": {
+          "moduleId": 18162,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/students/duplicates/page": {
+          "moduleId": 47166,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/sugg-branches/[id]/edit/page": {
+          "moduleId": 36072,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/sugg-branches/[id]/page": {
+          "moduleId": 12742,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/sugg-branches/new/page": {
+          "moduleId": 11704,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/sugg-branches/page": {
+          "moduleId": 7669,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/universities/[id]/edit/page": {
+          "moduleId": 9714,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/universities/[id]/page": {
+          "moduleId": 84996,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/universities/new/page": {
+          "moduleId": 39557,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/admin/universities/page": {
+          "moduleId": 85348,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/add-referral/page": {
+          "moduleId": 37888,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/admin/page": {
+          "moduleId": 10085,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/analytics/page": {
+          "moduleId": 59984,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/branches/[id]/edit/page": {
+          "moduleId": 4475,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/branches/[id]/page": {
+          "moduleId": 40118,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/branches/new/page": {
+          "moduleId": 48671,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/branches/page": {
+          "moduleId": 18573,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/colleges/page": {
+          "moduleId": 96592,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/commissions/page": {
+          "moduleId": 99673,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/counselors/page": {
+          "moduleId": 2021,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/courses/page": {
+          "moduleId": 85936,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/leads/[id]/edit/page": {
+          "moduleId": 7867,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/leads/[id]/page": {
+          "moduleId": 37197,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/leads/create/page": {
+          "moduleId": 36327,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/leads/page": {
+          "moduleId": 84445,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/my-referrals/page": {
+          "moduleId": 58419,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/owner/page": {
+          "moduleId": 92111,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/page": {
+          "moduleId": 43041,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/payouts/page": {
+          "moduleId": 53932,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/profile/page": {
+          "moduleId": 23321,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/referrals/page": {
+          "moduleId": 52981,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/reports/page": {
+          "moduleId": 25283,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/staff/[id]/edit/page": {
+          "moduleId": 63349,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/staff/new/page": {
+          "moduleId": 15029,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/staff/page": {
+          "moduleId": 32202,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/students/page": {
+          "moduleId": 17567,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/teams/[id]/page": {
+          "moduleId": 83500,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/teams/create/page": {
+          "moduleId": 75778,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/agency/teams/page": {
+          "moduleId": 75574,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/branch/applications/page": {
+          "moduleId": 98322,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/branch/commissions/page": {
+          "moduleId": 33402,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/branch/counselors/page": {
+          "moduleId": 4188,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/branch/followups/page": {
+          "moduleId": 26760,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/branch/leads/page": {
+          "moduleId": 1466,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/branch/page": {
+          "moduleId": 53261,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/branch/reports/page": {
+          "moduleId": 554,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/branch/students/page": {
+          "moduleId": 12674,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/branch/tasks/page": {
+          "moduleId": 70809,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/branch/teams/page": {
+          "moduleId": 15969,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/college/analytics/page": {
+          "moduleId": 4440,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/college/applications/page": {
+          "moduleId": 35111,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/college/commission-report/page": {
+          "moduleId": 18070,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/college/commissions/page": {
+          "moduleId": 29845,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/college/courses/[id]/edit/page": {
+          "moduleId": 70556,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/college/courses/new/page": {
+          "moduleId": 59436,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/college/courses/page": {
+          "moduleId": 87533,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/college/gallery/page": {
+          "moduleId": 62931,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/college/page": {
+          "moduleId": 58755,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/college/profile/page": {
+          "moduleId": 4911,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/colleges/[id]/page": {
+          "moduleId": 21176,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/counselor/applications/page": {
+          "moduleId": 20451,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/counselor/calls/page": {
+          "moduleId": 51127,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/counselor/commissions/page": {
+          "moduleId": 92635,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/counselor/followups/page": {
+          "moduleId": 18153,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/counselor/leads/[id]/page": {
+          "moduleId": 82525,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/counselor/leads/new/page": {
+          "moduleId": 55326,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/counselor/leads/page": {
+          "moduleId": 13647,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/counselor/page": {
+          "moduleId": 5463,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/counselor/performance/page": {
+          "moduleId": 15811,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/counselor/tasks/page": {
+          "moduleId": 12230,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/counselor/whatsapp/page": {
+          "moduleId": 7233,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/dashboard/page": {
+          "moduleId": 61439,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/staff/commissions/page": {
+          "moduleId": 84986,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/students/[id]/page": {
+          "moduleId": 62104,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/sugg-branch/agencies/new/page": {
+          "moduleId": 9300,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/sugg-branch/agencies/page": {
+          "moduleId": 33284,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/sugg-branch/colleges/page": {
+          "moduleId": 43344,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/sugg-branch/leads/new/page": {
+          "moduleId": 40027,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/sugg-branch/leads/page": {
+          "moduleId": 2556,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        },
+        "app/(dashboard)/sugg-branch/page": {
+          "moduleId": 67479,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        }
+      },
+      "filename": "src/actions/college-terms.ts",
+      "exportedName": "acceptCollegeTerms"
+    },
+    "00e882bf23e1353a0d4518e6257440054cadcce4ed": {
+      "workers": {
+        "app/(dashboard)/admin/agencies/[id]/edit/page": {
+          "moduleId": 86143,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/agencies/[id]/page": {
+          "moduleId": 6776,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/agencies/new/page": {
+          "moduleId": 77777,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/agencies/page": {
+          "moduleId": 62636,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/analytics/page": {
+          "moduleId": 94057,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/applications/page": {
+          "moduleId": 79585,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/audit-logs/page": {
+          "moduleId": 81264,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/colleges/[id]/courses/[courseId]/edit/page": {
+          "moduleId": 9876,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/colleges/[id]/courses/new/page": {
+          "moduleId": 36067,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/colleges/[id]/edit/page": {
+          "moduleId": 40000,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/colleges/[id]/page": {
+          "moduleId": 63050,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/colleges/new/page": {
+          "moduleId": 6799,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/colleges/page": {
+          "moduleId": 17098,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/commission-report/page": {
+          "moduleId": 98006,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/commissions/page": {
+          "moduleId": 75010,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/counselors/page": {
+          "moduleId": 17802,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/courses/page": {
+          "moduleId": 61004,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/hierarchy/compare/page": {
+          "moduleId": 90477,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/hierarchy/page": {
+          "moduleId": 62336,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/hierarchy/teams/compare/page": {
+          "moduleId": 17116,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/hr/employees/[id]/edit/page": {
+          "moduleId": 2125,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/hr/employees/[id]/page": {
+          "moduleId": 43429,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/hr/employees/new/page": {
+          "moduleId": 33361,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/hr/employees/page": {
+          "moduleId": 96800,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/leads/[id]/edit/page": {
+          "moduleId": 29905,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/leads/[id]/page": {
+          "moduleId": 1760,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/leads/new/page": {
+          "moduleId": 3041,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/leads/page": {
+          "moduleId": 21773,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/notifications/page": {
+          "moduleId": 42696,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/page": {
+          "moduleId": 70631,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/payouts/page": {
+          "moduleId": 47184,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/settings/page": {
+          "moduleId": 18162,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/students/duplicates/page": {
+          "moduleId": 47166,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/sugg-branches/[id]/edit/page": {
+          "moduleId": 36072,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/sugg-branches/[id]/page": {
+          "moduleId": 12742,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/sugg-branches/new/page": {
+          "moduleId": 11704,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/sugg-branches/page": {
+          "moduleId": 7669,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/universities/[id]/edit/page": {
+          "moduleId": 9714,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/universities/[id]/page": {
+          "moduleId": 84996,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/universities/new/page": {
+          "moduleId": 39557,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/admin/universities/page": {
+          "moduleId": 85348,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/add-referral/page": {
+          "moduleId": 37888,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/admin/page": {
+          "moduleId": 10085,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/analytics/page": {
+          "moduleId": 59984,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/branches/[id]/edit/page": {
+          "moduleId": 4475,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/branches/[id]/page": {
+          "moduleId": 40118,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/branches/new/page": {
+          "moduleId": 48671,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/branches/page": {
+          "moduleId": 18573,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/colleges/page": {
+          "moduleId": 96592,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/commissions/page": {
+          "moduleId": 99673,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/counselors/page": {
+          "moduleId": 2021,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/courses/page": {
+          "moduleId": 85936,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/leads/[id]/edit/page": {
+          "moduleId": 7867,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/leads/[id]/page": {
+          "moduleId": 37197,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/leads/create/page": {
+          "moduleId": 36327,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/leads/page": {
+          "moduleId": 84445,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/my-referrals/page": {
+          "moduleId": 58419,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/owner/page": {
+          "moduleId": 92111,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/page": {
+          "moduleId": 43041,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/payouts/page": {
+          "moduleId": 53932,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/profile/page": {
+          "moduleId": 23321,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/referrals/page": {
+          "moduleId": 52981,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/reports/page": {
+          "moduleId": 25283,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/staff/[id]/edit/page": {
+          "moduleId": 63349,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/staff/new/page": {
+          "moduleId": 15029,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/staff/page": {
+          "moduleId": 32202,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/students/page": {
+          "moduleId": 17567,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/teams/[id]/page": {
+          "moduleId": 83500,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/teams/create/page": {
+          "moduleId": 75778,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/agency/teams/page": {
+          "moduleId": 75574,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/branch/applications/page": {
+          "moduleId": 98322,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/branch/commissions/page": {
+          "moduleId": 33402,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/branch/counselors/page": {
+          "moduleId": 4188,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/branch/followups/page": {
+          "moduleId": 26760,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/branch/leads/page": {
+          "moduleId": 1466,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/branch/page": {
+          "moduleId": 53261,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/branch/reports/page": {
+          "moduleId": 554,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/branch/students/page": {
+          "moduleId": 12674,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/branch/tasks/page": {
+          "moduleId": 70809,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/branch/teams/page": {
+          "moduleId": 15969,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/college/analytics/page": {
+          "moduleId": 4440,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/college/applications/page": {
+          "moduleId": 35111,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/college/commission-report/page": {
+          "moduleId": 18070,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/college/commissions/page": {
+          "moduleId": 29845,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/college/courses/[id]/edit/page": {
+          "moduleId": 70556,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/college/courses/new/page": {
+          "moduleId": 59436,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/college/courses/page": {
+          "moduleId": 87533,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/college/gallery/page": {
+          "moduleId": 62931,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/college/page": {
+          "moduleId": 58755,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/college/profile/page": {
+          "moduleId": 4911,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/colleges/[id]/page": {
+          "moduleId": 21176,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/counselor/applications/page": {
+          "moduleId": 20451,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/counselor/calls/page": {
+          "moduleId": 51127,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/counselor/commissions/page": {
+          "moduleId": 92635,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/counselor/followups/page": {
+          "moduleId": 18153,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/counselor/leads/[id]/page": {
+          "moduleId": 82525,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/counselor/leads/new/page": {
+          "moduleId": 55326,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/counselor/leads/page": {
+          "moduleId": 13647,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/counselor/page": {
+          "moduleId": 5463,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/counselor/performance/page": {
+          "moduleId": 15811,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/counselor/tasks/page": {
+          "moduleId": 12230,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/counselor/whatsapp/page": {
+          "moduleId": 7233,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/dashboard/page": {
+          "moduleId": 61439,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/staff/commissions/page": {
+          "moduleId": 84986,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/students/[id]/page": {
+          "moduleId": 62104,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/sugg-branch/agencies/new/page": {
+          "moduleId": 9300,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/sugg-branch/agencies/page": {
+          "moduleId": 33284,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/sugg-branch/colleges/page": {
+          "moduleId": 43344,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/sugg-branch/leads/new/page": {
+          "moduleId": 40027,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/sugg-branch/leads/page": {
+          "moduleId": 2556,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        },
+        "app/(dashboard)/sugg-branch/page": {
+          "moduleId": 67479,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        }
+      },
+      "filename": "src/actions/agency-terms.ts",
+      "exportedName": "acceptAgencyTerms"
+    },
+    "703db5a99282c2b891daf4ca249bca430b595423d6": {
       "workers": {
         "app/(dashboard)/admin/colleges/page": {
-          "moduleId": 14032,
+          "moduleId": 17098,
           "async": false,
           "exportedName": "updateCollegeStatus",
           "filename": "src/actions/colleges.ts"
@@ -12,208 +1368,28 @@
       "filename": "src/actions/colleges.ts",
       "exportedName": "updateCollegeStatus"
     },
-    "402d7085572e0a29da41fd911db5fbb9afe2725aef": {
+    "70fc88cc4ff997adea61ccef9e5817fd28d0d41a39": {
       "workers": {
-        "app/(dashboard)/admin/colleges/new/page": {
-          "moduleId": 27513,
+        "app/(dashboard)/admin/colleges/[id]/courses/[courseId]/edit/page": {
+          "moduleId": 9876,
           "async": false,
-          "exportedName": "createCollege",
-          "filename": "src/actions/colleges.ts"
-        }
-      },
-      "filename": "src/actions/colleges.ts",
-      "exportedName": "createCollege"
-    },
-    "40aedf95db5c0f8ca20913c05228f4bc3b67398ece": {
-      "workers": {
-        "app/(dashboard)/admin/commissions/page": {
-          "moduleId": 99072,
-          "async": false,
-          "exportedName": "approveCommission",
-          "filename": "src/actions/commissions.ts"
-        }
-      },
-      "filename": "src/actions/commissions.ts",
-      "exportedName": "approveCommission"
-    },
-    "60b572b9a797f63011a49fb08bef82ca74c6366842": {
-      "workers": {
-        "app/(dashboard)/admin/students/duplicates/page": {
-          "moduleId": 76017,
-          "async": false,
-          "exportedName": "mergeStudents",
-          "filename": "src/actions/student-profile.ts"
-        }
-      },
-      "filename": "src/actions/student-profile.ts",
-      "exportedName": "mergeStudents"
-    },
-    "40ffccf11600637138bcc11f6d1dced0e6c76705f5": {
-      "workers": {
-        "app/(dashboard)/admin/universities/[id]/page": {
-          "moduleId": 75546,
-          "async": false,
-          "exportedName": "archiveUniversity",
-          "filename": "src/actions/universities.ts"
+          "exportedName": "upsertCourse",
+          "filename": "src/actions/college-courses.ts"
         },
-        "app/(dashboard)/admin/universities/page": {
-          "moduleId": 95660,
+        "app/(dashboard)/admin/colleges/[id]/courses/new/page": {
+          "moduleId": 36067,
           "async": false,
-          "exportedName": "archiveUniversity",
-          "filename": "src/actions/universities.ts"
-        }
-      },
-      "filename": "src/actions/universities.ts",
-      "exportedName": "archiveUniversity"
-    },
-    "4000ff4044ba03afa5827da7d22b9b7b8da1c58cf2": {
-      "workers": {
-        "app/(dashboard)/admin/universities/page": {
-          "moduleId": 95660,
-          "async": false,
-          "exportedName": "deleteUniversity",
-          "filename": "src/actions/universities.ts"
-        }
-      },
-      "filename": "src/actions/universities.ts",
-      "exportedName": "deleteUniversity"
-    },
-    "606c75a46c411aa4bb31d87d381def3d1896e11b9a": {
-      "workers": {
-        "app/(dashboard)/admin/universities/[id]/page": {
-          "moduleId": 75546,
-          "async": false,
-          "exportedName": "setUniversityStatus",
-          "filename": "src/actions/universities.ts"
+          "exportedName": "upsertCourse",
+          "filename": "src/actions/college-courses.ts"
         },
-        "app/(dashboard)/admin/universities/page": {
-          "moduleId": 95660,
-          "async": false,
-          "exportedName": "setUniversityStatus",
-          "filename": "src/actions/universities.ts"
-        }
-      },
-      "filename": "src/actions/universities.ts",
-      "exportedName": "setUniversityStatus"
-    },
-    "405bd00f1944ef03dd3db18133fb2d4ee55e7e7b0f": {
-      "workers": {
-        "app/(dashboard)/admin/universities/[id]/edit/page": {
-          "moduleId": 36696,
-          "async": false,
-          "exportedName": "createUniversity",
-          "filename": "src/actions/universities.ts"
-        },
-        "app/(dashboard)/admin/universities/new/page": {
-          "moduleId": 66299,
-          "async": false,
-          "exportedName": "createUniversity",
-          "filename": "src/actions/universities.ts"
-        }
-      },
-      "filename": "src/actions/universities.ts",
-      "exportedName": "createUniversity"
-    },
-    "6014928e0cd1abfc7e7b25947fd25fdf13122eb628": {
-      "workers": {
-        "app/(dashboard)/admin/universities/[id]/edit/page": {
-          "moduleId": 36696,
-          "async": false,
-          "exportedName": "updateUniversity",
-          "filename": "src/actions/universities.ts"
-        },
-        "app/(dashboard)/admin/universities/new/page": {
-          "moduleId": 66299,
-          "async": false,
-          "exportedName": "updateUniversity",
-          "filename": "src/actions/universities.ts"
-        }
-      },
-      "filename": "src/actions/universities.ts",
-      "exportedName": "updateUniversity"
-    },
-    "40a9523a1580aebd735a49fc0b5eb8c3c0c22cf1de": {
-      "workers": {
-        "app/(dashboard)/agency/branches/new/page": {
-          "moduleId": 27812,
-          "async": false,
-          "exportedName": "createBranch",
-          "filename": "src/actions/branches.ts"
-        }
-      },
-      "filename": "src/actions/branches.ts",
-      "exportedName": "createBranch"
-    },
-    "40b87d936488d50e5f1918c583c4f06ae4519937b8": {
-      "workers": {
-        "app/(dashboard)/agency/teams/[id]/page": {
-          "moduleId": 46907,
-          "async": false,
-          "exportedName": "archiveTeam",
-          "filename": "src/actions/teams.ts"
-        }
-      },
-      "filename": "src/actions/teams.ts",
-      "exportedName": "archiveTeam"
-    },
-    "6065da1d13968d1eac1fbaf218b337280115858fcd": {
-      "workers": {
-        "app/(dashboard)/agency/teams/[id]/page": {
-          "moduleId": 46907,
-          "async": false,
-          "exportedName": "removeTeamMember",
-          "filename": "src/actions/teams.ts"
-        }
-      },
-      "filename": "src/actions/teams.ts",
-      "exportedName": "removeTeamMember"
-    },
-    "6027cf96c895b216181728e0a568efbaa9041dfe4c": {
-      "workers": {
-        "app/(dashboard)/agency/teams/[id]/page": {
-          "moduleId": 46907,
-          "async": false,
-          "exportedName": "changeTeamLead",
-          "filename": "src/actions/teams.ts"
-        }
-      },
-      "filename": "src/actions/teams.ts",
-      "exportedName": "changeTeamLead"
-    },
-    "40b109fe38ca153182a775859e55b345bc3d781fb7": {
-      "workers": {
-        "app/(dashboard)/agency/teams/create/page": {
-          "moduleId": 64772,
-          "async": false,
-          "exportedName": "createTeam",
-          "filename": "src/actions/teams.ts"
-        }
-      },
-      "filename": "src/actions/teams.ts",
-      "exportedName": "createTeam"
-    },
-    "601aacd203c4e129b518ef25ba84660a0ce2841d48": {
-      "workers": {
-        "app/(dashboard)/college/applications/page": {
-          "moduleId": 85090,
-          "async": false,
-          "exportedName": "updateApplicationStatus",
-          "filename": "src/actions/college-applications.ts"
-        }
-      },
-      "filename": "src/actions/college-applications.ts",
-      "exportedName": "updateApplicationStatus"
-    },
-    "6079ce0437b1ddf786543ebd842faf3a332b448b70": {
-      "workers": {
         "app/(dashboard)/college/courses/[id]/edit/page": {
-          "moduleId": 78429,
+          "moduleId": 70556,
           "async": false,
           "exportedName": "upsertCourse",
           "filename": "src/actions/college-courses.ts"
         },
         "app/(dashboard)/college/courses/new/page": {
-          "moduleId": 76617,
+          "moduleId": 59436,
           "async": false,
           "exportedName": "upsertCourse",
           "filename": "src/actions/college-courses.ts"
@@ -222,16 +1398,28 @@
       "filename": "src/actions/college-courses.ts",
       "exportedName": "upsertCourse"
     },
-    "40d142bb4c310371ec308b34e90cb01ce77d741221": {
+    "4095d1e235523ac49af729ba6a6c13f4a046cd5bb7": {
       "workers": {
+        "app/(dashboard)/admin/colleges/[id]/courses/[courseId]/edit/page": {
+          "moduleId": 9876,
+          "async": false,
+          "exportedName": "deleteCourse",
+          "filename": "src/actions/college-courses.ts"
+        },
+        "app/(dashboard)/admin/colleges/[id]/courses/new/page": {
+          "moduleId": 36067,
+          "async": false,
+          "exportedName": "deleteCourse",
+          "filename": "src/actions/college-courses.ts"
+        },
         "app/(dashboard)/college/courses/[id]/edit/page": {
-          "moduleId": 78429,
+          "moduleId": 70556,
           "async": false,
           "exportedName": "deleteCourse",
           "filename": "src/actions/college-courses.ts"
         },
         "app/(dashboard)/college/courses/new/page": {
-          "moduleId": 76617,
+          "moduleId": 59436,
           "async": false,
           "exportedName": "deleteCourse",
           "filename": "src/actions/college-courses.ts"
@@ -240,10 +1428,16 @@
       "filename": "src/actions/college-courses.ts",
       "exportedName": "deleteCourse"
     },
-    "60fc9ba1ccc0e9abed3bb7d9eb6bb05ba3e8b54084": {
+    "60c8ad542a5d320ae4a51b0a75b29d1dcd88953d50": {
       "workers": {
+        "app/(dashboard)/admin/colleges/[id]/edit/page": {
+          "moduleId": 40000,
+          "async": false,
+          "exportedName": "updateCollegeProfile",
+          "filename": "src/actions/college-profile.ts"
+        },
         "app/(dashboard)/college/profile/page": {
-          "moduleId": 44925,
+          "moduleId": 4911,
           "async": false,
           "exportedName": "updateCollegeProfile",
           "filename": "src/actions/college-profile.ts"
@@ -252,10 +1446,802 @@
       "filename": "src/actions/college-profile.ts",
       "exportedName": "updateCollegeProfile"
     },
-    "60bdbb4e67e9e4e4059f06e5e61a2d447167c0eddd": {
+    "60f29bfe458246ae4b7ad0944163e5f1a06b706136": {
+      "workers": {
+        "app/(dashboard)/admin/colleges/[id]/edit/page": {
+          "moduleId": 40000,
+          "async": false,
+          "exportedName": "resetCollegeLogin",
+          "filename": "src/actions/college-login.ts"
+        }
+      },
+      "filename": "src/actions/college-login.ts",
+      "exportedName": "resetCollegeLogin"
+    },
+    "60d96e2f8a94eb97e58c9c65dacdca732e138ee1fc": {
+      "workers": {
+        "app/(dashboard)/admin/colleges/[id]/edit/page": {
+          "moduleId": 40000,
+          "async": false,
+          "exportedName": "changeCollegeLoginEmail",
+          "filename": "src/actions/college-login.ts"
+        }
+      },
+      "filename": "src/actions/college-login.ts",
+      "exportedName": "changeCollegeLoginEmail"
+    },
+    "4099584d7b96361ed731582fc182bdaceb5eb9aaee": {
+      "workers": {
+        "app/(dashboard)/admin/colleges/new/page": {
+          "moduleId": 6799,
+          "async": false,
+          "exportedName": "createCollege",
+          "filename": "src/actions/colleges.ts"
+        }
+      },
+      "filename": "src/actions/colleges.ts",
+      "exportedName": "createCollege"
+    },
+    "40ed6dde494c2d3bec4d0b3a97a2b2991bc7e175b8": {
+      "workers": {
+        "app/(dashboard)/admin/commissions/page": {
+          "moduleId": 75010,
+          "async": false,
+          "exportedName": "approveCommission",
+          "filename": "src/actions/commissions.ts"
+        }
+      },
+      "filename": "src/actions/commissions.ts",
+      "exportedName": "approveCommission"
+    },
+    "40fe5a39e59fe89ffdc861c889e546f31ddcb7b744": {
+      "workers": {
+        "app/(dashboard)/admin/courses/page": {
+          "moduleId": 61004,
+          "async": false,
+          "exportedName": "createCatalogCourse",
+          "filename": "src/actions/course-catalog.ts"
+        }
+      },
+      "filename": "src/actions/course-catalog.ts",
+      "exportedName": "createCatalogCourse"
+    },
+    "604fa31169759e099982a2f3405a7c8545d56d4801": {
+      "workers": {
+        "app/(dashboard)/admin/hr/employees/[id]/edit/page": {
+          "moduleId": 2125,
+          "async": false,
+          "exportedName": "provisionEmployeeLogin",
+          "filename": "src/actions/employees.ts"
+        },
+        "app/(dashboard)/admin/hr/employees/[id]/page": {
+          "moduleId": 43429,
+          "async": false,
+          "exportedName": "provisionEmployeeLogin",
+          "filename": "src/actions/employees.ts"
+        },
+        "app/(dashboard)/admin/hr/employees/new/page": {
+          "moduleId": 33361,
+          "async": false,
+          "exportedName": "provisionEmployeeLogin",
+          "filename": "src/actions/employees.ts"
+        },
+        "app/(dashboard)/admin/sugg-branches/[id]/edit/page": {
+          "moduleId": 36072,
+          "async": false,
+          "exportedName": "provisionEmployeeLogin",
+          "filename": "src/actions/employees.ts"
+        }
+      },
+      "filename": "src/actions/employees.ts",
+      "exportedName": "provisionEmployeeLogin"
+    },
+    "6095b10a0720b40e72cc95ac0d53e1c6c2a7631dc6": {
+      "workers": {
+        "app/(dashboard)/admin/hr/employees/[id]/page": {
+          "moduleId": 43429,
+          "async": false,
+          "exportedName": "setEmployeeCapabilities",
+          "filename": "src/actions/employees.ts"
+        }
+      },
+      "filename": "src/actions/employees.ts",
+      "exportedName": "setEmployeeCapabilities"
+    },
+    "70530adf8106c2d1d2e76588abd41339b6cb8025eb": {
+      "workers": {
+        "app/(dashboard)/admin/hr/employees/[id]/page": {
+          "moduleId": 43429,
+          "async": false,
+          "exportedName": "updateEmployeeStatus",
+          "filename": "src/actions/employees.ts"
+        }
+      },
+      "filename": "src/actions/employees.ts",
+      "exportedName": "updateEmployeeStatus"
+    },
+    "60aca87f64cf724e2eb4c11c3f42e4d46c68f88963": {
+      "workers": {
+        "app/(dashboard)/admin/leads/[id]/edit/page": {
+          "moduleId": 29905,
+          "async": false,
+          "exportedName": "assignLeadBranches",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/admin/leads/[id]/page": {
+          "moduleId": 1760,
+          "async": false,
+          "exportedName": "assignLeadBranches",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/admin/leads/new/page": {
+          "moduleId": 3041,
+          "async": false,
+          "exportedName": "assignLeadBranches",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/counselor/leads/new/page": {
+          "moduleId": 55326,
+          "async": false,
+          "exportedName": "assignLeadBranches",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/sugg-branch/leads/new/page": {
+          "moduleId": 40027,
+          "async": false,
+          "exportedName": "assignLeadBranches",
+          "filename": "src/actions/leads.ts"
+        }
+      },
+      "filename": "src/actions/leads.ts",
+      "exportedName": "assignLeadBranches"
+    },
+    "7c39601f840eed43bd2e39483898c382c1ccf7f265": {
+      "workers": {
+        "app/(dashboard)/admin/leads/[id]/edit/page": {
+          "moduleId": 29905,
+          "async": false,
+          "exportedName": "updateLeadStatus",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/admin/leads/[id]/page": {
+          "moduleId": 1760,
+          "async": false,
+          "exportedName": "updateLeadStatus",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/admin/leads/new/page": {
+          "moduleId": 3041,
+          "async": false,
+          "exportedName": "updateLeadStatus",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/agency/leads/[id]/page": {
+          "moduleId": 37197,
+          "async": false,
+          "exportedName": "updateLeadStatus",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/counselor/leads/[id]/page": {
+          "moduleId": 82525,
+          "async": false,
+          "exportedName": "updateLeadStatus",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/counselor/leads/new/page": {
+          "moduleId": 55326,
+          "async": false,
+          "exportedName": "updateLeadStatus",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/sugg-branch/leads/new/page": {
+          "moduleId": 40027,
+          "async": false,
+          "exportedName": "updateLeadStatus",
+          "filename": "src/actions/leads.ts"
+        }
+      },
+      "filename": "src/actions/leads.ts",
+      "exportedName": "updateLeadStatus"
+    },
+    "60543347b2d8743c043adabf712a451980fdf5b40e": {
+      "workers": {
+        "app/(dashboard)/admin/leads/[id]/edit/page": {
+          "moduleId": 29905,
+          "async": false,
+          "exportedName": "addLeadNote",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/admin/leads/[id]/page": {
+          "moduleId": 1760,
+          "async": false,
+          "exportedName": "addLeadNote",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/admin/leads/new/page": {
+          "moduleId": 3041,
+          "async": false,
+          "exportedName": "addLeadNote",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/counselor/leads/[id]/page": {
+          "moduleId": 82525,
+          "async": false,
+          "exportedName": "addLeadNote",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/counselor/leads/new/page": {
+          "moduleId": 55326,
+          "async": false,
+          "exportedName": "addLeadNote",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/sugg-branch/leads/new/page": {
+          "moduleId": 40027,
+          "async": false,
+          "exportedName": "addLeadNote",
+          "filename": "src/actions/leads.ts"
+        }
+      },
+      "filename": "src/actions/leads.ts",
+      "exportedName": "addLeadNote"
+    },
+    "402dc4f8a4e2c3d5b71506f4743eb3b26d4c96f636": {
+      "workers": {
+        "app/(dashboard)/admin/leads/[id]/edit/page": {
+          "moduleId": 29905,
+          "async": false,
+          "exportedName": "completeFollowup",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/admin/leads/new/page": {
+          "moduleId": 3041,
+          "async": false,
+          "exportedName": "completeFollowup",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/counselor/leads/new/page": {
+          "moduleId": 55326,
+          "async": false,
+          "exportedName": "completeFollowup",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/sugg-branch/leads/new/page": {
+          "moduleId": 40027,
+          "async": false,
+          "exportedName": "completeFollowup",
+          "filename": "src/actions/leads.ts"
+        }
+      },
+      "filename": "src/actions/leads.ts",
+      "exportedName": "completeFollowup"
+    },
+    "40406f8ec06f35e000cfc62bf957e8d3be5978eacf": {
+      "workers": {
+        "app/(dashboard)/admin/leads/[id]/edit/page": {
+          "moduleId": 29905,
+          "async": false,
+          "exportedName": "createSuggBranchLead",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/admin/leads/new/page": {
+          "moduleId": 3041,
+          "async": false,
+          "exportedName": "createSuggBranchLead",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/counselor/leads/new/page": {
+          "moduleId": 55326,
+          "async": false,
+          "exportedName": "createSuggBranchLead",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/sugg-branch/leads/new/page": {
+          "moduleId": 40027,
+          "async": false,
+          "exportedName": "createSuggBranchLead",
+          "filename": "src/actions/leads.ts"
+        }
+      },
+      "filename": "src/actions/leads.ts",
+      "exportedName": "createSuggBranchLead"
+    },
+    "408527aebe074a32f04e18e85ef27eda0f7a2cd74a": {
+      "workers": {
+        "app/(dashboard)/admin/leads/[id]/edit/page": {
+          "moduleId": 29905,
+          "async": false,
+          "exportedName": "scheduleFollowup",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/admin/leads/new/page": {
+          "moduleId": 3041,
+          "async": false,
+          "exportedName": "scheduleFollowup",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/counselor/leads/new/page": {
+          "moduleId": 55326,
+          "async": false,
+          "exportedName": "scheduleFollowup",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/sugg-branch/leads/new/page": {
+          "moduleId": 40027,
+          "async": false,
+          "exportedName": "scheduleFollowup",
+          "filename": "src/actions/leads.ts"
+        }
+      },
+      "filename": "src/actions/leads.ts",
+      "exportedName": "scheduleFollowup"
+    },
+    "40d61a5cbcb9cca7efd907315fe009564505f8435d": {
+      "workers": {
+        "app/(dashboard)/admin/leads/[id]/edit/page": {
+          "moduleId": 29905,
+          "async": false,
+          "exportedName": "createStudentAndLead",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/admin/leads/new/page": {
+          "moduleId": 3041,
+          "async": false,
+          "exportedName": "createStudentAndLead",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/counselor/leads/new/page": {
+          "moduleId": 55326,
+          "async": false,
+          "exportedName": "createStudentAndLead",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/sugg-branch/leads/new/page": {
+          "moduleId": 40027,
+          "async": false,
+          "exportedName": "createStudentAndLead",
+          "filename": "src/actions/leads.ts"
+        }
+      },
+      "filename": "src/actions/leads.ts",
+      "exportedName": "createStudentAndLead"
+    },
+    "60654e163726bf1075fc735192e961921446b7b82c": {
+      "workers": {
+        "app/(dashboard)/admin/leads/[id]/edit/page": {
+          "moduleId": 29905,
+          "async": false,
+          "exportedName": "updateExpectedClosingDate",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/admin/leads/new/page": {
+          "moduleId": 3041,
+          "async": false,
+          "exportedName": "updateExpectedClosingDate",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/counselor/leads/[id]/page": {
+          "moduleId": 82525,
+          "async": false,
+          "exportedName": "updateExpectedClosingDate",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/counselor/leads/new/page": {
+          "moduleId": 55326,
+          "async": false,
+          "exportedName": "updateExpectedClosingDate",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/sugg-branch/leads/new/page": {
+          "moduleId": 40027,
+          "async": false,
+          "exportedName": "updateExpectedClosingDate",
+          "filename": "src/actions/leads.ts"
+        }
+      },
+      "filename": "src/actions/leads.ts",
+      "exportedName": "updateExpectedClosingDate"
+    },
+    "606ba06456627e8ec57fbf489989f8515f7a2b81a1": {
+      "workers": {
+        "app/(dashboard)/admin/leads/[id]/edit/page": {
+          "moduleId": 29905,
+          "async": false,
+          "exportedName": "assignLeadManually",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/admin/leads/new/page": {
+          "moduleId": 3041,
+          "async": false,
+          "exportedName": "assignLeadManually",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/counselor/leads/new/page": {
+          "moduleId": 55326,
+          "async": false,
+          "exportedName": "assignLeadManually",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/sugg-branch/leads/new/page": {
+          "moduleId": 40027,
+          "async": false,
+          "exportedName": "assignLeadManually",
+          "filename": "src/actions/leads.ts"
+        }
+      },
+      "filename": "src/actions/leads.ts",
+      "exportedName": "assignLeadManually"
+    },
+    "60b324628f45bfbefdfa6d35c78b746a7e049b23f1": {
+      "workers": {
+        "app/(dashboard)/admin/leads/[id]/edit/page": {
+          "moduleId": 29905,
+          "async": false,
+          "exportedName": "updateLeadFromForm",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/admin/leads/new/page": {
+          "moduleId": 3041,
+          "async": false,
+          "exportedName": "updateLeadFromForm",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/counselor/leads/new/page": {
+          "moduleId": 55326,
+          "async": false,
+          "exportedName": "updateLeadFromForm",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/sugg-branch/leads/new/page": {
+          "moduleId": 40027,
+          "async": false,
+          "exportedName": "updateLeadFromForm",
+          "filename": "src/actions/leads.ts"
+        }
+      },
+      "filename": "src/actions/leads.ts",
+      "exportedName": "updateLeadFromForm"
+    },
+    "60bed7ecd473cc519a627e366dab6825e2a44d6665": {
+      "workers": {
+        "app/(dashboard)/admin/leads/[id]/edit/page": {
+          "moduleId": 29905,
+          "async": false,
+          "exportedName": "updateLeadDetails",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/admin/leads/new/page": {
+          "moduleId": 3041,
+          "async": false,
+          "exportedName": "updateLeadDetails",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/counselor/leads/[id]/page": {
+          "moduleId": 82525,
+          "async": false,
+          "exportedName": "updateLeadDetails",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/counselor/leads/new/page": {
+          "moduleId": 55326,
+          "async": false,
+          "exportedName": "updateLeadDetails",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/sugg-branch/leads/new/page": {
+          "moduleId": 40027,
+          "async": false,
+          "exportedName": "updateLeadDetails",
+          "filename": "src/actions/leads.ts"
+        }
+      },
+      "filename": "src/actions/leads.ts",
+      "exportedName": "updateLeadDetails"
+    },
+    "60a41ca0c93e8e9b62e4442eec05d1a5b207f63213": {
+      "workers": {
+        "app/(dashboard)/admin/students/duplicates/page": {
+          "moduleId": 47166,
+          "async": false,
+          "exportedName": "mergeStudents",
+          "filename": "src/actions/student-profile.ts"
+        }
+      },
+      "filename": "src/actions/student-profile.ts",
+      "exportedName": "mergeStudents"
+    },
+    "40456b97ac26aa240883ac825edc985d8aa8e159f5": {
+      "workers": {
+        "app/(dashboard)/admin/universities/[id]/page": {
+          "moduleId": 84996,
+          "async": false,
+          "exportedName": "archiveUniversity",
+          "filename": "src/actions/universities.ts"
+        },
+        "app/(dashboard)/admin/universities/page": {
+          "moduleId": 85348,
+          "async": false,
+          "exportedName": "archiveUniversity",
+          "filename": "src/actions/universities.ts"
+        }
+      },
+      "filename": "src/actions/universities.ts",
+      "exportedName": "archiveUniversity"
+    },
+    "40d4c71c3254400d45fb9532f94d268aaebf59aa9c": {
+      "workers": {
+        "app/(dashboard)/admin/universities/page": {
+          "moduleId": 85348,
+          "async": false,
+          "exportedName": "deleteUniversity",
+          "filename": "src/actions/universities.ts"
+        }
+      },
+      "filename": "src/actions/universities.ts",
+      "exportedName": "deleteUniversity"
+    },
+    "60c9f324fff6ed12aa353e083eac138733edb05fc8": {
+      "workers": {
+        "app/(dashboard)/admin/universities/[id]/page": {
+          "moduleId": 84996,
+          "async": false,
+          "exportedName": "setUniversityStatus",
+          "filename": "src/actions/universities.ts"
+        },
+        "app/(dashboard)/admin/universities/page": {
+          "moduleId": 85348,
+          "async": false,
+          "exportedName": "setUniversityStatus",
+          "filename": "src/actions/universities.ts"
+        }
+      },
+      "filename": "src/actions/universities.ts",
+      "exportedName": "setUniversityStatus"
+    },
+    "40ee7c13012abb42f16103b06984a7ce7d6129fe69": {
+      "workers": {
+        "app/(dashboard)/admin/universities/[id]/edit/page": {
+          "moduleId": 9714,
+          "async": false,
+          "exportedName": "createUniversity",
+          "filename": "src/actions/universities.ts"
+        },
+        "app/(dashboard)/admin/universities/new/page": {
+          "moduleId": 39557,
+          "async": false,
+          "exportedName": "createUniversity",
+          "filename": "src/actions/universities.ts"
+        }
+      },
+      "filename": "src/actions/universities.ts",
+      "exportedName": "createUniversity"
+    },
+    "60d8d9fe322a85f13461315f64ae9a277edbb61cfb": {
+      "workers": {
+        "app/(dashboard)/admin/universities/[id]/edit/page": {
+          "moduleId": 9714,
+          "async": false,
+          "exportedName": "updateUniversity",
+          "filename": "src/actions/universities.ts"
+        },
+        "app/(dashboard)/admin/universities/new/page": {
+          "moduleId": 39557,
+          "async": false,
+          "exportedName": "updateUniversity",
+          "filename": "src/actions/universities.ts"
+        }
+      },
+      "filename": "src/actions/universities.ts",
+      "exportedName": "updateUniversity"
+    },
+    "705ef73022e9c06e1b482621bf86fe89b87481b23a": {
+      "workers": {
+        "app/(dashboard)/agency/branches/[id]/page": {
+          "moduleId": 40118,
+          "async": false,
+          "exportedName": "updateAgencyStaffStatus",
+          "filename": "src/actions/agency-staff.ts"
+        },
+        "app/(dashboard)/agency/staff/[id]/edit/page": {
+          "moduleId": 63349,
+          "async": false,
+          "exportedName": "updateAgencyStaffStatus",
+          "filename": "src/actions/agency-staff.ts"
+        },
+        "app/(dashboard)/agency/staff/page": {
+          "moduleId": 32202,
+          "async": false,
+          "exportedName": "updateAgencyStaffStatus",
+          "filename": "src/actions/agency-staff.ts"
+        }
+      },
+      "filename": "src/actions/agency-staff.ts",
+      "exportedName": "updateAgencyStaffStatus"
+    },
+    "40f5bc2c9bcdc158069ee7eeb135425cbbdc92230b": {
+      "workers": {
+        "app/(dashboard)/agency/branches/[id]/edit/page": {
+          "moduleId": 4475,
+          "async": false,
+          "exportedName": "createBranch",
+          "filename": "src/actions/branches.ts"
+        },
+        "app/(dashboard)/agency/branches/new/page": {
+          "moduleId": 48671,
+          "async": false,
+          "exportedName": "createBranch",
+          "filename": "src/actions/branches.ts"
+        }
+      },
+      "filename": "src/actions/branches.ts",
+      "exportedName": "createBranch"
+    },
+    "6033a76f5931665466203f6fe7cfadbc231fe67201": {
+      "workers": {
+        "app/(dashboard)/agency/branches/[id]/edit/page": {
+          "moduleId": 4475,
+          "async": false,
+          "exportedName": "updateBranch",
+          "filename": "src/actions/branches.ts"
+        },
+        "app/(dashboard)/agency/branches/new/page": {
+          "moduleId": 48671,
+          "async": false,
+          "exportedName": "updateBranch",
+          "filename": "src/actions/branches.ts"
+        }
+      },
+      "filename": "src/actions/branches.ts",
+      "exportedName": "updateBranch"
+    },
+    "606fcd8146b52d902979b7981580ab2652d6a94404": {
+      "workers": {
+        "app/(dashboard)/agency/leads/[id]/edit/page": {
+          "moduleId": 7867,
+          "async": false,
+          "exportedName": "reassignAgencyLead",
+          "filename": "src/actions/agency-leads.ts"
+        },
+        "app/(dashboard)/agency/leads/[id]/page": {
+          "moduleId": 37197,
+          "async": false,
+          "exportedName": "reassignAgencyLead",
+          "filename": "src/actions/agency-leads.ts"
+        },
+        "app/(dashboard)/agency/leads/create/page": {
+          "moduleId": 36327,
+          "async": false,
+          "exportedName": "reassignAgencyLead",
+          "filename": "src/actions/agency-leads.ts"
+        }
+      },
+      "filename": "src/actions/agency-leads.ts",
+      "exportedName": "reassignAgencyLead"
+    },
+    "4047e96fd6de6d522915516780c9ea9bf06fb0a447": {
+      "workers": {
+        "app/(dashboard)/agency/leads/[id]/edit/page": {
+          "moduleId": 7867,
+          "async": false,
+          "exportedName": "createAgencyLead",
+          "filename": "src/actions/agency-leads.ts"
+        },
+        "app/(dashboard)/agency/leads/create/page": {
+          "moduleId": 36327,
+          "async": false,
+          "exportedName": "createAgencyLead",
+          "filename": "src/actions/agency-leads.ts"
+        }
+      },
+      "filename": "src/actions/agency-leads.ts",
+      "exportedName": "createAgencyLead"
+    },
+    "605e11b10c964ac7a6ec6e78cdad87f1055c89c55d": {
+      "workers": {
+        "app/(dashboard)/agency/leads/[id]/edit/page": {
+          "moduleId": 7867,
+          "async": false,
+          "exportedName": "updateAgencyLeadFromForm",
+          "filename": "src/actions/agency-leads.ts"
+        },
+        "app/(dashboard)/agency/leads/create/page": {
+          "moduleId": 36327,
+          "async": false,
+          "exportedName": "updateAgencyLeadFromForm",
+          "filename": "src/actions/agency-leads.ts"
+        }
+      },
+      "filename": "src/actions/agency-leads.ts",
+      "exportedName": "updateAgencyLeadFromForm"
+    },
+    "601e11f899c544e8051bb3cc13ca038f26bf6cb258": {
+      "workers": {
+        "app/(dashboard)/agency/profile/page": {
+          "moduleId": 23321,
+          "async": false,
+          "exportedName": "updateAgencyProfile",
+          "filename": "src/actions/agency-profile.ts"
+        }
+      },
+      "filename": "src/actions/agency-profile.ts",
+      "exportedName": "updateAgencyProfile"
+    },
+    "405ba4cfc9ca63c21ee7adaac137b55a0f27e5fe91": {
+      "workers": {
+        "app/(dashboard)/agency/staff/[id]/edit/page": {
+          "moduleId": 63349,
+          "async": false,
+          "exportedName": "updateAgencyStaff",
+          "filename": "src/actions/agency-staff.ts"
+        }
+      },
+      "filename": "src/actions/agency-staff.ts",
+      "exportedName": "updateAgencyStaff"
+    },
+    "40220c69a2afa8f878ab14500fb76e8bd9840c53b9": {
+      "workers": {
+        "app/(dashboard)/agency/staff/new/page": {
+          "moduleId": 15029,
+          "async": false,
+          "exportedName": "createAgencyStaff",
+          "filename": "src/actions/agency-staff.ts"
+        }
+      },
+      "filename": "src/actions/agency-staff.ts",
+      "exportedName": "createAgencyStaff"
+    },
+    "4090d360f6b589620150d4a6abb8ad711e2c65452e": {
+      "workers": {
+        "app/(dashboard)/agency/teams/[id]/page": {
+          "moduleId": 83500,
+          "async": false,
+          "exportedName": "archiveTeam",
+          "filename": "src/actions/teams.ts"
+        }
+      },
+      "filename": "src/actions/teams.ts",
+      "exportedName": "archiveTeam"
+    },
+    "601b41963012314b60cb030043ceb182a3ec4a2903": {
+      "workers": {
+        "app/(dashboard)/agency/teams/[id]/page": {
+          "moduleId": 83500,
+          "async": false,
+          "exportedName": "removeTeamMember",
+          "filename": "src/actions/teams.ts"
+        }
+      },
+      "filename": "src/actions/teams.ts",
+      "exportedName": "removeTeamMember"
+    },
+    "60cdcd6b238a951f4d7b7d6693e32f2d226cbe3a85": {
+      "workers": {
+        "app/(dashboard)/agency/teams/[id]/page": {
+          "moduleId": 83500,
+          "async": false,
+          "exportedName": "changeTeamLead",
+          "filename": "src/actions/teams.ts"
+        }
+      },
+      "filename": "src/actions/teams.ts",
+      "exportedName": "changeTeamLead"
+    },
+    "40600f88deee801a8be27f7245768bcd459295701e": {
+      "workers": {
+        "app/(dashboard)/agency/teams/create/page": {
+          "moduleId": 75778,
+          "async": false,
+          "exportedName": "createTeam",
+          "filename": "src/actions/teams.ts"
+        }
+      },
+      "filename": "src/actions/teams.ts",
+      "exportedName": "createTeam"
+    },
+    "6028990b2df1c45cb3513c5aeb7f19e906bed3a3bc": {
       "workers": {
         "app/(dashboard)/students/[id]/page": {
-          "moduleId": 98699,
+          "moduleId": 62104,
           "async": false,
           "exportedName": "createEducationHistory",
           "filename": "src/actions/student-profile.ts"
@@ -266,5 +2252,5 @@
     }
   },
   "edge": {},
-  "encryptionKey": "c2El+DlLG6Wxa2Tb4cSBRi+cBmIB9ZRmadygNuBhAIE="
+  "encryptionKey": "HLxc37+IISsX6Cczi4q3S/n3vatIs8QGHJp5d+4JJgo="
 }

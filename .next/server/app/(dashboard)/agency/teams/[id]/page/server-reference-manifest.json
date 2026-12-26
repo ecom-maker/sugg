@@ -1,9 +1,33 @@
 {
   "node": {
-    "40b87d936488d50e5f1918c583c4f06ae4519937b8": {
+    "00365adae2ef84fdca014050eb705afccd1725c894": {
       "workers": {
         "app/(dashboard)/agency/teams/[id]/page": {
-          "moduleId": 46907,
+          "moduleId": 83500,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        }
+      },
+      "exportedName": "acceptCollegeTerms",
+      "filename": "src/actions/college-terms.ts"
+    },
+    "00e882bf23e1353a0d4518e6257440054cadcce4ed": {
+      "workers": {
+        "app/(dashboard)/agency/teams/[id]/page": {
+          "moduleId": 83500,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        }
+      },
+      "exportedName": "acceptAgencyTerms",
+      "filename": "src/actions/agency-terms.ts"
+    },
+    "4090d360f6b589620150d4a6abb8ad711e2c65452e": {
+      "workers": {
+        "app/(dashboard)/agency/teams/[id]/page": {
+          "moduleId": 83500,
           "async": false,
           "exportedName": "archiveTeam",
           "filename": "src/actions/teams.ts"
@@ -12,10 +36,10 @@
       "exportedName": "archiveTeam",
       "filename": "src/actions/teams.ts"
     },
-    "6065da1d13968d1eac1fbaf218b337280115858fcd": {
+    "601b41963012314b60cb030043ceb182a3ec4a2903": {
       "workers": {
         "app/(dashboard)/agency/teams/[id]/page": {
-          "moduleId": 46907,
+          "moduleId": 83500,
           "async": false,
           "exportedName": "removeTeamMember",
           "filename": "src/actions/teams.ts"
@@ -24,10 +48,10 @@
       "exportedName": "removeTeamMember",
       "filename": "src/actions/teams.ts"
     },
-    "6027cf96c895b216181728e0a568efbaa9041dfe4c": {
+    "60cdcd6b238a951f4d7b7d6693e32f2d226cbe3a85": {
       "workers": {
         "app/(dashboard)/agency/teams/[id]/page": {
-          "moduleId": 46907,
+          "moduleId": 83500,
           "async": false,
           "exportedName": "changeTeamLead",
           "filename": "src/actions/teams.ts"

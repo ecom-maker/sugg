@@ -1,9 +1,33 @@
 {
   "node": {
-    "402d7085572e0a29da41fd911db5fbb9afe2725aef": {
+    "00365adae2ef84fdca014050eb705afccd1725c894": {
       "workers": {
         "app/(dashboard)/admin/colleges/new/page": {
-          "moduleId": 27513,
+          "moduleId": 6799,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        }
+      },
+      "exportedName": "acceptCollegeTerms",
+      "filename": "src/actions/college-terms.ts"
+    },
+    "00e882bf23e1353a0d4518e6257440054cadcce4ed": {
+      "workers": {
+        "app/(dashboard)/admin/colleges/new/page": {
+          "moduleId": 6799,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        }
+      },
+      "exportedName": "acceptAgencyTerms",
+      "filename": "src/actions/agency-terms.ts"
+    },
+    "4099584d7b96361ed731582fc182bdaceb5eb9aaee": {
+      "workers": {
+        "app/(dashboard)/admin/colleges/new/page": {
+          "moduleId": 6799,
           "async": false,
           "exportedName": "createCollege",
           "filename": "src/actions/colleges.ts"

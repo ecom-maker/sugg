@@ -1,0 +1,3 @@
+{
+  "/api/admin/sugg-branches/[id]/territories/[territoryId]/route": "app/api/admin/sugg-branches/[id]/territories/[territoryId]/route.js"
+}

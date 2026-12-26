@@ -1,0 +1,65 @@
+{
+  "node": {
+    "00365adae2ef84fdca014050eb705afccd1725c894": {
+      "workers": {
+        "app/(dashboard)/admin/leads/[id]/page": {
+          "moduleId": 1760,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        }
+      },
+      "exportedName": "acceptCollegeTerms",
+      "filename": "src/actions/college-terms.ts"
+    },
+    "00e882bf23e1353a0d4518e6257440054cadcce4ed": {
+      "workers": {
+        "app/(dashboard)/admin/leads/[id]/page": {
+          "moduleId": 1760,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        }
+      },
+      "exportedName": "acceptAgencyTerms",
+      "filename": "src/actions/agency-terms.ts"
+    },
+    "60aca87f64cf724e2eb4c11c3f42e4d46c68f88963": {
+      "workers": {
+        "app/(dashboard)/admin/leads/[id]/page": {
+          "moduleId": 1760,
+          "async": false,
+          "exportedName": "assignLeadBranches",
+          "filename": "src/actions/leads.ts"
+        }
+      },
+      "exportedName": "assignLeadBranches",
+      "filename": "src/actions/leads.ts"
+    },
+    "7c39601f840eed43bd2e39483898c382c1ccf7f265": {
+      "workers": {
+        "app/(dashboard)/admin/leads/[id]/page": {
+          "moduleId": 1760,
+          "async": false,
+          "exportedName": "updateLeadStatus",
+          "filename": "src/actions/leads.ts"
+        }
+      },
+      "exportedName": "updateLeadStatus",
+      "filename": "src/actions/leads.ts"
+    },
+    "60543347b2d8743c043adabf712a451980fdf5b40e": {
+      "workers": {
+        "app/(dashboard)/admin/leads/[id]/page": {
+          "moduleId": 1760,
+          "async": false,
+          "exportedName": "addLeadNote",
+          "filename": "src/actions/leads.ts"
+        }
+      },
+      "exportedName": "addLeadNote",
+      "filename": "src/actions/leads.ts"
+    }
+  },
+  "edge": {}
+}

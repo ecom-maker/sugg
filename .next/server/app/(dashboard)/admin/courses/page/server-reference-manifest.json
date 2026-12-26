@@ -1,4 +1,41 @@
 {
-  "node": {},
+  "node": {
+    "00365adae2ef84fdca014050eb705afccd1725c894": {
+      "workers": {
+        "app/(dashboard)/admin/courses/page": {
+          "moduleId": 61004,
+          "async": false,
+          "exportedName": "acceptCollegeTerms",
+          "filename": "src/actions/college-terms.ts"
+        }
+      },
+      "exportedName": "acceptCollegeTerms",
+      "filename": "src/actions/college-terms.ts"
+    },
+    "00e882bf23e1353a0d4518e6257440054cadcce4ed": {
+      "workers": {
+        "app/(dashboard)/admin/courses/page": {
+          "moduleId": 61004,
+          "async": false,
+          "exportedName": "acceptAgencyTerms",
+          "filename": "src/actions/agency-terms.ts"
+        }
+      },
+      "exportedName": "acceptAgencyTerms",
+      "filename": "src/actions/agency-terms.ts"
+    },
+    "40fe5a39e59fe89ffdc861c889e546f31ddcb7b744": {
+      "workers": {
+        "app/(dashboard)/admin/courses/page": {
+          "moduleId": 61004,
+          "async": false,
+          "exportedName": "createCatalogCourse",
+          "filename": "src/actions/course-catalog.ts"
+        }
+      },
+      "exportedName": "createCatalogCourse",
+      "filename": "src/actions/course-catalog.ts"
+    }
+  },
   "edge": {}
 }
