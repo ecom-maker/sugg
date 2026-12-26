@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { requireRole } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Pencil } from "lucide-react";
 import { leadStatusClass, leadStatusLabel, type LeadStatus } from "@/types";
 import { ChatScroll } from "./chat-scroll";
 import { AssignControls } from "./assign-controls";
@@ -273,6 +273,9 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
           suggBranches={suggBranchOptions}
           agencyBranches={agencyBranchOptions}
         />
+        <Button asChild variant="outline" size="sm" className="ml-auto gap-1.5">
+          <Link href={`/admin/leads/${lead.id}/edit`}><Pencil className="w-3.5 h-3.5" /> Edit lead</Link>
+        </Button>
       </div>
 
       <section className="space-y-2">
