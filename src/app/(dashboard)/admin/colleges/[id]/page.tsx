@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { requireRole } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
-import { Building2, CheckCircle, XCircle, Mail, Phone, Globe, MapPin, User, BookOpen, FileText, Pencil, Home } from "lucide-react";
+import { Building2, CheckCircle, XCircle, Mail, Phone, Globe, MapPin, User, BookOpen, FileText, Pencil, Home, Plus } from "lucide-react";
 import Link from "next/link";
 import { CollegeApprovalActions } from "@/components/college/approval-actions";
 import { CollegeChangeHistory } from "@/components/college/change-history";
@@ -186,7 +186,15 @@ export default async function AdminCollegeDetailPage({ params }: { params: Promi
 
       {/* Courses */}
       <div>
-        <h2 className="font-semibold mb-3">Courses ({courses.length})</h2>
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="font-semibold">Courses ({courses.length})</h2>
+          <Link
+            href={`/admin/colleges/${id}/courses/new`}
+            className="inline-flex items-center gap-1.5 text-sm font-medium px-3 py-1.5 rounded-md border bg-card hover:bg-accent transition-colors"
+          >
+            <Plus className="w-4 h-4" /> Add course
+          </Link>
+        </div>
         <div className="rounded-lg border bg-card overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-muted/50 border-b">

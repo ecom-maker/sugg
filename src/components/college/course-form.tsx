@@ -67,7 +67,16 @@ interface CourseData {
 const DEGREE_TYPES = ["DIPLOMA", "BACHELOR", "MASTER", "DOCTORATE", "CERTIFICATE", "OTHER"] as const;
 const CURRENCIES = ["INR", "AED", "USD", "GBP", "EUR", "SGD", "AUD", "CAD"];
 
-export function CourseForm({ course, redirectTo = "/college/courses" }: { course?: CourseData; redirectTo?: string }) {
+export function CourseForm({
+  course,
+  redirectTo = "/college/courses",
+  collegeId,
+}: {
+  course?: CourseData;
+  redirectTo?: string;
+  /** Target college when a Super Admin creates a course (ignored on edit). */
+  collegeId?: string;
+}) {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -144,11 +153,15 @@ export function CourseForm({ course, redirectTo = "/college/courses" }: { course
   const handleSubmit = async (data: FormData) => {
     setIsLoading(true);
     try {
-      const result = await upsertCourse(course?.id, {
-        ...data,
-        commissionType: data.commissionType || undefined,
-        commissionRules: data.commissionType === "SLAB" ? slabRules : undefined,
-      });
+      const result = await upsertCourse(
+        course?.id,
+        {
+          ...data,
+          commissionType: data.commissionType || undefined,
+          commissionRules: data.commissionType === "SLAB" ? slabRules : undefined,
+        },
+        collegeId
+      );
       if (result.error) {
         toast({ title: "Error", description: result.error, variant: "destructive" });
         return;
