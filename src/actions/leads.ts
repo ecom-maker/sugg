@@ -600,11 +600,20 @@ export async function assignLeadBranches(
 
   const lead = await prisma.lead.findUnique({
     where: { id: leadId },
-    select: { id: true, suggBranchId: true, branchId: true },
+    select: {
+      id: true,
+      suggBranchId: true,
+      branchId: true,
+      studentId: true,
+      student: { select: { agencyId: true, branchId: true } },
+    },
   });
   if (!lead) return { error: "Lead not found" };
 
   const update: { suggBranchId?: string | null; branchId?: string | null } = {};
+  // When an agency branch is assigned, the lead's student is linked to that
+  // branch's agency so it surfaces in the agency's own views (leads, reports).
+  let studentUpdate: { agencyId: string; branchId: string } | null = null;
 
   if (data.suggBranchId !== undefined) {
     if (data.suggBranchId) {
@@ -619,28 +628,38 @@ export async function assignLeadBranches(
 
   if (data.branchId !== undefined) {
     if (data.branchId) {
-      const ok = await prisma.agencyBranch.findUnique({
+      const branch = await prisma.agencyBranch.findUnique({
         where: { id: data.branchId },
-        select: { id: true },
+        select: { id: true, agencyId: true },
       });
-      if (!ok) return { error: "Agency branch not found" };
+      if (!branch) return { error: "Agency branch not found" };
+      studentUpdate = { agencyId: branch.agencyId, branchId: branch.id };
     }
     update.branchId = data.branchId;
   }
 
   if (Object.keys(update).length === 0) return { success: true };
 
-  await prisma.lead.update({ where: { id: leadId }, data: update });
-
-  await prisma.auditLog.create({
-    data: {
-      userId: actor.id,
-      action: "ASSIGN_LEAD_BRANCHES",
-      resource: "lead",
-      resourceId: leadId,
-      oldValue: { suggBranchId: lead.suggBranchId, branchId: lead.branchId },
-      newValue: update,
-    },
+  await prisma.$transaction(async (tx) => {
+    await tx.lead.update({ where: { id: leadId }, data: update });
+    if (studentUpdate) {
+      await tx.student.update({ where: { id: lead.studentId }, data: studentUpdate });
+    }
+    await tx.auditLog.create({
+      data: {
+        userId: actor.id,
+        action: "ASSIGN_LEAD_BRANCHES",
+        resource: "lead",
+        resourceId: leadId,
+        oldValue: {
+          suggBranchId: lead.suggBranchId,
+          branchId: lead.branchId,
+          studentAgencyId: lead.student?.agencyId ?? null,
+          studentBranchId: lead.student?.branchId ?? null,
+        },
+        newValue: { ...update, ...(studentUpdate ? { student: studentUpdate } : {}) },
+      },
+    });
   });
 
   revalidatePath("/admin/leads");
