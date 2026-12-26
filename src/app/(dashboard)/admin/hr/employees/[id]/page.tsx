@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, Pencil } from "lucide-react";
 import { EMPLOYEE_TYPE_LABELS, EMPLOYEE_ID_TYPE_LABELS } from "@/lib/hr";
 import { EmployeeAccessCard } from "@/components/hr/employee-access-card";
+import { EmployeeStatusControl, EmployeeStatusBadge } from "@/components/hr/employee-status-control";
 import { ChangeHistory } from "@/components/shared/change-history";
 
 export const metadata: Metadata = { title: "Employee" };
@@ -67,6 +68,7 @@ export default async function EmployeeDetailPage({ params }: { params: Promise<{
           <div className="flex items-center gap-2 mt-1">
             <span className="font-mono text-xs text-muted-foreground">{e.employeeCode}</span>
             <Badge variant="secondary">{EMPLOYEE_TYPE_LABELS[e.employeeType]}</Badge>
+            <EmployeeStatusBadge status={e.status} />
             {e.branch && <span className="text-xs text-muted-foreground">· {e.branch.branchName}</span>}
           </div>
         </div>
@@ -113,6 +115,8 @@ export default async function EmployeeDetailPage({ params }: { params: Promise<{
           login={e.user ? { email: e.user.email, role: e.user.role, capabilities: e.user.capabilities } : null}
         />
       )}
+
+      <EmployeeStatusControl employeeId={e.id} currentStatus={e.status} />
 
       <ChangeHistory entries={history} />
     </div>
