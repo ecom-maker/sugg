@@ -4,6 +4,7 @@ import { requireRole } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { Button } from "@/components/ui/button";
 import { Users, Mail, Phone, Plus, Pencil } from "lucide-react";
+import { AgencyStaffStatusControl } from "@/components/agency/agency-staff-status-control";
 
 export const metadata: Metadata = { title: "All Staff" };
 
@@ -54,8 +55,8 @@ export default async function AgencyStaffPage() {
               <th className="text-left px-4 py-3 font-medium">Role</th>
               <th className="text-left px-4 py-3 font-medium">Branch</th>
               <th className="text-left px-4 py-3 font-medium">Contact</th>
-              <th className="text-left px-4 py-3 font-medium">Status</th>
-              {canAdd && <th className="text-right px-4 py-3 font-medium">Actions</th>}
+              <th className="text-left px-4 py-3 font-medium">Status &amp; actions</th>
+              {canAdd && <th className="text-right px-4 py-3 font-medium">Edit</th>}
             </tr>
           </thead>
           <tbody className="divide-y">
@@ -64,8 +65,10 @@ export default async function AgencyStaffPage() {
                 <Users className="w-6 h-6 mx-auto mb-1 opacity-30" />No staff yet
               </td></tr>
             ) : (
-              staff.map(({ user: u, branch }) => (
-                <tr key={u.id} className="hover:bg-muted/30">
+              staff.map((au) => {
+                const u = au.user;
+                return (
+                <tr key={u.id} className="hover:bg-muted/30 align-top">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
                       <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-xs font-semibold">
@@ -75,15 +78,18 @@ export default async function AgencyStaffPage() {
                     </div>
                   </td>
                   <td className="px-4 py-3 text-muted-foreground">{u.role.replace(/_/g, " ")}</td>
-                  <td className="px-4 py-3">{branch?.branchName ?? <span className="text-muted-foreground">Unassigned</span>}</td>
+                  <td className="px-4 py-3">{au.branch?.branchName ?? <span className="text-muted-foreground">Unassigned</span>}</td>
                   <td className="px-4 py-3 text-muted-foreground text-xs">
                     {u.email && <div className="flex items-center gap-1"><Mail className="w-3 h-3" />{u.email}</div>}
                     {u.phone && <div className="flex items-center gap-1"><Phone className="w-3 h-3" />{u.phone}</div>}
                   </td>
                   <td className="px-4 py-3">
-                    <span className={`text-xs px-2 py-0.5 rounded-full ${u.isActive ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
-                      {u.isActive ? "Active" : "Inactive"}
-                    </span>
+                    <AgencyStaffStatusControl
+                      staffUserId={u.id}
+                      currentStatus={au.status}
+                      variant="inline"
+                      disabledReason={u.role === "AGENCY_OWNER" ? "Owner — status can't be changed" : undefined}
+                    />
                   </td>
                   {canAdd && (
                     <td className="px-4 py-3 text-right whitespace-nowrap">
@@ -95,7 +101,8 @@ export default async function AgencyStaffPage() {
                     </td>
                   )}
                 </tr>
-              ))
+                );
+              })
             )}
           </tbody>
         </table>
