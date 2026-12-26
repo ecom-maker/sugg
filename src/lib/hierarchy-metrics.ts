@@ -129,22 +129,17 @@ export async function getBranchMetrics(branchId: string): Promise<HierarchyMetri
   };
 }
 
-export async function getDistrictMetrics(districtId: string, agencyId?: string | null): Promise<HierarchyMetrics> {
-  const branchWhere: Prisma.AgencyBranchWhereInput = {
-    districtId,
-    ...(agencyId ? { agencyId } : {}),
+export async function getAgencyMetrics(agencyId: string): Promise<HierarchyMetrics> {
+  // Leads owned by the agency's students, or assigned to one of its branches.
+  const leadWhere: Prisma.LeadWhereInput = {
+    OR: [{ student: { agencyId } }, { branch: { agencyId } }],
   };
-  const branches = await prisma.agencyBranch.findMany({ where: branchWhere, select: { id: true } });
-  if (branches.length === 0) return EMPTY_METRICS;
-
-  const branchIds = branches.map((b) => b.id);
-  const leadWhere: Prisma.LeadWhereInput = { branchId: { in: branchIds } };
 
   const [leads, followups, commissions, activeStudents] = await Promise.all([
     aggregateLeadMetrics(leadWhere),
-    aggregateFollowups({ lead: { branchId: { in: branchIds } } }),
-    aggregateCommissions({ branchId: { in: branchIds } }),
-    prisma.student.count({ where: { branchId: { in: branchIds }, isActive: true } }),
+    aggregateFollowups({ lead: leadWhere }),
+    aggregateCommissions({ agencyId }),
+    prisma.student.count({ where: { agencyId, isActive: true } }),
   ]);
 
   return {
@@ -154,6 +149,22 @@ export async function getDistrictMetrics(districtId: string, agencyId?: string |
     pendingFollowups: followups,
     ...commissions,
   };
+}
+
+/**
+ * District metrics = the Sugg branch covering the district, rolled up from the
+ * agencies mapped to that branch (suggBranch.districtId = districtId). Each
+ * district has a single Sugg branch, so "district" and "branch" are one node.
+ */
+export async function getDistrictMetrics(districtId: string, agencyId?: string | null): Promise<HierarchyMetrics> {
+  const agencies = await prisma.agency.findMany({
+    where: { suggBranch: { districtId }, ...(agencyId ? { id: agencyId } : {}) },
+    select: { id: true },
+  });
+  if (agencies.length === 0) return EMPTY_METRICS;
+
+  const results = await Promise.all(agencies.map((a) => getAgencyMetrics(a.id)));
+  return rollupMetrics(results);
 }
 
 export async function getStateMetrics(stateId: string, agencyId?: string | null): Promise<HierarchyMetrics> {
@@ -202,6 +213,8 @@ export async function getNodeMetrics(
       return getStateMetrics(id, agencyId);
     case "district":
       return getDistrictMetrics(id, agencyId);
+    case "agency":
+      return getAgencyMetrics(id);
     case "branch":
       return getBranchMetrics(id);
     case "team":

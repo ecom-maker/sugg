@@ -5,7 +5,7 @@ import { HierarchyTree } from "./hierarchy-tree";
 import { HierarchyDetailPanel } from "./hierarchy-detail-panel";
 import type { HierarchyMetrics } from "@/lib/hierarchy-metrics";
 
-type NodeType = "country" | "state" | "district" | "branch" | "team" | "counselor";
+type NodeType = "country" | "state" | "district" | "agency" | "counselor";
 
 interface TreeNode {
   id: string;

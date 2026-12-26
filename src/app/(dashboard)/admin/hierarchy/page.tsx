@@ -19,7 +19,7 @@ export default async function HierarchyPage() {
             Organizational Hierarchy
           </h1>
           <p className="text-muted-foreground text-sm mt-1">
-            Country → State → District → Branch → Team → Counselor
+            Country → State → District → Agency → Counselor
           </p>
         </div>
         <div className="flex gap-2">
@@ -27,12 +27,6 @@ export default async function HierarchyPage() {
             <Link href="/admin/hierarchy/compare">
               <BarChart3 className="w-4 h-4" />
               Compare Geography
-            </Link>
-          </Button>
-          <Button variant="outline" asChild className="gap-2">
-            <Link href="/admin/hierarchy/teams/compare">
-              <BarChart3 className="w-4 h-4" />
-              Compare Teams
             </Link>
           </Button>
         </div>
