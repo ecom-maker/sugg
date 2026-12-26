@@ -42,7 +42,15 @@ export async function getAgencyLeadWhere(user: AuthUser) {
   const scope = await getHierarchyScope(user);
   if (!scope.agencyId) return { id: "__none__" };
   if (user.role === "AGENCY_OWNER" || user.role === "AGENCY_ADMIN") {
-    return { student: { agencyId: scope.agencyId } };
+    // Agency-wide: leads tied to the agency's students, plus any lead an admin
+    // assigned to one of this agency's branches (lead.branchId) even if the
+    // student isn't yet linked to the agency.
+    return {
+      OR: [
+        { student: { agencyId: scope.agencyId } },
+        { branch: { agencyId: scope.agencyId } },
+      ],
+    };
   }
   if (user.role === "BRANCH_MANAGER") {
     return { branchId: scope.branchId ?? "__none__" };
