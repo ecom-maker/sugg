@@ -8,6 +8,7 @@ import { ArrowLeft, Pencil } from "lucide-react";
 import { leadStatusClass, leadStatusLabel, type LeadStatus } from "@/types";
 import { ChatScroll } from "./chat-scroll";
 import { AssignControls } from "./assign-controls";
+import { LeadActions } from "@/components/leads/lead-actions";
 
 export const metadata: Metadata = { title: "Student & Lead" };
 
@@ -286,6 +287,16 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
       <section className="space-y-2">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Lead details</h2>
         <DataTable rows={leadRows} />
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Status &amp; notes</h2>
+        <LeadActions
+          leadId={lead.id}
+          currentStatus={lead.status as LeadStatus}
+          shortlistedCollege={s.shortlistedCollege}
+          preferredColleges={[s.preferredCollege, s.shortlistedCollege].filter(Boolean) as string[]}
+        />
       </section>
 
       <section className="space-y-2">
