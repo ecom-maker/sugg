@@ -41,6 +41,9 @@ const createSchema = z.object({
   countryId: z.string().optional().nullable(),
   stateId: z.string().optional().nullable(),
   districtId: z.string().optional().nullable(),
+  // Optional manual Sugg-branch assignment (Super Admin). When set, overrides the
+  // territory auto-resolution. Sugg Branch Managers always get their own branch.
+  suggBranchId: z.string().optional().nullable(),
 });
 
 async function provisionUser(email: string, phone: string, fullName: string, role: string) {
@@ -189,7 +192,25 @@ export async function POST(request: NextRequest) {
         { status: 403 }
       );
     }
-    const effectiveSuggBranchId = branchScope ? branchScope.suggBranchId : covering?.id ?? null;
+
+    // Super Admin may map the agency to a Sugg branch explicitly, overriding the
+    // territory auto-resolution.
+    let manualBranch: { id: string; branchName: string; managerId: string | null } | null = null;
+    if (!branchScope && data.suggBranchId) {
+      manualBranch = await prisma.suggBranch.findUnique({
+        where: { id: data.suggBranchId },
+        select: { id: true, branchName: true, managerId: true },
+      });
+      if (!manualBranch) {
+        return NextResponse.json({ error: "Selected Sugg branch not found" }, { status: 400 });
+      }
+    }
+
+    const effectiveSuggBranchId = branchScope
+      ? branchScope.suggBranchId
+      : manualBranch?.id ?? covering?.id ?? null;
+    // Who to notify about the new agency — the branch it was actually assigned to.
+    const routeTo = manualBranch ?? covering;
 
     // Provision Supabase auth users (admin-created agencies are pre-approved).
     const ownerSupabaseId = data.ownerEmail
@@ -312,12 +333,12 @@ export async function POST(request: NextRequest) {
         });
       }
 
-      // Route territory notification.
-      if (covering?.managerId) {
+      // Route territory notification to the branch the agency was assigned to.
+      if (routeTo?.managerId) {
         const msg = NotificationMessages.newAgencyInTerritory(created.name);
         await tx.notification.create({
           data: {
-            userId: covering.managerId,
+            userId: routeTo.managerId,
             type: "NEW_AGENCY_IN_TERRITORY",
             title: msg.title,
             message: msg.message,
@@ -350,6 +371,7 @@ export async function POST(request: NextRequest) {
       {
         agency,
         coveringSuggBranch:
+          manualBranch ??
           covering ??
           (branchScope
             ? { id: branchScope.suggBranchId, branchName: branchScope.branchName }
