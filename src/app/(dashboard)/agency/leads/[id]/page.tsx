@@ -88,7 +88,12 @@ export default async function AgencyLeadDetailPage({ params }: { params: Promise
         <div>
           <div className="flex items-center gap-3">
             <h1 className="text-2xl font-bold">{lead.student.name}</h1>
-            <Badge>{label(lead.status)}</Badge>
+            <Badge>
+              {label(lead.status)}
+              {lead.status === "COLLEGE_SHORTLISTED" && lead.student.shortlistedCollege
+                ? `: ${lead.student.shortlistedCollege}`
+                : ""}
+            </Badge>
           </div>
           <p className="text-sm text-muted-foreground">
             {lead.branch?.branchName ?? "Unassigned branch"} ·{" "}
