@@ -9,6 +9,7 @@ import { leadStatusClass, leadStatusLabel, type LeadStatus } from "@/types";
 import { ChatScroll } from "./chat-scroll";
 import { AssignControls } from "./assign-controls";
 import { LeadActions } from "@/components/leads/lead-actions";
+import { Student360View } from "@/components/students/student-360-view";
 
 export const metadata: Metadata = { title: "Student & Lead" };
 
@@ -258,7 +259,7 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
   ];
 
   return (
-    <div className="p-6 space-y-6 max-w-4xl">
+    <div className="p-6 space-y-6 max-w-5xl">
       <Button asChild variant="ghost" size="sm" className="-ml-2">
         <Link href="/admin/leads"><ArrowLeft className="w-4 h-4 mr-2" />Back to leads</Link>
       </Button>
@@ -444,6 +445,14 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
           </div>
         </section>
       )}
+
+      {/* Full student profile (education, documents, timeline, applications, shortlist, consent) */}
+      <div className="pt-2 border-t">
+        <h2 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground mb-3">
+          Full student profile
+        </h2>
+        <Student360View studentId={s.id} isSuperAdmin />
+      </div>
     </div>
   );
 }
