@@ -132,10 +132,12 @@ export function ChangeHistory({
             const subject = subjectKey ? fmt(newObj[subjectKey] ?? oldObj[subjectKey]) : null;
             const reason =
               typeof newObj.reason === "string" && newObj.reason.trim() ? (newObj.reason as string) : null;
+            const note =
+              typeof newObj.note === "string" && newObj.note.trim() ? (newObj.note as string) : null;
             const who = e.user?.fullName ?? e.user?.email ?? "System";
             const heading = ACTION_TITLES[e.action] ?? humanize(e.action);
             const rows = Array.from(new Set([...Object.keys(oldObj), ...Object.keys(newObj)]))
-              .filter((k) => !SUBJECT_KEYS.includes(k) && k !== "reason")
+              .filter((k) => !SUBJECT_KEYS.includes(k) && k !== "reason" && k !== "note")
               // Hide internal creation-metadata ids (documentId, educationId, …)
               // but keep id fields that actually changed (old → new).
               .filter((k) => !(/Id$/.test(k) && !(k in oldObj)));
@@ -161,6 +163,12 @@ export function ChangeHistory({
                   <p className="text-sm mt-1">
                     <span className="text-muted-foreground">Reason: </span>
                     {reason}
+                  </p>
+                )}
+                {note && (
+                  <p className="text-sm mt-1">
+                    <span className="text-muted-foreground">Note: </span>
+                    {note}
                   </p>
                 )}
                 {rows.length > 0 && (

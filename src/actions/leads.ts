@@ -373,6 +373,7 @@ export async function updateLeadStatus(
       },
     });
 
+    const historyNote = (note ?? reason ?? "").trim();
     await tx.auditLog.create({
       data: {
         userId: user.id,
@@ -380,7 +381,7 @@ export async function updateLeadStatus(
         resource: "lead",
         resourceId: leadId,
         oldValue: { status: fromStatus },
-        newValue: { status },
+        newValue: { status, ...(historyNote ? { note: historyNote } : {}) },
       },
     });
 
