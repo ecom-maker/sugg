@@ -186,6 +186,11 @@ export default async function AgencyLeadDetailPage({ params }: { params: Promise
             leadId={lead.id}
             currentAssigneeId={lead.assignedTo?.id ?? null}
             counselors={counselors}
+            canAssign={
+              user.role === "AGENCY_OWNER" ||
+              user.role === "AGENCY_ADMIN" ||
+              user.role === "BRANCH_MANAGER"
+            }
           />
         </div>
       </div>

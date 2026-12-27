@@ -168,10 +168,17 @@ export async function reassignAgencyLead(leadId: string, counselorUserId: string
 
   const lead = await prisma.lead.findUnique({
     where: { id: leadId },
-    include: { student: { select: { agencyId: true, name: true } } },
+    include: {
+      student: { select: { agencyId: true, name: true } },
+      branch: { select: { agencyId: true } },
+    },
   });
   if (!lead) return { error: "Lead not found" };
-  if (lead.student.agencyId !== scope.agencyId) return { error: "Lead is not in your agency" };
+  // A lead belongs to the agency via its student OR via its branch (a lead can
+  // be filed into an agency branch before the student is linked to the agency).
+  const inAgency =
+    lead.student.agencyId === scope.agencyId || lead.branch?.agencyId === scope.agencyId;
+  if (!inAgency) return { error: "Lead is not in your agency" };
 
   const target = await prisma.agencyUser.findUnique({
     where: { userId: counselorUserId },
