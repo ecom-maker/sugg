@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   User, Phone, Mail, MapPin, MessageSquare, PhoneCall, StickyNote, Calendar,
-  GraduationCap, FileText, Clock, ListChecks, Shield, Loader2,
+  GraduationCap, FileText, Clock, ListChecks, Shield, Loader2, Building2,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -42,6 +42,7 @@ interface ProfileData {
     preferredCollege: string | null;
     preferredCountry: string | null;
     budget: number | null;
+    shortlistedCollege: string | null;
     shortlists: Array<{ id: string; priority: number; status: string; course: { name: string }; college: { name: string } }>;
     applications: Array<{ id: string; status: string; college: { name: string }; course: { name: string } }>;
     education: Array<{ educationLevel: string; institutionName: string; scoreValue: number }>;
@@ -176,19 +177,35 @@ export function Student360View({ studentId, isSuperAdmin = false }: { studentId:
           <Card>
             <CardHeader className="pb-2"><CardTitle className="text-base flex items-center gap-2"><ListChecks className="w-4 h-4" />Active Shortlist</CardTitle></CardHeader>
             <CardContent>
-              {overview.shortlists.length === 0 ? (
-                <p className="text-sm text-muted-foreground">No courses shortlisted yet.</p>
-              ) : (
-                <ul className="space-y-2">
-                  {overview.shortlists.filter((s) => s.status === "SHORTLISTED").map((s) => (
-                    <li key={s.id} className="flex items-center gap-2 text-sm">
-                      <Badge variant="outline">#{s.priority}</Badge>
-                      <span>{s.course.name}</span>
-                      <span className="text-muted-foreground">@ {s.college.name}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
+              {(() => {
+                const courseShortlists = overview.shortlists.filter((s) => s.status === "SHORTLISTED");
+                const college = overview.shortlistedCollege?.trim();
+                if (!college && courseShortlists.length === 0) {
+                  return <p className="text-sm text-muted-foreground">No colleges or courses shortlisted yet.</p>;
+                }
+                return (
+                  <div className="space-y-2">
+                    {college && (
+                      <div className="flex items-center gap-2 text-sm">
+                        <Building2 className="w-4 h-4 text-muted-foreground shrink-0" />
+                        <span className="font-medium">{college}</span>
+                        <span className="text-xs text-muted-foreground">shortlisted college</span>
+                      </div>
+                    )}
+                    {courseShortlists.length > 0 && (
+                      <ul className="space-y-2">
+                        {courseShortlists.map((s) => (
+                          <li key={s.id} className="flex items-center gap-2 text-sm">
+                            <Badge variant="outline">#{s.priority}</Badge>
+                            <span>{s.course.name}</span>
+                            <span className="text-muted-foreground">@ {s.college.name}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })()}
             </CardContent>
           </Card>
         </TabsContent>
