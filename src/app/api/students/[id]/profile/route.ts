@@ -76,6 +76,7 @@ export async function GET(
       preferredCollege: student.preferredCollege,
       preferredCountry: student.preferredCountry,
       budget: student.budget,
+      shortlistedCollege: student.shortlistedCollege,
       shortlists,
       applications: applications.slice(0, 5),
       education: education.slice(0, 3),
