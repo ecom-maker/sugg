@@ -18,7 +18,11 @@ const FIELD_LABELS: Record<string, string> = {
   preferredCollege: "Preferred College",
   expectedClosingDate: "Expected Closing Date",
   assignedToId: "Assigned To",
+  reassignedToId: "Assigned To",
   branchId: "Branch",
+  agencyId: "Agency",
+  suggBranchId: "Sugg Branch",
+  collegeId: "College",
   qualification: "Qualification",
   // status / common
   status: "Status",
@@ -79,12 +83,26 @@ function asObj(v: unknown): Record<string, unknown> {
   return v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : {};
 }
 
+// Keys whose value is an entity ID — rendered via the name map, never as a raw ID.
+const ID_KEY = /(Id|ById)$/;
+
 function fmt(v: unknown): string {
   if (v === null || v === undefined || v === "") return "—";
   if (typeof v === "boolean") return v ? "Yes" : "No";
   if (Array.isArray(v)) return v.length ? v.join(", ") : "—";
+  if (typeof v === "object") return "—";
   const s = String(v);
   return s.length > 140 ? `${s.slice(0, 140)}…` : s;
+}
+
+// Format a field value for display: resolve ID-valued keys to names (never show
+// the raw ID), otherwise fall back to the generic formatter.
+function fmtField(k: string, v: unknown, nameMap: Record<string, string>): string {
+  if (ID_KEY.test(k)) {
+    if (typeof v !== "string" || !v) return "—";
+    return nameMap[v] ?? "—";
+  }
+  return fmt(v);
 }
 
 const dotColor: Record<string, string> = {
@@ -108,10 +126,13 @@ export function ChangeHistory({
   entries,
   title = "Change History",
   emptyHint = "No changes recorded yet.",
+  nameMap = {},
 }: {
   entries: ChangeLogEntry[];
   title?: string;
   emptyHint?: string;
+  /** Map of entity ID -> human name, used to render ID-valued fields as names. */
+  nameMap?: Record<string, string>;
 }) {
   return (
     <div className="rounded-lg border bg-card p-5 space-y-3">
@@ -128,8 +149,11 @@ export function ChangeHistory({
           {entries.map((e) => {
             const oldObj = asObj(e.oldValue);
             const newObj = asObj(e.newValue);
-            const subjectKey = SUBJECT_KEYS.find((k) => newObj[k] != null || oldObj[k] != null);
-            const subject = subjectKey ? fmt(newObj[subjectKey] ?? oldObj[subjectKey]) : null;
+            const subjectKey = SUBJECT_KEYS.find((k) => {
+              const val = newObj[k] ?? oldObj[k];
+              return typeof val === "string" && val.trim();
+            });
+            const subject = subjectKey ? String(newObj[subjectKey] ?? oldObj[subjectKey]) : null;
             const reason =
               typeof newObj.reason === "string" && newObj.reason.trim() ? (newObj.reason as string) : null;
             const note =
@@ -171,25 +195,34 @@ export function ChangeHistory({
                     {note}
                   </p>
                 )}
-                {rows.length > 0 && (
-                  <ul className="mt-1 space-y-0.5">
-                    {rows.map((k) => {
+                {(() => {
+                  const visibleRows = rows
+                    .map((k) => {
                       const hasOld = k in oldObj;
-                      return (
+                      const oldText = fmtField(k, oldObj[k], nameMap);
+                      const newText = fmtField(k, newObj[k], nameMap);
+                      return { k, hasOld, oldText, newText };
+                    })
+                    // Drop no-op rows (e.g. branchId set to the same value it already had).
+                    .filter((r) => !(r.hasOld && r.oldText === r.newText));
+                  if (visibleRows.length === 0) return null;
+                  return (
+                    <ul className="mt-1 space-y-0.5">
+                      {visibleRows.map(({ k, hasOld, oldText, newText }) => (
                         <li key={k} className="text-sm">
                           <span className="text-muted-foreground">{FIELD_LABELS[k] ?? k}: </span>
                           {hasOld && (
                             <>
-                              <span className="line-through text-muted-foreground">{fmt(oldObj[k])}</span>
+                              <span className="line-through text-muted-foreground">{oldText}</span>
                               <span className="text-muted-foreground mx-1">→</span>
                             </>
                           )}
-                          <span className="font-medium">{fmt(newObj[k])}</span>
+                          <span className="font-medium">{newText}</span>
                         </li>
-                      );
-                    })}
-                  </ul>
-                )}
+                      ))}
+                    </ul>
+                  );
+                })()}
               </li>
             );
           })}

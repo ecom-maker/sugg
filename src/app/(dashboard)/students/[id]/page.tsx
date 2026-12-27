@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { requireStudentAccess } from "@/lib/student-scope";
 import { Student360View } from "@/components/students/student-360-view";
 import { ChangeHistory, type ChangeLogEntry } from "@/components/shared/change-history";
+import { resolveAuditNames } from "@/lib/audit-names";
 import { notFound, redirect } from "next/navigation";
 
 export const metadata: Metadata = { title: "Student Profile" };
@@ -60,11 +61,12 @@ export default async function StudentProfilePage({
   const history: ChangeLogEntry[] = [...studentAudit, ...appEntries].sort(
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
   );
+  const nameMap = await resolveAuditNames(history);
 
   return (
     <div className="p-6 space-y-6">
       <Student360View studentId={id} isSuperAdmin={user.role === "SUPER_ADMIN"} />
-      <ChangeHistory entries={history} title="Change history" />
+      <ChangeHistory entries={history} title="Change history" nameMap={nameMap} />
     </div>
   );
 }

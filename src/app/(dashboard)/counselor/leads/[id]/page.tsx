@@ -5,10 +5,12 @@ import { requireRole } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { resolveLeadAccess } from "@/lib/lead-access";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Phone, Mail, MapPin, GraduationCap, Wallet, Building2, History } from "lucide-react";
+import { ArrowLeft, Phone, Mail, MapPin, GraduationCap, Wallet, Building2 } from "lucide-react";
 import { LeadActions } from "@/components/leads/lead-actions";
 import { LeadDetailsEditor } from "@/components/leads/lead-details-editor";
 import { ExpectedClosingDateRow } from "@/components/leads/expected-closing-date-row";
+import { ChangeHistory } from "@/components/shared/change-history";
+import { resolveAuditNames } from "@/lib/audit-names";
 import { leadStatusClass, leadStatusLabel, type LeadStatus } from "@/types";
 
 export const metadata: Metadata = { title: "Lead" };
@@ -29,15 +31,6 @@ function Row({ icon: Icon, label, value }: { icon: React.ElementType; label: str
   );
 }
 
-const FIELD_LABEL: Record<string, string> = {
-  status: "Status", maxFees: "Max fees", interestedCourse: "Interested courses", preferredCollege: "Preferred colleges",
-  expectedClosingDate: "Expected closing date",
-};
-function fmtVal(k: string, v: unknown): string {
-  if (v == null || v === "") return "—";
-  if (k === "maxFees") { const n = Number(v); return n > 0 ? `₹${n.toLocaleString("en-IN")}` : "Any"; }
-  return String(v).replace(/_/g, " ");
-}
 
 export default async function CounselorLeadDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireRole([
@@ -61,8 +54,9 @@ export default async function CounselorLeadDetailPage({ params }: { params: Prom
   const history = await prisma.auditLog.findMany({
     where: { resource: "lead", resourceId: id },
     orderBy: { createdAt: "desc" },
-    include: { user: { select: { fullName: true } } },
+    select: { id: true, action: true, oldValue: true, newValue: true, createdAt: true, user: { select: { fullName: true, email: true } } },
   });
+  const nameMap = await resolveAuditNames(history);
 
   const s = lead.student;
 
@@ -139,45 +133,7 @@ export default async function CounselorLeadDetailPage({ params }: { params: Prom
       )}
 
       {/* Change history */}
-      <div className="rounded-lg border bg-card p-5 space-y-3">
-        <h2 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground flex items-center gap-2">
-          <History className="w-4 h-4" /> Change history
-        </h2>
-        {history.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No changes recorded yet.</p>
-        ) : (
-          <ul className="space-y-3">
-            {history.map((h) => {
-              const nv = (h.newValue ?? {}) as Record<string, unknown>;
-              const ov = (h.oldValue ?? {}) as Record<string, unknown>;
-              const note = typeof nv.note === "string" ? nv.note : null;
-              const keys = Object.keys(nv).filter((k) => k !== "note");
-              return (
-                <li key={h.id} className="text-sm border-l-2 border-muted pl-3">
-                  {h.action === "CREATE_LEAD" ? (
-                    <p>Lead created</p>
-                  ) : keys.length > 0 ? (
-                    keys.map((k) => (
-                      <p key={k}>
-                        {FIELD_LABEL[k] ?? k}:{" "}
-                        <span className="line-through text-muted-foreground">{fmtVal(k, ov[k])}</span>
-                        {" → "}
-                        <span className="font-medium">{fmtVal(k, nv[k])}</span>
-                      </p>
-                    ))
-                  ) : (
-                    <p>{h.action.replace(/_/g, " ").toLowerCase()}</p>
-                  )}
-                  {note && <p className="mt-0.5 text-muted-foreground">Note: {note}</p>}
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    {h.user?.fullName ?? "—"} · {new Date(h.createdAt).toLocaleString("en-IN")}
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </div>
+      <ChangeHistory entries={history} title="Change history" nameMap={nameMap} />
 
       {/* Notes */}
       <div className="rounded-lg border bg-card p-5 space-y-3">

@@ -9,6 +9,7 @@ import { ArrowLeft, Pencil, Mail, Phone, MapPin, Building2, Users, Briefcase } f
 import { TerritoryManager, type TerritoryRow } from "@/components/sugg-branches/territory-manager";
 import { BranchSettings } from "@/components/sugg-branches/branch-settings";
 import { ChangeHistory } from "@/components/shared/change-history";
+import { resolveAuditNames } from "@/lib/audit-names";
 
 export const metadata: Metadata = { title: "Sugg Branch" };
 
@@ -72,6 +73,7 @@ export default async function SuggBranchDetailPage({
     take: 50,
     select: { id: true, action: true, oldValue: true, newValue: true, createdAt: true, user: { select: { fullName: true, email: true } } },
   });
+  const nameMap = await resolveAuditNames(history);
 
   const territories: TerritoryRow[] = branch.territories.map((t) => ({
     id: t.id,
@@ -202,7 +204,7 @@ export default async function SuggBranchDetailPage({
             )}
           </div>
 
-          <ChangeHistory entries={history} />
+          <ChangeHistory entries={history} nameMap={nameMap} />
         </div>
 
         {/* Settings sidebar */}

@@ -11,6 +11,7 @@ import { EMPLOYEE_TYPE_LABELS, EMPLOYEE_ID_TYPE_LABELS } from "@/lib/hr";
 import { EmployeeAccessCard } from "@/components/hr/employee-access-card";
 import { EmployeeStatusControl, EmployeeStatusBadge } from "@/components/hr/employee-status-control";
 import { ChangeHistory } from "@/components/shared/change-history";
+import { resolveAuditNames } from "@/lib/audit-names";
 
 export const metadata: Metadata = { title: "Employee" };
 
@@ -47,6 +48,7 @@ export default async function EmployeeDetailPage({ params }: { params: Promise<{
     take: 50,
     select: { id: true, action: true, oldValue: true, newValue: true, createdAt: true, user: { select: { fullName: true, email: true } } },
   });
+  const nameMap = await resolveAuditNames(history);
 
   return (
     <div className="p-6 space-y-6 max-w-3xl">
@@ -118,7 +120,7 @@ export default async function EmployeeDetailPage({ params }: { params: Promise<{
 
       <EmployeeStatusControl employeeId={e.id} currentStatus={e.status} />
 
-      <ChangeHistory entries={history} />
+      <ChangeHistory entries={history} nameMap={nameMap} />
     </div>
   );
 }
