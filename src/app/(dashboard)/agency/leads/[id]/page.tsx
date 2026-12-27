@@ -7,7 +7,7 @@ import { getHierarchyScope } from "@/lib/hierarchy-scope";
 import { getAgencyLeadWhere } from "@/lib/agency-access";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Mail, Phone, GraduationCap, MapPin, History, Pencil } from "lucide-react";
+import { ArrowLeft, Mail, Phone, GraduationCap, MapPin, History, Pencil, User } from "lucide-react";
 import { AgencyLeadActions } from "@/components/agency/agency-lead-actions";
 import { LeadActions } from "@/components/leads/lead-actions";
 import { ChangeHistory } from "@/components/shared/change-history";
@@ -103,6 +103,11 @@ export default async function AgencyLeadDetailPage({ params }: { params: Promise
           </p>
         </div>
         <div className="flex items-center gap-2">
+          <Button variant="outline" size="sm" asChild className="gap-2">
+            <Link href={`/students/${lead.student.id}`}>
+              <User className="w-4 h-4" /> View full profile
+            </Link>
+          </Button>
           {canEdit && (
             <Button variant="outline" size="sm" asChild className="gap-2">
               <Link href={`/agency/leads/${lead.id}/edit`}>
