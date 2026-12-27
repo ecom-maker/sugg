@@ -563,6 +563,18 @@ export async function scheduleFollowup(data: {
       },
     });
 
+    // Surface the follow-up (and its note) in the Notes section too, so it is
+    // visible on the lead where users look for notes.
+    const whenLabel = data.dueAt.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+    const noteSuffix = data.description?.trim() ? ` — ${data.description.trim()}` : "";
+    await tx.leadNote.create({
+      data: {
+        leadId: data.leadId,
+        userId: user.id,
+        content: `[Follow-up scheduled for ${whenLabel}]${noteSuffix}`,
+      },
+    });
+
     // Keep the denormalized lead.nextFollowUpAt in sync with the earliest
     // pending follow-up, so the lead detail "Next follow-up" reflects it.
     const soonest = await tx.leadFollowup.findFirst({
