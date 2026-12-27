@@ -57,6 +57,7 @@ export default async function CounselorLeadsPage({
             city: true,
             interestedCourse: true,
             source: true,
+            shortlistedCollege: true,
           },
         },
         assignedTo: {
