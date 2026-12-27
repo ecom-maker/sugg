@@ -7,10 +7,11 @@ import { getHierarchyScope } from "@/lib/hierarchy-scope";
 import { getAgencyLeadWhere } from "@/lib/agency-access";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Mail, Phone, GraduationCap, MapPin, History, Pencil, User } from "lucide-react";
+import { ArrowLeft, Mail, Phone, GraduationCap, MapPin, History, Pencil } from "lucide-react";
 import { AgencyLeadActions } from "@/components/agency/agency-lead-actions";
 import { LeadActions } from "@/components/leads/lead-actions";
 import { ChangeHistory } from "@/components/shared/change-history";
+import { Student360View } from "@/components/students/student-360-view";
 import { resolveAuditNames } from "@/lib/audit-names";
 import type { LeadStatus } from "@/types";
 
@@ -103,11 +104,6 @@ export default async function AgencyLeadDetailPage({ params }: { params: Promise
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" asChild className="gap-2">
-            <Link href={`/students/${lead.student.id}`}>
-              <User className="w-4 h-4" /> View full profile
-            </Link>
-          </Button>
           {canEdit && (
             <Button variant="outline" size="sm" asChild className="gap-2">
               <Link href={`/agency/leads/${lead.id}/edit`}>
@@ -205,6 +201,14 @@ export default async function AgencyLeadDetailPage({ params }: { params: Promise
             }
           />
         </div>
+      </div>
+
+      {/* Full student profile (education, documents, timeline, applications, shortlist, consent) */}
+      <div className="pt-2 border-t">
+        <h2 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground mb-3">
+          Full student profile
+        </h2>
+        <Student360View studentId={lead.student.id} />
       </div>
     </div>
   );
