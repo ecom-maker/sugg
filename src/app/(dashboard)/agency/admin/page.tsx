@@ -54,9 +54,11 @@ export default async function AgencyAdminDashboard() {
           <h1 className="text-2xl font-bold">Agency Admin Dashboard</h1>
           <p className="text-muted-foreground text-sm mt-1">{agency?.name}</p>
         </div>
-        <Link href="/agency/branches/new" className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90">
-          <Building2 className="w-4 h-4" />New Branch
-        </Link>
+        {user.role === "SUPER_ADMIN" && (
+          <Link href="/agency/branches/new" className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90">
+            <Building2 className="w-4 h-4" />New Branch
+          </Link>
+        )}
       </div>
 
       <OnboardingChecklist />
@@ -84,7 +86,9 @@ export default async function AgencyAdminDashboard() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {branches.length === 0 ? (
             <div className="col-span-2 text-center py-12 text-muted-foreground border rounded-lg">
-              No branches yet. <Link href="/agency/branches/new" className="text-primary hover:underline">Create one</Link>
+              No branches yet.{user.role === "SUPER_ADMIN" && (
+                <> <Link href="/agency/branches/new" className="text-primary hover:underline">Create one</Link></>
+              )}
             </div>
           ) : (
             branches.map((branch) => (

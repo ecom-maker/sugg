@@ -39,7 +39,15 @@ export interface BranchData {
   address: string | null;
 }
 
-export function CreateBranchForm({ branch }: { branch?: BranchData }) {
+export function CreateBranchForm({
+  branch,
+  agencyId,
+  redirectTo = "/agency/branches",
+}: {
+  branch?: BranchData;
+  agencyId?: string;
+  redirectTo?: string;
+}) {
   const router = useRouter();
   const isEdit = Boolean(branch?.id);
   const [isLoading, setIsLoading] = useState(false);
@@ -64,13 +72,13 @@ export function CreateBranchForm({ branch }: { branch?: BranchData }) {
   const handleSubmit = async (data: FormData) => {
     setIsLoading(true);
     try {
-      const result = isEdit ? await updateBranch(branch!.id, data) : await createBranch(data);
+      const result = isEdit ? await updateBranch(branch!.id, data) : await createBranch({ ...data, agencyId });
       if (result.error) {
         toast({ title: "Error", description: result.error, variant: "destructive" });
         return;
       }
       toast({ title: isEdit ? "Branch updated" : "Branch created successfully!" });
-      router.push("/agency/branches");
+      router.push(redirectTo);
       router.refresh();
     } catch {
       toast({ title: "Error", description: "Something went wrong", variant: "destructive" });

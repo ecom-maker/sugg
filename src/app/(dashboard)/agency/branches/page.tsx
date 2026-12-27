@@ -36,9 +36,11 @@ export default async function BranchesPage() {
           <h1 className="text-2xl font-bold">Branches</h1>
           <p className="text-muted-foreground text-sm mt-1">{branches.length} branches</p>
         </div>
-        <Link href="/agency/branches/new" className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90">
-          <Plus className="w-4 h-4" />New Branch
-        </Link>
+        {user.role === "SUPER_ADMIN" && (
+          <Link href="/agency/branches/new" className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90">
+            <Plus className="w-4 h-4" />New Branch
+          </Link>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -46,10 +48,16 @@ export default async function BranchesPage() {
           <div className="col-span-3 text-center py-16 text-muted-foreground border-2 border-dashed rounded-lg">
             <Building2 className="w-10 h-10 mx-auto mb-3 opacity-30" />
             <p className="font-medium">No branches yet</p>
-            <p className="text-sm mt-1">Create your first branch to start managing your agency</p>
-            <Link href="/agency/branches/new" className="mt-4 inline-flex items-center gap-2 text-primary hover:underline text-sm">
-              <Plus className="w-3 h-3" />Create Branch
-            </Link>
+            {user.role === "SUPER_ADMIN" ? (
+              <>
+                <p className="text-sm mt-1">Create your first branch to start managing your agency</p>
+                <Link href="/agency/branches/new" className="mt-4 inline-flex items-center gap-2 text-primary hover:underline text-sm">
+                  <Plus className="w-3 h-3" />Create Branch
+                </Link>
+              </>
+            ) : (
+              <p className="text-sm mt-1">Contact your Sugg administrator to set up branches.</p>
+            )}
           </div>
         ) : (
           branches.map((branch) => (

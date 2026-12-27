@@ -61,9 +61,11 @@ export default async function AgencyOwnerDashboard() {
           <h1 className="text-2xl font-bold">{agency?.name ?? "Agency"} — Owner Dashboard</h1>
           <p className="text-muted-foreground text-sm mt-1">Full agency overview</p>
         </div>
-        <Link href="/agency/branches/new" className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90">
-          <Building2 className="w-4 h-4" />New Branch
-        </Link>
+        {user.role === "SUPER_ADMIN" && (
+          <Link href="/agency/branches/new" className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90">
+            <Building2 className="w-4 h-4" />New Branch
+          </Link>
+        )}
       </div>
 
       <OnboardingChecklist />
@@ -116,7 +118,9 @@ export default async function AgencyOwnerDashboard() {
             <tbody className="divide-y">
               {branchStats.length === 0 ? (
                 <tr><td colSpan={8} className="text-center py-12 text-muted-foreground">
-                  No branches yet. <Link href="/agency/branches/new" className="text-primary hover:underline">Create your first branch</Link>
+                  No branches yet.{user.role === "SUPER_ADMIN" && (
+                    <> <Link href="/agency/branches/new" className="text-primary hover:underline">Create your first branch</Link></>
+                  )}
                 </td></tr>
               ) : (
                 branchStats.map(({ branch, admissions, revenue }) => (
