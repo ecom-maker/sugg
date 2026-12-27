@@ -7,7 +7,9 @@ import { getAgencyLeadWhere } from "@/lib/agency-access";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { LeadCaptureForm } from "@/components/leads/lead-capture-form";
+import { LeadActions } from "@/components/leads/lead-actions";
 import { updateAgencyLeadFromForm } from "@/actions/agency-leads";
+import type { LeadStatus } from "@/types";
 
 export const metadata: Metadata = { title: "Edit lead" };
 
@@ -25,7 +27,7 @@ export default async function EditAgencyLeadPage({ params }: { params: Promise<{
   const scopeWhere = await getAgencyLeadWhere(user);
   const lead = await prisma.lead.findFirst({
     where: { id, ...scopeWhere } as never,
-    select: { id: true, code: true, expectedClosingDate: true, student: true },
+    select: { id: true, code: true, status: true, expectedClosingDate: true, student: true },
   });
   if (!lead) notFound();
 
@@ -58,6 +60,16 @@ export default async function EditAgencyLeadPage({ params }: { params: Promise<{
         title="Edit Lead"
         subtitle={lead.code ? `Update lead ${lead.code}.` : "Update this student lead."}
       />
+
+      <div className="max-w-3xl space-y-2">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Status &amp; notes</h2>
+        <LeadActions
+          leadId={lead.id}
+          currentStatus={lead.status as LeadStatus}
+          shortlistedCollege={s.shortlistedCollege}
+          preferredColleges={splitList(s.preferredCollege)}
+        />
+      </div>
     </div>
   );
 }
