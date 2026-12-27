@@ -40,7 +40,7 @@ export function DocumentChecklist({
             )}
             <span className={!item.uploaded && item.required ? "text-red-700" : ""}>{item.label}</span>
             {item.expiryDate && (
-              <span className="text-xs text-amber-600">exp. {new Date(item.expiryDate).toLocaleDateString()}</span>
+              <span className="text-xs text-amber-600">exp. {new Date(item.expiryDate).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}</span>
             )}
           </li>
         ))}

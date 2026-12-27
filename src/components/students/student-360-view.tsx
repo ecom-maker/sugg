@@ -279,7 +279,7 @@ export function Student360View({
               <CardHeader className="pb-2"><CardTitle className="text-base">Next Follow-up</CardTitle></CardHeader>
               <CardContent className="text-sm">
                 {header.nextFollowup ? (
-                  <p>{header.nextFollowup.title} — due {new Date(header.nextFollowup.dueAt).toLocaleDateString()}</p>
+                  <p>{header.nextFollowup.title} — due {new Date(header.nextFollowup.dueAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" })}</p>
                 ) : (
                   <p className="text-muted-foreground">No pending follow-ups</p>
                 )}

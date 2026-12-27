@@ -77,7 +77,7 @@ export default async function AdminLeadsPage() {
                     </span>
                   </td>
                   <td className="px-4 py-3 text-muted-foreground">
-                    {new Date(lead.createdAt).toLocaleDateString("en-IN")}
+                    {new Date(lead.createdAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}
                   </td>
                 </tr>
               ))

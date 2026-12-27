@@ -116,7 +116,7 @@ export function StudentEducationTab({ studentId }: { studentId: string }) {
                 {t.sectionScores && (
                   <p className="text-xs text-muted-foreground">{JSON.stringify(t.sectionScores)}</p>
                 )}
-                {t.validUntil && <p className="text-xs">Valid until: {new Date(t.validUntil).toLocaleDateString()}</p>}
+                {t.validUntil && <p className="text-xs">Valid until: {new Date(t.validUntil).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}</p>}
               </CardContent>
             </Card>
           ))}

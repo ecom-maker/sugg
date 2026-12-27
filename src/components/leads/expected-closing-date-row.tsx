@@ -23,7 +23,7 @@ export function ExpectedClosingDateRow({ leadId, value, required, canEdit }: Pro
   const [date, setDate] = useState(value ?? "");
   const [saving, setSaving] = useState(false);
 
-  const display = value ? new Date(value).toLocaleDateString("en-IN") : null;
+  const display = value ? new Date(value).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" }) : null;
 
   const save = async () => {
     if (required && !date) {

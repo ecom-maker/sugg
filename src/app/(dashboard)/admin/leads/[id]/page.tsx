@@ -22,14 +22,14 @@ function money(v: unknown) {
 
 function fmt(v: unknown): string {
   if (v == null || v === "") return "—";
-  if (v instanceof Date) return v.toLocaleString("en-IN");
+  if (v instanceof Date) return v.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" });
   if (typeof v === "boolean") return v ? "Yes" : "No";
   return String(v).replace(/_/g, " ");
 }
 
 function fmtTime(d: Date | null | undefined): string {
   if (!d) return "";
-  return new Date(d).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+  return new Date(d).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" });
 }
 
 type ChatTurn = { role: "in" | "out"; text: string };
