@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Mail, Phone, GraduationCap, MapPin, History, Pencil } from "lucide-react";
 import { AgencyLeadActions } from "@/components/agency/agency-lead-actions";
+import { LeadActions } from "@/components/leads/lead-actions";
 import { ChangeHistory } from "@/components/shared/change-history";
 import type { LeadStatus } from "@/types";
 
@@ -36,6 +37,10 @@ export default async function AgencyLeadDetailPage({ params }: { params: Promise
       statusHistory: {
         orderBy: { createdAt: "desc" },
         include: { changedBy: { select: { fullName: true } } },
+      },
+      notes: {
+        orderBy: { createdAt: "desc" },
+        include: { user: { select: { fullName: true } } },
       },
     },
   });
@@ -145,12 +150,40 @@ export default async function AgencyLeadDetailPage({ params }: { params: Promise
           </div>
 
           <ChangeHistory entries={history} title="Change history" />
+
+          <div className="rounded-lg border bg-card p-5 space-y-3">
+            <h2 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground">
+              Notes ({lead.notes.length})
+            </h2>
+            {lead.notes.length === 0 ? (
+              <p className="text-sm text-muted-foreground">No notes yet.</p>
+            ) : (
+              <ul className="space-y-3">
+                {lead.notes.map((n) => (
+                  <li key={n.id} className="text-sm border-l-2 border-muted pl-3">
+                    <p className="whitespace-pre-wrap">{n.content}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      {n.user?.fullName ?? "—"} · {new Date(n.createdAt).toLocaleString("en-IN")}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
 
         <div className="space-y-6">
+          <div className="space-y-2">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Status &amp; notes</h2>
+            <LeadActions
+              leadId={lead.id}
+              currentStatus={lead.status as LeadStatus}
+              shortlistedCollege={lead.student.shortlistedCollege}
+              preferredColleges={(lead.student.preferredCollege ?? "").split(",").map((x) => x.trim()).filter(Boolean)}
+            />
+          </div>
           <AgencyLeadActions
             leadId={lead.id}
-            currentStatus={lead.status as LeadStatus}
             currentAssigneeId={lead.assignedTo?.id ?? null}
             counselors={counselors}
           />
