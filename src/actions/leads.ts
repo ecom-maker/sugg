@@ -525,6 +525,8 @@ export async function addLeadNote(leadId: string, content: string) {
   });
 
   revalidatePath(`/counselor/leads/${leadId}`);
+  revalidatePath(`/agency/leads/${leadId}`);
+  revalidatePath(`/admin/leads/${leadId}`);
   return { success: true };
 }
 

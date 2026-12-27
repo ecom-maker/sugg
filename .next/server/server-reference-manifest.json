@@ -333,7 +333,7 @@
           "filename": "src/actions/college-terms.ts"
         },
         "app/(dashboard)/agency/leads/[id]/page": {
-          "moduleId": 37197,
+          "moduleId": 23729,
           "async": false,
           "exportedName": "acceptCollegeTerms",
           "filename": "src/actions/college-terms.ts"
@@ -1005,7 +1005,7 @@
           "filename": "src/actions/agency-terms.ts"
         },
         "app/(dashboard)/agency/leads/[id]/page": {
-          "moduleId": 37197,
+          "moduleId": 23729,
           "async": false,
           "exportedName": "acceptAgencyTerms",
           "filename": "src/actions/agency-terms.ts"
@@ -1617,7 +1617,7 @@
           "filename": "src/actions/leads.ts"
         },
         "app/(dashboard)/agency/leads/[id]/page": {
-          "moduleId": 37197,
+          "moduleId": 23729,
           "async": false,
           "exportedName": "updateLeadStatus",
           "filename": "src/actions/leads.ts"
@@ -1660,6 +1660,12 @@
         },
         "app/(dashboard)/admin/leads/new/page": {
           "moduleId": 3041,
+          "async": false,
+          "exportedName": "addLeadNote",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/agency/leads/[id]/page": {
+          "moduleId": 23729,
           "async": false,
           "exportedName": "addLeadNote",
           "filename": "src/actions/leads.ts"
@@ -2103,7 +2109,7 @@
           "filename": "src/actions/agency-leads.ts"
         },
         "app/(dashboard)/agency/leads/[id]/page": {
-          "moduleId": 37197,
+          "moduleId": 23729,
           "async": false,
           "exportedName": "reassignAgencyLead",
           "filename": "src/actions/agency-leads.ts"
