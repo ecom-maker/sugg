@@ -14,6 +14,7 @@ import { CONSENT_LABELS } from "@/lib/consent";
 import { StudentDocumentsTab } from "./student-documents-tab";
 import { StudentEducationTab } from "./student-education-tab";
 import { StudentShortlistTab } from "./student-shortlist-tab";
+import { ScheduleFollowupDialog } from "@/components/leads/schedule-followup-dialog";
 import { StudentConsentTab } from "./student-consent-tab";
 import { StudentTimelineTab } from "./student-timeline-tab";
 
@@ -66,6 +67,7 @@ export function Student360View({
   embedded = false,
   noteHref,
   followUpHref,
+  followUpLeadId,
   initialData,
 }: {
   studentId: string;
@@ -80,6 +82,8 @@ export function Student360View({
   noteHref?: string;
   /** Embedded only: where "Follow-up" should take the user (e.g. "#update-status"). */
   followUpHref?: string;
+  /** When set, the "Follow-up" button opens a schedule dialog for this lead. */
+  followUpLeadId?: string;
   /** Optional pre-fetched profile; when given, the client fetch is skipped. */
   initialData?: ProfileData;
 }) {
@@ -159,7 +163,9 @@ export function Student360View({
               ) : (
                 <Button variant="outline" size="sm"><StickyNote className="w-4 h-4 mr-1" aria-hidden="true" />Add Note</Button>
               )}
-              {followUpHref ? (
+              {followUpLeadId ? (
+                <ScheduleFollowupDialog leadId={followUpLeadId} />
+              ) : followUpHref ? (
                 <Button variant="outline" size="sm" asChild>
                   <a href={followUpHref}><Calendar className="w-4 h-4 mr-1" aria-hidden="true" />Follow-up</a>
                 </Button>
