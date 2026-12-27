@@ -551,18 +551,35 @@ export async function scheduleFollowup(data: {
 }) {
   const user = await requireAuth();
 
-  await prisma.leadFollowup.create({
-    data: {
-      leadId: data.leadId,
-      userId: user.id,
-      title: data.title,
-      description: data.description,
-      dueAt: data.dueAt,
-      status: "PENDING",
-    },
+  await prisma.$transaction(async (tx) => {
+    await tx.leadFollowup.create({
+      data: {
+        leadId: data.leadId,
+        userId: user.id,
+        title: data.title,
+        description: data.description,
+        dueAt: data.dueAt,
+        status: "PENDING",
+      },
+    });
+
+    // Keep the denormalized lead.nextFollowUpAt in sync with the earliest
+    // pending follow-up, so the lead detail "Next follow-up" reflects it.
+    const soonest = await tx.leadFollowup.findFirst({
+      where: { leadId: data.leadId, status: "PENDING" },
+      orderBy: { dueAt: "asc" },
+      select: { dueAt: true },
+    });
+    await tx.lead.update({
+      where: { id: data.leadId },
+      data: { nextFollowUpAt: soonest?.dueAt ?? data.dueAt },
+    });
   });
 
   revalidatePath(`/counselor/leads/${data.leadId}`);
+  revalidatePath(`/agency/leads/${data.leadId}`);
+  revalidatePath(`/admin/leads/${data.leadId}`);
+  revalidatePath(`/students/${data.leadId}`);
   revalidatePath("/counselor/followups");
   return { success: true };
 }

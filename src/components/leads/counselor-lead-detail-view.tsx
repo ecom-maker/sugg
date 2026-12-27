@@ -469,11 +469,12 @@ export function CounselorLeadDetailView({
               </Link>
             </div>
             <Student360View
+              key={`profile-${lead.nextFollowUpAt?.toISOString() ?? "none"}`}
               studentId={s.id}
               embedded
               initialData={profileData}
               noteHref={access.canEdit ? "#notes" : undefined}
-              followUpHref={access.canEdit ? "#update-status" : undefined}
+              followUpLeadId={access.canEdit ? lead.id : undefined}
             />
           </section>
 
