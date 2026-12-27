@@ -73,9 +73,14 @@ export default async function CounselorLeadDetailPage({ params }: { params: Prom
             <span className="font-mono font-medium text-foreground">{lead.code ?? "—"}</span> · {lead.source.replace(/_/g, " ")} · score {lead.score}%
           </p>
         </div>
-        <span className={`inline-flex px-2.5 py-1 rounded-full text-xs font-medium ${leadStatusClass(lead.status as LeadStatus)}`}>
-          {leadStatusLabel(lead.status as LeadStatus)}
-        </span>
+        <div className="flex flex-col items-end gap-2">
+          <span className={`inline-flex px-2.5 py-1 rounded-full text-xs font-medium ${leadStatusClass(lead.status as LeadStatus)}`}>
+            {leadStatusLabel(lead.status as LeadStatus)}
+          </span>
+          <Link href={`/students/${s.id}`} className="text-sm text-primary hover:underline whitespace-nowrap">
+            View full profile →
+          </Link>
+        </div>
       </div>
 
       {s.shortlistedCollege && (
