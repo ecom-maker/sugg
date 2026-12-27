@@ -35,6 +35,7 @@ export function LeadActions({
   const [status, setStatus] = useState<LeadStatus>(currentStatus);
   const [followUpAt, setFollowUpAt] = useState("");
   const [shortlisted, setShortlisted] = useState(shortlistedCollege || preferredColleges[0] || "");
+  const [statusNote, setStatusNote] = useState("");
   const [note, setNote] = useState("");
   const [savingStatus, setSavingStatus] = useState(false);
   const [savingNote, setSavingNote] = useState(false);
@@ -43,13 +44,17 @@ export function LeadActions({
   const wantsShortlist = status === "COLLEGE_SHORTLISTED";
 
   const saveStatus = async () => {
+    if (!statusNote.trim()) {
+      toast({ title: "Add a note describing this status change", variant: "destructive" });
+      return;
+    }
     if (wantsShortlist && !shortlisted.trim()) {
       toast({ title: "Enter the shortlisted college name", variant: "destructive" });
       return;
     }
     setSavingStatus(true);
     try {
-      const res = await updateLeadStatus(leadId, status, undefined, undefined, {
+      const res = await updateLeadStatus(leadId, status, undefined, statusNote.trim(), {
         // Convert the naive datetime-local value to a real UTC instant using the
         // browser's timezone, so overdue/scheduling compares correctly.
         followUpAt: wantsFollowUp && followUpAt ? new Date(followUpAt).toISOString() : null,
@@ -64,6 +69,7 @@ export function LeadActions({
         description: wantsFollowUp && followUpAt ? "Follow-up added to the calendar." : undefined,
       });
       setFollowUpAt("");
+      setStatusNote("");
       router.refresh();
     } finally {
       setSavingStatus(false);
@@ -134,7 +140,18 @@ export function LeadActions({
         </div>
       )}
 
-      <Button onClick={saveStatus} disabled={savingStatus} className="gap-2">
+      <div className="space-y-1.5">
+        <Label>Note <span className="text-destructive">*</span></Label>
+        <textarea
+          className="flex min-h-[70px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+          value={statusNote}
+          onChange={(e) => setStatusNote(e.target.value)}
+          placeholder="Required: what changed, what was discussed, next step…"
+        />
+        <p className="text-xs text-muted-foreground">A note is required for every status update.</p>
+      </div>
+
+      <Button onClick={saveStatus} disabled={savingStatus || !statusNote.trim()} className="gap-2">
         {savingStatus ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
         Save status
       </Button>
