@@ -158,7 +158,7 @@ export function LeadsPage({ leads, boardLeads, total, page, limit, searchParams 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <Link
-                      href={`/students/${lead.student.id}`}
+                      href={`/counselor/leads/${lead.id}`}
                       className="font-medium hover:text-primary transition-colors"
                     >
                       {lead.student.name}

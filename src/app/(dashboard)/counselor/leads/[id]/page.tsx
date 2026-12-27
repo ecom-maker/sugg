@@ -10,6 +10,7 @@ import { LeadActions } from "@/components/leads/lead-actions";
 import { LeadDetailsEditor } from "@/components/leads/lead-details-editor";
 import { ExpectedClosingDateRow } from "@/components/leads/expected-closing-date-row";
 import { ChangeHistory } from "@/components/shared/change-history";
+import { Student360View } from "@/components/students/student-360-view";
 import { resolveAuditNames } from "@/lib/audit-names";
 import { leadStatusClass, leadStatusLabel, type LeadStatus } from "@/types";
 
@@ -61,7 +62,7 @@ export default async function CounselorLeadDetailPage({ params }: { params: Prom
   const s = lead.student;
 
   return (
-    <div className="p-6 space-y-6 max-w-3xl">
+    <div className="p-6 space-y-6 max-w-5xl">
       <Link href="/counselor/leads" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="w-4 h-4" /> Back to leads
       </Link>
@@ -157,6 +158,14 @@ export default async function CounselorLeadDetailPage({ params }: { params: Prom
             ))}
           </ul>
         )}
+      </div>
+
+      {/* Full student profile (documents, education, timeline, applications, shortlist, consent) */}
+      <div className="pt-2 border-t">
+        <h2 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground mb-3">
+          Full student profile
+        </h2>
+        <Student360View studentId={s.id} />
       </div>
     </div>
   );
