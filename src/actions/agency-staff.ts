@@ -7,7 +7,7 @@ import { getSuggBranchScope } from "@/lib/sugg-branch-scope";
 import { provisionLogin } from "@/lib/agency-auth";
 import { diffFields, recordChange } from "@/lib/audit";
 import { revalidatePath } from "next/cache";
-import { OWNER_ASSIGNABLE_ROLES, AGENCY_ROLES_REQUIRING_BRANCH, type AgencyAssignableRole } from "@/lib/agency-roles";
+import { OWNER_ASSIGNABLE_ROLES, type AgencyAssignableRole } from "@/lib/agency-roles";
 
 interface CreateAgencyStaffInput {
   fullName: string;
@@ -56,9 +56,6 @@ export async function createAgencyStaff(input: CreateAgencyStaffInput) {
     });
     if (!branch) return { error: "Select a valid branch" };
   }
-  if (AGENCY_ROLES_REQUIRING_BRANCH.includes(role) && !branchId) {
-    return { error: "Select a branch — a manager must be assigned to a branch." };
-  }
 
   const clash = await prisma.user.findUnique({ where: { email }, select: { id: true } });
   if (clash) return { error: "A user with this email already exists" };
@@ -79,10 +76,6 @@ export async function createAgencyStaff(input: CreateAgencyStaffInput) {
       await tx.agencyUser.create({
         data: { userId: u.id, agencyId: agency.id, branchId, status: "ACTIVE" },
       });
-      // A Manager becomes the branch's manager so branch scope resolves to them.
-      if (role === "BRANCH_MANAGER" && branchId) {
-        await tx.agencyBranch.update({ where: { id: branchId }, data: { managerId: u.id } });
-      }
       return u.id;
     });
   } catch (err) {

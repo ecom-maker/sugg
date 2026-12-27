@@ -19,23 +19,15 @@ import {
   OWNER_ASSIGNABLE_ROLES,
   AGENCY_ROLE_LABELS,
   AGENCY_ROLE_DESCRIPTIONS,
-  AGENCY_ROLES_REQUIRING_BRANCH,
   type AgencyAssignableRole,
 } from "@/lib/agency-roles";
 
-const NONE_BRANCH = "__none__";
-
-interface Props {
-  branchOptions: { value: string; label: string }[];
-}
-
-export function AgencyStaffForm({ branchOptions }: Props) {
+export function AgencyStaffForm() {
   const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [role, setRole] = useState<string>(OWNER_ASSIGNABLE_ROLES[0]);
-  const [branchId, setBranchId] = useState<string>(NONE_BRANCH);
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [tempPassword, setTempPassword] = useState<string | null>(null);
@@ -55,10 +47,6 @@ export function AgencyStaffForm({ branchOptions }: Props) {
       toast({ title: "Password must be at least 6 characters", variant: "destructive" });
       return;
     }
-    if (AGENCY_ROLES_REQUIRING_BRANCH.includes(role as AgencyAssignableRole) && branchId === NONE_BRANCH) {
-      toast({ title: "Select a branch", description: "A manager must be assigned to a branch.", variant: "destructive" });
-      return;
-    }
 
     setBusy(true);
     try {
@@ -67,7 +55,6 @@ export function AgencyStaffForm({ branchOptions }: Props) {
         email: email.trim(),
         phone: phone.trim() || null,
         role,
-        branchId: branchId === NONE_BRANCH ? null : branchId,
         password: password || undefined,
       });
       if (res.error) {
@@ -122,7 +109,7 @@ export function AgencyStaffForm({ branchOptions }: Props) {
           </Button>
         </div>
         <div className="flex gap-3">
-          <Button variant="outline" onClick={() => { setTempPassword(null); setFullName(""); setEmail(""); setPhone(""); setPassword(""); setBranchId(NONE_BRANCH); }}>
+          <Button variant="outline" onClick={() => { setTempPassword(null); setFullName(""); setEmail(""); setPhone(""); setPassword(""); }}>
             Add another
           </Button>
           <Button onClick={() => { router.push("/agency/staff"); router.refresh(); }}>Done</Button>
@@ -147,7 +134,7 @@ export function AgencyStaffForm({ branchOptions }: Props) {
             <Label>Phone</Label>
             <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 98xxxxxxxx" />
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-1.5 sm:col-span-2">
             <Label>Role *</Label>
             <Select value={role} onValueChange={setRole}>
               <SelectTrigger><SelectValue /></SelectTrigger>
@@ -158,21 +145,6 @@ export function AgencyStaffForm({ branchOptions }: Props) {
               </SelectContent>
             </Select>
             <p className="text-xs text-muted-foreground">{AGENCY_ROLE_DESCRIPTIONS[role as AgencyAssignableRole]}</p>
-          </div>
-          <div className="space-y-1.5">
-            <Label>Branch {AGENCY_ROLES_REQUIRING_BRANCH.includes(role as AgencyAssignableRole) && <span className="text-destructive">*</span>}</Label>
-            <Select value={branchId} onValueChange={setBranchId}>
-              <SelectTrigger><SelectValue placeholder="Unassigned" /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value={NONE_BRANCH}>Unassigned</SelectItem>
-                {branchOptions.map((b) => (
-                  <SelectItem key={b.value} value={b.value}>{b.label}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            {AGENCY_ROLES_REQUIRING_BRANCH.includes(role as AgencyAssignableRole) && branchOptions.length === 0 && (
-              <p className="text-xs text-destructive">Create a branch first to assign a manager.</p>
-            )}
           </div>
           <div className="space-y-1.5 sm:col-span-2">
             <Label>Login Password</Label>

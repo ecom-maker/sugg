@@ -13,18 +13,9 @@ export default async function NewAgencyStaffPage() {
 
   const agency = await prisma.agency.findFirst({
     where: { owner: { supabaseId: user.supabaseId } },
-    select: {
-      id: true,
-      name: true,
-      branches: { orderBy: { branchName: "asc" }, select: { id: true, branchName: true, branchCode: true } },
-    },
+    select: { id: true, name: true },
   });
   if (!agency) redirect("/agency");
-
-  const branchOptions = agency.branches.map((b) => ({
-    value: b.id,
-    label: `${b.branchName} (${b.branchCode})`,
-  }));
 
   return (
     <div className="p-6 space-y-4">
@@ -35,7 +26,7 @@ export default async function NewAgencyStaffPage() {
         <h1 className="text-2xl font-bold">Add Staff</h1>
         <p className="text-muted-foreground text-sm mt-1">Add a team member to {agency.name} and create their login.</p>
       </div>
-      <AgencyStaffForm branchOptions={branchOptions} />
+      <AgencyStaffForm />
     </div>
   );
 }
