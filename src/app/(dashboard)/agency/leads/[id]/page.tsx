@@ -81,7 +81,10 @@ export default async function AgencyLeadDetailPage({ params }: { params: Promise
 
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">{lead.student.name}</h1>
+          <div className="flex items-center gap-3">
+            <h1 className="text-2xl font-bold">{lead.student.name}</h1>
+            <Badge>{label(lead.status)}</Badge>
+          </div>
           <p className="text-sm text-muted-foreground">
             {lead.branch?.branchName ?? "Unassigned branch"} ·{" "}
             {lead.assignedTo ? `Assigned to ${lead.assignedTo.fullName}` : "Unassigned"}
@@ -95,7 +98,6 @@ export default async function AgencyLeadDetailPage({ params }: { params: Promise
               </Link>
             </Button>
           )}
-          <Badge>{label(lead.status)}</Badge>
         </div>
       </div>
 
