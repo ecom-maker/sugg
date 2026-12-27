@@ -146,18 +146,6 @@ export default async function AgencyCoursesPage() {
                     </div>
                   )}
                 </div>
-
-                {showCommission && (
-                  <div className="px-4 pb-4">
-                    <a
-                      href={`/api/courses/${course.id}/commission-preview`}
-                      target="_blank"
-                      className="block w-full text-center text-xs bg-primary/10 hover:bg-primary/20 text-primary py-2 rounded-lg font-medium transition-colors"
-                    >
-                      View Commission Details
-                    </a>
-                  </div>
-                )}
               </div>
             );
           })}
