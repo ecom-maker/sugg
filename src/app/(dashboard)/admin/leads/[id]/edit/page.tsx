@@ -6,7 +6,9 @@ import { prisma } from "@/lib/prisma";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { LeadCaptureForm } from "@/components/leads/lead-capture-form";
+import { LeadActions } from "@/components/leads/lead-actions";
 import { updateLeadFromForm } from "@/actions/leads";
+import type { LeadStatus } from "@/types";
 
 export const metadata: Metadata = { title: "Edit lead" };
 
@@ -22,7 +24,7 @@ export default async function EditLeadPage({ params }: { params: Promise<{ id: s
 
   const lead = await prisma.lead.findUnique({
     where: { id },
-    select: { id: true, code: true, expectedClosingDate: true, student: true },
+    select: { id: true, code: true, status: true, expectedClosingDate: true, student: true },
   });
   if (!lead) notFound();
 
@@ -55,6 +57,16 @@ export default async function EditLeadPage({ params }: { params: Promise<{ id: s
         title="Edit Lead"
         subtitle={lead.code ? `Update lead ${lead.code}.` : "Update this student lead."}
       />
+
+      <div className="space-y-2">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Status &amp; notes</h2>
+        <LeadActions
+          leadId={lead.id}
+          currentStatus={lead.status as LeadStatus}
+          shortlistedCollege={s.shortlistedCollege}
+          preferredColleges={splitList(s.preferredCollege)}
+        />
+      </div>
     </div>
   );
 }

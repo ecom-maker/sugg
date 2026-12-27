@@ -327,7 +327,7 @@
           "filename": "src/actions/college-terms.ts"
         },
         "app/(dashboard)/agency/leads/[id]/edit/page": {
-          "moduleId": 7867,
+          "moduleId": 82198,
           "async": false,
           "exportedName": "acceptCollegeTerms",
           "filename": "src/actions/college-terms.ts"
@@ -999,7 +999,7 @@
           "filename": "src/actions/agency-terms.ts"
         },
         "app/(dashboard)/agency/leads/[id]/edit/page": {
-          "moduleId": 7867,
+          "moduleId": 82198,
           "async": false,
           "exportedName": "acceptAgencyTerms",
           "filename": "src/actions/agency-terms.ts"
@@ -1616,6 +1616,12 @@
           "exportedName": "updateLeadStatus",
           "filename": "src/actions/leads.ts"
         },
+        "app/(dashboard)/agency/leads/[id]/edit/page": {
+          "moduleId": 82198,
+          "async": false,
+          "exportedName": "updateLeadStatus",
+          "filename": "src/actions/leads.ts"
+        },
         "app/(dashboard)/agency/leads/[id]/page": {
           "moduleId": 23729,
           "async": false,
@@ -1660,6 +1666,12 @@
         },
         "app/(dashboard)/admin/leads/new/page": {
           "moduleId": 3041,
+          "async": false,
+          "exportedName": "addLeadNote",
+          "filename": "src/actions/leads.ts"
+        },
+        "app/(dashboard)/agency/leads/[id]/edit/page": {
+          "moduleId": 82198,
           "async": false,
           "exportedName": "addLeadNote",
           "filename": "src/actions/leads.ts"
@@ -2103,7 +2115,7 @@
     "606fcd8146b52d902979b7981580ab2652d6a94404": {
       "workers": {
         "app/(dashboard)/agency/leads/[id]/edit/page": {
-          "moduleId": 7867,
+          "moduleId": 82198,
           "async": false,
           "exportedName": "reassignAgencyLead",
           "filename": "src/actions/agency-leads.ts"
@@ -2127,7 +2139,7 @@
     "4047e96fd6de6d522915516780c9ea9bf06fb0a447": {
       "workers": {
         "app/(dashboard)/agency/leads/[id]/edit/page": {
-          "moduleId": 7867,
+          "moduleId": 82198,
           "async": false,
           "exportedName": "createAgencyLead",
           "filename": "src/actions/agency-leads.ts"
@@ -2145,7 +2157,7 @@
     "605e11b10c964ac7a6ec6e78cdad87f1055c89c55d": {
       "workers": {
         "app/(dashboard)/agency/leads/[id]/edit/page": {
-          "moduleId": 7867,
+          "moduleId": 82198,
           "async": false,
           "exportedName": "updateAgencyLeadFromForm",
           "filename": "src/actions/agency-leads.ts"
