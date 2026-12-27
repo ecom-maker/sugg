@@ -372,6 +372,7 @@ export function CounselorLeadDetailView({
               <Fact icon={GitBranch} label="Branch">{branchName}</Fact>
               <Fact icon={UserPlus} label="Created by" empty="System">{createdByName}</Fact>
               <Fact icon={Clock} label="Created">{fmtDate(lead.createdAt, true)}</Fact>
+              <Fact icon={History} label="Last updated">{fmtDate(lead.updatedAt, true)}</Fact>
             </div>
           </section>
         </aside>
