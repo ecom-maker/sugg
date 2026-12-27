@@ -32,10 +32,22 @@ export async function GET(request: NextRequest) {
   if (q.length < 2) return NextResponse.json({ leads: [], colleges: [], applications: [] });
 
   const ci = "insensitive" as const;
+
+  // Tokenize so word-by-word queries match regardless of punctuation/spacing:
+  // "Al ameen" → ["Al", "ameen"], both of which appear in "Al-Ameen Engineering
+  // College". A single-token query keeps the original substring behaviour.
+  const tokens = q.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const nameFilter =
+    tokens.length > 1
+      ? { AND: tokens.map((t) => ({ name: { contains: t, mode: ci } })) }
+      : { name: { contains: q, mode: ci } };
+  // Mobile search ignores spacing/formatting (e.g. "98 76" → "9876").
+  const digits = q.replace(/\D/g, "");
+
   const studentSearch: Prisma.StudentWhereInput = {
     OR: [
-      { name: { contains: q, mode: ci } },
-      { mobile: { contains: q } },
+      nameFilter as Prisma.StudentWhereInput,
+      { mobile: { contains: digits.length >= 2 ? digits : q } },
       { email: { contains: q, mode: ci } },
     ],
   };
@@ -59,7 +71,7 @@ export async function GET(request: NextRequest) {
       });
 
   const collegesP = prisma.college.findMany({
-    where: { status: "APPROVED", OR: [{ name: { contains: q, mode: ci } }, { city: { contains: q, mode: ci } }] },
+    where: { status: "APPROVED", OR: [nameFilter as Prisma.CollegeWhereInput, { city: { contains: q, mode: ci } }] },
     take: 6,
     orderBy: { name: "asc" },
     select: { id: true, name: true, city: true, country: true },
@@ -67,7 +79,7 @@ export async function GET(request: NextRequest) {
 
   const appsP: Promise<AppRow[]> = isCollege
     ? prisma.application.findMany({
-        where: { AND: [{ college: { admin: { supabaseId: user.supabaseId } } }, { student: { name: { contains: q, mode: ci } } }] },
+        where: { AND: [{ college: { admin: { supabaseId: user.supabaseId } } }, { student: nameFilter as Prisma.StudentWhereInput }] },
         take: 6,
         orderBy: { createdAt: "desc" },
         select: { id: true, status: true, student: { select: { name: true } } },
