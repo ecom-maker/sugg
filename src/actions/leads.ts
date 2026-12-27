@@ -374,6 +374,18 @@ export async function updateLeadStatus(
     });
 
     const historyNote = (note ?? reason ?? "").trim();
+
+    // Also surface the status-change note in the Notes section.
+    if (historyNote) {
+      await tx.leadNote.create({
+        data: {
+          leadId,
+          userId: user.id,
+          content: `[${status.replace(/_/g, " ")}] ${historyNote}`,
+        },
+      });
+    }
+
     await tx.auditLog.create({
       data: {
         userId: user.id,
