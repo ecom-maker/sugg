@@ -47,8 +47,8 @@ export function ExpectedClosingDateRow({ leadId, value, required, canEdit }: Pro
 
   return (
     <div className="flex items-start gap-2 text-sm">
-      <CalendarClock className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
-      <span className="text-muted-foreground min-w-24">Expected closing</span>
+      <CalendarClock className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" aria-hidden="true" />
+      <span className="text-muted-foreground min-w-32">Expected closing</span>
       {editing ? (
         <div className="flex items-center gap-2">
           <Input

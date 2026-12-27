@@ -35,9 +35,15 @@ interface Props {
   budgetMin: number | null;
   interestedCourse: string | null;
   preferredCollege: string | null;
+  /** Called after a successful save (e.g. to close an inline editor). */
+  onSaved?: () => void;
+  /** When set, shows a Cancel button next to Save. */
+  onCancel?: () => void;
+  /** Render without the outer card chrome and title, for embedding inside another card. */
+  bare?: boolean;
 }
 
-export function LeadDetailsEditor({ leadId, budget, budgetMin, interestedCourse, preferredCollege }: Props) {
+export function LeadDetailsEditor({ leadId, budget, budgetMin, interestedCourse, preferredCollege, onSaved, onCancel, bare = false }: Props) {
   const router = useRouter();
   const [feeMin, setFeeMin] = useState<number>(budgetMin ?? 0);
   const [feeMax, setFeeMax] = useState<number>(budget ?? MAX_FEE);
@@ -131,14 +137,15 @@ export function LeadDetailsEditor({ leadId, budget, budgetMin, interestedCourse,
       }
       toast({ title: "Details updated" });
       router.refresh();
+      onSaved?.();
     } finally {
       setSaving(false);
     }
   };
 
   return (
-    <div className="rounded-lg border bg-card p-5 space-y-5">
-      <h2 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground">Edit details</h2>
+    <div className={bare ? "space-y-5" : "rounded-lg border bg-card p-5 space-y-5"}>
+      {!bare && <h2 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground">Edit details</h2>}
 
       {/* Fee range */}
       <FeeRangeSlider
@@ -152,10 +159,11 @@ export function LeadDetailsEditor({ leadId, budget, budgetMin, interestedCourse,
 
       {/* Interested courses */}
       <div className="space-y-1.5" ref={courseBoxRef}>
-        <Label>Interested Courses</Label>
+        <Label htmlFor={`lead-course-${leadId}`}>Interested Courses</Label>
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
           <Input
+            id={`lead-course-${leadId}`}
             className="pl-9"
             value={courseInput}
             onChange={(e) => setCourseInput(e.target.value)}
@@ -179,7 +187,7 @@ export function LeadDetailsEditor({ leadId, budget, budgetMin, interestedCourse,
           <div className="flex flex-wrap gap-2 pt-1">
             {courses.map((c) => (
               <Badge key={c} variant="secondary" className="gap-1 pr-1">{c}
-                <button type="button" onClick={() => setCourses((s) => s.filter((x) => x !== c))} className="hover:text-destructive"><X className="w-3 h-3" /></button>
+                <button type="button" aria-label={`Remove ${c}`} onClick={() => setCourses((s) => s.filter((x) => x !== c))} className="hover:text-destructive"><X className="w-3 h-3" /></button>
               </Badge>
             ))}
           </div>
@@ -188,9 +196,9 @@ export function LeadDetailsEditor({ leadId, budget, budgetMin, interestedCourse,
 
       {/* Preferred colleges */}
       <div className="space-y-1.5">
-        <Label>Preferred Colleges</Label>
+        <Label htmlFor={`lead-preferred-${leadId}`}>Preferred Colleges</Label>
         <div className="flex gap-2">
-          <Input value={preferredInput} onChange={(e) => setPreferredInput(e.target.value)}
+          <Input id={`lead-preferred-${leadId}`} value={preferredInput} onChange={(e) => setPreferredInput(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addPreferred(); } }}
             placeholder="Add a college" />
           <Button type="button" variant="outline" onClick={addPreferred} className="gap-1 shrink-0"><Plus className="w-4 h-4" /> Add</Button>
@@ -199,7 +207,7 @@ export function LeadDetailsEditor({ leadId, budget, budgetMin, interestedCourse,
           <div className="flex flex-wrap gap-2 pt-1">
             {preferred.map((c) => (
               <Badge key={c} variant="secondary" className="gap-1 pr-1">{c}
-                <button type="button" onClick={() => setPreferred((s) => s.filter((x) => x !== c))} className="hover:text-destructive"><X className="w-3 h-3" /></button>
+                <button type="button" aria-label={`Remove ${c}`} onClick={() => setPreferred((s) => s.filter((x) => x !== c))} className="hover:text-destructive"><X className="w-3 h-3" /></button>
               </Badge>
             ))}
           </div>
@@ -251,9 +259,16 @@ export function LeadDetailsEditor({ leadId, budget, budgetMin, interestedCourse,
         </div>
       )}
 
-      <Button onClick={save} disabled={saving} className="gap-2">
-        {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Save details
-      </Button>
+      <div className="flex items-center gap-2">
+        <Button onClick={save} disabled={saving} className="gap-2">
+          {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Save details
+        </Button>
+        {onCancel && (
+          <Button type="button" variant="ghost" onClick={onCancel} disabled={saving}>
+            Cancel
+          </Button>
+        )}
+      </div>
     </div>
   );
 }

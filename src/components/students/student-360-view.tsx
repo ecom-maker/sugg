@@ -17,7 +17,7 @@ import { StudentShortlistTab } from "./student-shortlist-tab";
 import { StudentConsentTab } from "./student-consent-tab";
 import { StudentTimelineTab } from "./student-timeline-tab";
 
-interface ProfileData {
+export interface ProfileData {
   header: {
     id: string;
     name: string;
@@ -60,16 +60,39 @@ const STATUS_COLORS: Record<string, string> = {
   LOST: "bg-red-100 text-red-800",
 };
 
-export function Student360View({ studentId, isSuperAdmin = false }: { studentId: string; isSuperAdmin?: boolean }) {
-  const [data, setData] = useState<ProfileData | null>(null);
-  const [loading, setLoading] = useState(true);
+export function Student360View({
+  studentId,
+  isSuperAdmin = false,
+  embedded = false,
+  noteHref,
+  followUpHref,
+  initialData,
+}: {
+  studentId: string;
+  isSuperAdmin?: boolean;
+  /**
+   * Embedded inside a page that already shows the student's name, contact,
+   * status and score (e.g. the counselor lead page). Swaps the big header for a
+   * compact summary so nothing is repeated, while keeping every other field.
+   */
+  embedded?: boolean;
+  /** Embedded only: where "Add Note" should take the user (e.g. "#notes"). */
+  noteHref?: string;
+  /** Embedded only: where "Follow-up" should take the user (e.g. "#update-status"). */
+  followUpHref?: string;
+  /** Optional pre-fetched profile; when given, the client fetch is skipped. */
+  initialData?: ProfileData;
+}) {
+  const [data, setData] = useState<ProfileData | null>(initialData ?? null);
+  const [loading, setLoading] = useState(!initialData);
 
   useEffect(() => {
+    if (initialData) return;
     fetch(`/api/students/${studentId}/profile`)
       .then((r) => r.json())
       .then((d) => { setData(d); setLoading(false); })
       .catch(() => setLoading(false));
-  }, [studentId]);
+  }, [studentId, initialData]);
 
   if (loading) {
     return (
@@ -88,6 +111,78 @@ export function Student360View({ studentId, isSuperAdmin = false }: { studentId:
   return (
     <div className="space-y-6">
       {/* Header */}
+      {embedded ? (
+        <div className="rounded-xl border bg-muted/30 p-4 space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
+              <div className="flex items-start gap-2">
+                <MapPin className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" aria-hidden="true" />
+                <dt className="sr-only">Region</dt>
+                <dd>{header.geoBreadcrumb.length > 0 ? header.geoBreadcrumb.join(" → ") : <span className="text-muted-foreground">Region not set</span>}</dd>
+              </div>
+              <div className="flex items-start gap-2">
+                <User className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" aria-hidden="true" />
+                <dt className="sr-only">Counselor</dt>
+                <dd>{header.counselor ? <>Counselor: <span className="font-medium">{header.counselor.fullName}</span></> : <span className="text-muted-foreground">No counselor on profile</span>}</dd>
+              </div>
+              <div className="flex items-start gap-2">
+                <Building2 className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" aria-hidden="true" />
+                <dt className="sr-only">Agency and branch</dt>
+                <dd className="flex flex-wrap gap-1.5">
+                  {header.agency || header.branch ? (
+                    <>
+                      {header.agency && <Badge variant="outline">{header.agency.name}</Badge>}
+                      {header.branch && <Badge variant="outline">{header.branch.branchName}</Badge>}
+                    </>
+                  ) : (
+                    <span className="text-muted-foreground">Direct (no agency)</span>
+                  )}
+                </dd>
+              </div>
+              <div className="flex items-start gap-2">
+                <FileText className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" aria-hidden="true" />
+                <dt className="sr-only">Documents</dt>
+                <dd>{header.documentCount} document{header.documentCount === 1 ? "" : "s"} on file</dd>
+              </div>
+            </dl>
+            <div className="flex flex-wrap gap-2 shrink-0">
+              <Button variant="outline" size="sm" asChild>
+                <Link href={`/counselor/whatsapp?student=${studentId}`}><MessageSquare className="w-4 h-4 mr-1" aria-hidden="true" />WhatsApp</Link>
+              </Button>
+              <Button variant="outline" size="sm" asChild>
+                <a href={`tel:${header.mobile}`}><PhoneCall className="w-4 h-4 mr-1" aria-hidden="true" />Log Call</a>
+              </Button>
+              {noteHref ? (
+                <Button variant="outline" size="sm" asChild>
+                  <a href={noteHref}><StickyNote className="w-4 h-4 mr-1" aria-hidden="true" />Add Note</a>
+                </Button>
+              ) : (
+                <Button variant="outline" size="sm"><StickyNote className="w-4 h-4 mr-1" aria-hidden="true" />Add Note</Button>
+              )}
+              {followUpHref ? (
+                <Button variant="outline" size="sm" asChild>
+                  <a href={followUpHref}><Calendar className="w-4 h-4 mr-1" aria-hidden="true" />Follow-up</a>
+                </Button>
+              ) : (
+                <Button variant="outline" size="sm"><Calendar className="w-4 h-4 mr-1" aria-hidden="true" />Follow-up</Button>
+              )}
+            </div>
+          </div>
+          {Object.keys(header.consents).length > 0 && (
+            <div>
+              <p className="text-xs font-medium text-muted-foreground mb-1.5 flex items-center gap-1"><Shield className="w-3.5 h-3.5" aria-hidden="true" />Consents</p>
+              <ul className="flex flex-wrap gap-1.5">
+                {Object.entries(header.consents).map(([key, ok]) => (
+                  <li key={key} className={`text-xs px-2 py-0.5 rounded-full ${ok ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-500"}`}>
+                    {key.replace(/([A-Z])/g, " $1").trim()}
+                    <span className="sr-only">{ok ? " (given)" : " (not given)"}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      ) : (
       <Card>
         <CardContent className="pt-6">
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
@@ -137,6 +232,7 @@ export function Student360View({ studentId, isSuperAdmin = false }: { studentId:
           </div>
         </CardContent>
       </Card>
+      )}
 
       {/* Tabs */}
       <Tabs defaultValue="overview">
