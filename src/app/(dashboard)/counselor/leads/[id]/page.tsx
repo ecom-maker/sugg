@@ -150,7 +150,8 @@ export default async function CounselorLeadDetailPage({ params }: { params: Prom
             {history.map((h) => {
               const nv = (h.newValue ?? {}) as Record<string, unknown>;
               const ov = (h.oldValue ?? {}) as Record<string, unknown>;
-              const keys = Object.keys(nv);
+              const note = typeof nv.note === "string" ? nv.note : null;
+              const keys = Object.keys(nv).filter((k) => k !== "note");
               return (
                 <li key={h.id} className="text-sm border-l-2 border-muted pl-3">
                   {h.action === "CREATE_LEAD" ? (
@@ -167,6 +168,7 @@ export default async function CounselorLeadDetailPage({ params }: { params: Prom
                   ) : (
                     <p>{h.action.replace(/_/g, " ").toLowerCase()}</p>
                   )}
+                  {note && <p className="mt-0.5 text-muted-foreground">Note: {note}</p>}
                   <p className="text-xs text-muted-foreground mt-0.5">
                     {h.user?.fullName ?? "—"} · {new Date(h.createdAt).toLocaleString("en-IN")}
                   </p>
