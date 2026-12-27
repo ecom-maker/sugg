@@ -125,11 +125,13 @@ interface UpdateAgencyStaffInput {
   phone?: string | null;
   branchId?: string | null;
   isActive: boolean;
+  /** New role. Only owner-assignable roles; the owner's role can't be changed. */
+  role?: string;
 }
 
 /**
  * Edit an existing staff member's profile. Scoped: an owner may only edit
- * staff in their own agency. Login email and role are not editable here.
+ * staff in their own agency. The login email is not editable here.
  */
 export async function updateAgencyStaff(input: UpdateAgencyStaffInput) {
   const user = await requireRole(["AGENCY_OWNER", "SUPER_ADMIN"]);
@@ -154,6 +156,19 @@ export async function updateAgencyStaff(input: UpdateAgencyStaffInput) {
     return { error: "You can't deactivate the agency owner" };
   }
 
+  // Resolve the (possibly new) role. The owner's role is fixed; any other staff
+  // can be switched between owner-assignable roles only.
+  let newRole = target.user.role;
+  if (input.role && input.role !== target.user.role) {
+    if (target.user.role === "AGENCY_OWNER") {
+      return { error: "You can't change the agency owner's role" };
+    }
+    if (!OWNER_ASSIGNABLE_ROLES.includes(input.role as AgencyAssignableRole)) {
+      return { error: "You can't assign that role" };
+    }
+    newRole = input.role as typeof target.user.role;
+  }
+
   const branchId = input.branchId?.trim() || null;
   if (branchId) {
     const branch = await prisma.agencyBranch.findFirst({
@@ -167,7 +182,7 @@ export async function updateAgencyStaff(input: UpdateAgencyStaffInput) {
     await prisma.$transaction(async (tx) => {
       await tx.user.update({
         where: { id: input.userId },
-        data: { fullName, phone: input.phone?.trim() || null, isActive: input.isActive },
+        data: { fullName, phone: input.phone?.trim() || null, isActive: input.isActive, role: newRole },
       });
       await tx.agencyUser.update({
         where: { id: target.id },
@@ -186,9 +201,9 @@ export async function updateAgencyStaff(input: UpdateAgencyStaffInput) {
   }
 
   const { oldValue, newValue, changed } = diffFields(
-    { fullName: target.user.fullName, phone: target.user.phone, isActive: target.user.isActive, branchId: target.branchId },
-    { fullName, phone: input.phone?.trim() || null, isActive: input.isActive, branchId },
-    ["fullName", "phone", "isActive", "branchId"]
+    { fullName: target.user.fullName, phone: target.user.phone, isActive: target.user.isActive, branchId: target.branchId, role: target.user.role },
+    { fullName, phone: input.phone?.trim() || null, isActive: input.isActive, branchId, role: newRole },
+    ["fullName", "phone", "isActive", "branchId", "role"]
   );
   if (changed) {
     await recordChange({
