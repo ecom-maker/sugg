@@ -11,6 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import Link from "next/link";
 import { Loader2 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { reassignAgencyLead } from "@/actions/agency-leads";
@@ -23,16 +24,37 @@ export function AgencyLeadActions({
   leadId,
   currentAssigneeId,
   counselors,
+  canAssign,
 }: {
   leadId: string;
   currentAssigneeId: string | null;
   counselors: { id: string; name: string }[];
+  /** Owner / admin / branch manager — may (re)assign. Counselors cannot. */
+  canAssign: boolean;
 }) {
   const router = useRouter();
   const [assignee, setAssignee] = useState<string>(currentAssigneeId ?? "");
   const [busy, setBusy] = useState(false);
 
-  if (counselors.length === 0) return null;
+  // Counselors (and anyone who can't assign) see nothing.
+  if (!canAssign) return null;
+
+  // Owner/admin with no counselors to pick from: show the card with guidance
+  // rather than hiding the assign option entirely.
+  if (counselors.length === 0) {
+    return (
+      <div className="rounded-lg border bg-card p-5 space-y-2">
+        <h2 className="font-semibold">Assign counselor</h2>
+        <p className="text-sm text-muted-foreground">
+          No active counselors in your agency yet.{" "}
+          <Link href="/agency/staff/new" className="text-primary underline underline-offset-2">
+            Add a counsellor
+          </Link>{" "}
+          to assign this lead.
+        </p>
+      </div>
+    );
+  }
 
   const saveAssignee = async () => {
     if (!assignee || assignee === currentAssigneeId) return;
