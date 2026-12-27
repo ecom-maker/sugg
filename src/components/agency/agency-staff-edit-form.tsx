@@ -16,8 +16,6 @@ import { Loader2 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { updateAgencyStaff } from "@/actions/agency-staff";
 
-const NONE = "__none__";
-
 export interface StaffEditData {
   userId: string;
   fullName: string;
@@ -31,15 +29,14 @@ export interface StaffEditData {
 
 interface Props {
   staff: StaffEditData;
-  branchOptions: { value: string; label: string }[];
 }
 
-export function AgencyStaffEditForm({ staff, branchOptions }: Props) {
+export function AgencyStaffEditForm({ staff }: Props) {
   const router = useRouter();
   const [saving, setSaving] = useState(false);
   const [fullName, setFullName] = useState(staff.fullName);
   const [phone, setPhone] = useState(staff.phone ?? "");
-  const [branchId, setBranchId] = useState<string>(staff.branchId ?? NONE);
+  // Branch is managed elsewhere; preserve the current assignment on save.
   const [isActive, setIsActive] = useState(staff.isActive);
 
   const save = async () => {
@@ -53,7 +50,7 @@ export function AgencyStaffEditForm({ staff, branchOptions }: Props) {
         userId: staff.userId,
         fullName: fullName.trim(),
         phone: phone.trim() || null,
-        branchId: branchId === NONE ? null : branchId,
+        branchId: staff.branchId,
         isActive,
       });
       if (res?.error) {
@@ -88,18 +85,6 @@ export function AgencyStaffEditForm({ staff, branchOptions }: Props) {
         <div className="space-y-1.5">
           <Label>Phone</Label>
           <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 98xxxxxxxx" />
-        </div>
-        <div className="space-y-1.5">
-          <Label>Branch</Label>
-          <Select value={branchId} onValueChange={setBranchId}>
-            <SelectTrigger><SelectValue placeholder="Unassigned" /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value={NONE}>Unassigned</SelectItem>
-              {branchOptions.map((b) => (
-                <SelectItem key={b.value} value={b.value}>{b.label}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
         </div>
         <div className="space-y-1.5">
           <Label>Status</Label>

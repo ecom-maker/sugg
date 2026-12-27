@@ -26,20 +26,10 @@ export default async function EditAgencyStaffPage({
     },
     include: {
       user: { select: { id: true, fullName: true, email: true, phone: true, role: true, isActive: true } },
-      agency: {
-        select: {
-          branches: { orderBy: { branchName: "asc" }, select: { id: true, branchName: true, branchCode: true } },
-        },
-      },
     },
   });
 
   if (!agencyUser) redirect("/agency/staff");
-
-  const branchOptions = agencyUser.agency.branches.map((b) => ({
-    value: b.id,
-    label: `${b.branchName} (${b.branchCode})`,
-  }));
 
   const history = await prisma.auditLog.findMany({
     where: { resource: "agency_user", resourceId: agencyUser.id },
@@ -66,7 +56,6 @@ export default async function EditAgencyStaffPage({
           branchId: agencyUser.branchId,
           isOwner: agencyUser.user.role === "AGENCY_OWNER",
         }}
-        branchOptions={branchOptions}
       />
       <AgencyStaffStatusControl
         staffUserId={agencyUser.user.id}
