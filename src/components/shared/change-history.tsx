@@ -127,16 +127,19 @@ export function ChangeHistory({
   title = "Change History",
   emptyHint = "No changes recorded yet.",
   nameMap = {},
+  bare = false,
 }: {
   entries: ChangeLogEntry[];
   title?: string;
   emptyHint?: string;
   /** Map of entity ID -> human name, used to render ID-valued fields as names. */
   nameMap?: Record<string, string>;
+  /** Render without the card chrome and title row, for embedding in a tab or another card. */
+  bare?: boolean;
 }) {
   return (
-    <div className="rounded-lg border bg-card p-5 space-y-3">
-      <div className="flex items-center gap-2">
+    <div className={bare ? "space-y-3" : "rounded-lg border bg-card p-5 space-y-3"}>
+      <div className={bare ? "sr-only" : "flex items-center gap-2"}>
         <History className="w-4 h-4 text-muted-foreground" />
         <h2 className="font-semibold">{title}</h2>
         <span className="text-xs text-muted-foreground">({entries.length})</span>

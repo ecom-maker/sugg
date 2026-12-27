@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Loader2, Save, MessageSquarePlus, CalendarClock, Building2 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { updateLeadStatus, addLeadNote } from "@/actions/leads";
-import type { LeadStatus } from "@/types";
+import { leadStatusLabel, type LeadStatus } from "@/types";
 
 const STATUSES: LeadStatus[] = [
   "NEW", "CONTACTED", "QUALIFIED", "COUNSELING_SCHEDULED", "COLLEGE_SHORTLISTED",
@@ -21,11 +21,17 @@ export function LeadActions({
   currentStatus,
   shortlistedCollege,
   preferredColleges = [],
+  showNoteComposer = true,
+  bare = false,
 }: {
   leadId: string;
   currentStatus: LeadStatus;
   shortlistedCollege?: string | null;
   preferredColleges?: string[];
+  /** Show the free-form "Add a note" composer under the status form (default true). */
+  showNoteComposer?: boolean;
+  /** Render without the outer card chrome, for embedding inside another card. */
+  bare?: boolean;
 }) {
   const router = useRouter();
   // Shortlisted-college options come from this lead's preferred colleges.
@@ -94,16 +100,17 @@ export function LeadActions({
   };
 
   return (
-    <div className="rounded-lg border bg-card p-5 space-y-4">
+    <div className={bare ? "space-y-4" : "rounded-lg border bg-card p-5 space-y-4"}>
       <div className="space-y-1.5">
-        <Label>Update status</Label>
+        <Label htmlFor={`lead-status-${leadId}`}>Update status</Label>
         <select
+          id={`lead-status-${leadId}`}
           className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
           value={status}
           onChange={(e) => setStatus(e.target.value as LeadStatus)}
         >
           {STATUSES.map((s) => (
-            <option key={s} value={s}>{s.replace(/_/g, " ")}</option>
+            <option key={s} value={s}>{leadStatusLabel(s)}{s === currentStatus ? " (current)" : ""}</option>
           ))}
         </select>
       </div>
@@ -141,8 +148,10 @@ export function LeadActions({
       )}
 
       <div className="space-y-1.5">
-        <Label>Note <span className="text-destructive">*</span></Label>
+        <Label htmlFor={`lead-status-note-${leadId}`}>Note <span className="text-destructive" aria-hidden="true">*</span></Label>
         <textarea
+          id={`lead-status-note-${leadId}`}
+          required
           className="flex min-h-[70px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
           value={statusNote}
           onChange={(e) => setStatusNote(e.target.value)}
@@ -151,14 +160,16 @@ export function LeadActions({
         <p className="text-xs text-muted-foreground">A note is required for every status update.</p>
       </div>
 
-      <Button onClick={saveStatus} disabled={savingStatus || !statusNote.trim()} className="gap-2">
+      <Button onClick={saveStatus} disabled={savingStatus || !statusNote.trim()} className={bare ? "gap-2 w-full" : "gap-2"}>
         {savingStatus ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
         Save status
       </Button>
 
+      {showNoteComposer && (
       <div className="space-y-1.5 pt-2 border-t">
-        <Label>Add a note</Label>
+        <Label htmlFor={`lead-note-${leadId}`}>Add a note</Label>
         <textarea
+          id={`lead-note-${leadId}`}
           className="flex min-h-[70px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
           value={note}
           onChange={(e) => setNote(e.target.value)}
@@ -169,6 +180,7 @@ export function LeadActions({
           Add note
         </Button>
       </div>
+      )}
     </div>
   );
 }
