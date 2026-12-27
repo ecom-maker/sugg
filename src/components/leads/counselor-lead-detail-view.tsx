@@ -33,6 +33,7 @@ import { CopyButton } from "@/components/leads/copy-button";
 import { ExpectedClosingDateRow } from "@/components/leads/expected-closing-date-row";
 import { ChangeHistory, type ChangeLogEntry } from "@/components/shared/change-history";
 import { Student360View, type ProfileData } from "@/components/students/student-360-view";
+import { LeadCommunications } from "@/components/leads/lead-communications";
 import { leadStatusClass, leadStatusLabel, type LeadStatus } from "@/types";
 
 export const leadDetailInclude = {
@@ -473,6 +474,17 @@ export function CounselorLeadDetailView({
               initialData={profileData}
               noteHref={access.canEdit ? "#notes" : undefined}
               followUpHref={access.canEdit ? "#update-status" : undefined}
+            />
+          </section>
+
+          {/* WhatsApp chat history & call transcript */}
+          <section aria-label="Conversations" className="space-y-6">
+            <LeadCommunications
+              studentId={s.id}
+              mobile={s.mobile}
+              mobileNumberNormalized={s.mobileNumberNormalized}
+              whatsappId={s.whatsappId}
+              leadSource={lead.source}
             />
           </section>
         </div>
