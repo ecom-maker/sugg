@@ -26,7 +26,7 @@ export default async function AgencyLeadsPage() {
     where: { ...where, isCurrent: true } as never,
     orderBy: { createdAt: "desc" },
     include: {
-      student: { select: { name: true, mobile: true, interestedCourse: true } },
+      student: { select: { name: true, mobile: true, interestedCourse: true, shortlistedCollege: true } },
       assignedTo: { select: { fullName: true } },
       branch: { select: { branchName: true } },
     },
@@ -98,6 +98,9 @@ export default async function AgencyLeadsPage() {
                   <td className="px-4 py-3">
                     <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-medium ${leadStatusClass(l.status as LeadStatus)}`}>
                       {leadStatusLabel(l.status as LeadStatus)}
+                      {l.status === "COLLEGE_SHORTLISTED" && l.student.shortlistedCollege
+                        ? `: ${l.student.shortlistedCollege}`
+                        : ""}
                     </span>
                   </td>
                 </tr>
