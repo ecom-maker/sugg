@@ -147,7 +147,7 @@ export default async function AgencyLeadDetailPage({ params }: { params: Promise
                       {label(h.toStatus)}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      {new Date(h.createdAt).toLocaleString()}
+                      {new Date(h.createdAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" })}
                       {h.changedBy ? ` · ${h.changedBy.fullName}` : ""}
                     </p>
                     {h.note && <p className="text-xs text-muted-foreground mt-0.5">{h.note}</p>}
@@ -171,7 +171,7 @@ export default async function AgencyLeadDetailPage({ params }: { params: Promise
                   <li key={n.id} className="text-sm border-l-2 border-muted pl-3">
                     <p className="whitespace-pre-wrap">{n.content}</p>
                     <p className="text-xs text-muted-foreground mt-0.5">
-                      {n.user?.fullName ?? "—"} · {new Date(n.createdAt).toLocaleString("en-IN")}
+                      {n.user?.fullName ?? "—"} · {new Date(n.createdAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" })}
                     </p>
                   </li>
                 ))}

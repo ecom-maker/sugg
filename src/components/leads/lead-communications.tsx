@@ -69,7 +69,7 @@ function fmtDuration(sec: number | null | undefined): string {
 
 function fmtTime(d: Date | null | undefined): string {
   if (!d) return "";
-  return new Date(d).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+  return new Date(d).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" });
 }
 
 // ── Component ──────────────────────────────────────────────────────────────

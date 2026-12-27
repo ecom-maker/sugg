@@ -66,7 +66,11 @@ function initials(name: string) {
 
 function fmtDate(d: Date | null | undefined, withTime = false) {
   if (!d) return null;
-  return new Date(d).toLocaleString("en-IN", withTime ? { dateStyle: "medium", timeStyle: "short" } : { dateStyle: "medium" });
+  return new Date(d).toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    dateStyle: "medium",
+    ...(withTime ? { timeStyle: "short" } : {}),
+  });
 }
 
 function scoreTone(score: number) {
@@ -440,7 +444,7 @@ export function CounselorLeadDetailView({
                               <span className="font-medium">{author}</span>
                               <span className="text-muted-foreground"> · </span>
                               <time className="text-xs text-muted-foreground" dateTime={new Date(n.createdAt).toISOString()}>
-                                {new Date(n.createdAt).toLocaleString("en-IN")}
+                                {new Date(n.createdAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" })}
                               </time>
                             </p>
                             <p className="mt-1 whitespace-pre-wrap rounded-xl bg-muted/50 px-3 py-2 text-sm">{n.content}</p>

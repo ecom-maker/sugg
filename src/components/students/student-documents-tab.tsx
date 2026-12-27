@@ -107,7 +107,7 @@ export function StudentDocumentsTab({ studentId }: { studentId: string }) {
                   <div>
                     <p className="text-sm font-medium">{d.documentName}</p>
                     <p className="text-xs text-muted-foreground">{d.documentType.replace(/_/g, " ")} · {(d.fileSize / 1024).toFixed(0)} KB</p>
-                    {d.expiryDate && <p className="text-xs text-amber-600">Expires: {new Date(d.expiryDate).toLocaleDateString()}</p>}
+                    {d.expiryDate && <p className="text-xs text-amber-600">Expires: {new Date(d.expiryDate).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}</p>}
                   </div>
                 </div>
                 <div className="flex items-center gap-2">

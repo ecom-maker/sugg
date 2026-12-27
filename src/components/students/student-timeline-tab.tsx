@@ -56,7 +56,7 @@ export function StudentTimelineTab({ studentId }: { studentId: string }) {
                 <div className="flex justify-between gap-2">
                   <p className="text-sm font-medium">{item.title}</p>
                   <span className="text-xs text-muted-foreground shrink-0">
-                    {new Date(item.createdAt).toLocaleString()}
+                    {new Date(item.createdAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" })}
                   </span>
                 </div>
                 {item.description && <p className="text-xs text-muted-foreground mt-0.5 truncate">{item.description}</p>}

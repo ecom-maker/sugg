@@ -60,7 +60,7 @@ export function StudentConsentTab({ studentId }: { studentId: string }) {
                   <p className="text-sm font-medium">{CONSENT_LABELS[type] ?? type}</p>
                   {c && (
                     <p className="text-xs text-muted-foreground">
-                      {c.consentSource} · {new Date(c.capturedAt).toLocaleDateString()}
+                      {c.consentSource} · {new Date(c.capturedAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}
                       {c.capturedBy && ` · ${c.capturedBy.fullName}`}
                     </p>
                   )}

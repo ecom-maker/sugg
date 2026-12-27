@@ -565,7 +565,7 @@ export async function scheduleFollowup(data: {
 
     // Surface the follow-up (and its note) in the Notes section too, so it is
     // visible on the lead where users look for notes.
-    const whenLabel = data.dueAt.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+    const whenLabel = data.dueAt.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" });
     const noteSuffix = data.description?.trim() ? ` — ${data.description.trim()}` : "";
     await tx.leadNote.create({
       data: {
