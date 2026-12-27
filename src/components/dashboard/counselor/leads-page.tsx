@@ -32,6 +32,7 @@ interface Lead {
     city: string | null;
     interestedCourse: string | null;
     source: LeadSource;
+    shortlistedCollege: string | null;
   };
   assignedTo: { fullName: string } | null;
   _count: { notes: number; followups: number };
@@ -162,14 +163,17 @@ export function LeadsPage({ leads, boardLeads, total, page, limit, searchParams 
                     >
                       {lead.student.name}
                     </Link>
+                    <Badge variant="outline" className="text-xs">
+                      {sourceLabels[lead.student.source]}
+                    </Badge>
                     <span
                       className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${statusConfig.bgColor} ${statusConfig.color}`}
                     >
                       {statusConfig.label}
+                      {lead.status === "COLLEGE_SHORTLISTED" && lead.student.shortlistedCollege
+                        ? `: ${lead.student.shortlistedCollege}`
+                        : ""}
                     </span>
-                    <Badge variant="outline" className="text-xs">
-                      {sourceLabels[lead.student.source]}
-                    </Badge>
                   </div>
                   <div className="flex items-center gap-3 mt-0.5 text-sm text-muted-foreground">
                     {lead.code && <span className="font-mono text-xs">{lead.code}</span>}
