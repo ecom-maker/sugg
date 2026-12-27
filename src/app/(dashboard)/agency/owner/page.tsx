@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { Building2, Users, TrendingUp, DollarSign, Trophy, BarChart3 } from "lucide-react";
 import Link from "next/link";
 import { OnboardingChecklist } from "@/components/agency/onboarding-checklist";
+import { getAgencyLeadWhere } from "@/lib/agency-access";
 
 export const metadata: Metadata = { title: "Agency Owner Dashboard" };
 
@@ -26,7 +27,11 @@ export default async function AgencyOwnerDashboard() {
 
   const branches = agency?.branches ?? [];
   const totalStudents = branches.reduce((s, b) => s + b._count.students, 0);
-  const totalLeads = branches.reduce((s, b) => s + b._count.leads, 0);
+  // Count agency-wide leads the same way the Leads page does (branch-less leads
+  // included), not just the sum of per-branch counts.
+  const totalLeads = await prisma.lead.count({
+    where: { ...(await getAgencyLeadWhere(user)), isCurrent: true } as never,
+  });
   const totalAdmissions = await prisma.application.count({
     where: { branch: { agencyId: agency?.id ?? "" }, status: "ENROLLED" },
   });
