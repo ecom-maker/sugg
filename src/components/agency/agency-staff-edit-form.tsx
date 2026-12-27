@@ -5,13 +5,6 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Loader2 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { updateAgencyStaff } from "@/actions/agency-staff";
@@ -36,8 +29,7 @@ export function AgencyStaffEditForm({ staff }: Props) {
   const [saving, setSaving] = useState(false);
   const [fullName, setFullName] = useState(staff.fullName);
   const [phone, setPhone] = useState(staff.phone ?? "");
-  // Branch is managed elsewhere; preserve the current assignment on save.
-  const [isActive, setIsActive] = useState(staff.isActive);
+  // Branch and status are managed elsewhere; preserve current values on save.
 
   const save = async () => {
     if (fullName.trim().length < 2) {
@@ -51,7 +43,7 @@ export function AgencyStaffEditForm({ staff }: Props) {
         fullName: fullName.trim(),
         phone: phone.trim() || null,
         branchId: staff.branchId,
-        isActive,
+        isActive: staff.isActive,
       });
       if (res?.error) {
         toast({ title: "Error", description: res.error, variant: "destructive" });
@@ -82,24 +74,9 @@ export function AgencyStaffEditForm({ staff }: Props) {
           <Input value={staff.email} readOnly disabled />
           <p className="text-xs text-muted-foreground">The login email can&apos;t be changed here.</p>
         </div>
-        <div className="space-y-1.5">
+        <div className="space-y-1.5 sm:col-span-2">
           <Label>Phone</Label>
           <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 98xxxxxxxx" />
-        </div>
-        <div className="space-y-1.5">
-          <Label>Status</Label>
-          <Select
-            value={isActive ? "active" : "inactive"}
-            onValueChange={(v) => setIsActive(v === "active")}
-            disabled={staff.isOwner}
-          >
-            <SelectTrigger><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="active">Active</SelectItem>
-              <SelectItem value="inactive">Inactive</SelectItem>
-            </SelectContent>
-          </Select>
-          {staff.isOwner && <p className="text-xs text-muted-foreground">The agency owner can&apos;t be deactivated.</p>}
         </div>
       </div>
 
