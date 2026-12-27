@@ -8,6 +8,7 @@ import { ArrowLeft } from "lucide-react";
 import { AgencyStaffEditForm } from "@/components/agency/agency-staff-edit-form";
 import { AgencyStaffStatusControl } from "@/components/agency/agency-staff-status-control";
 import { ChangeHistory } from "@/components/shared/change-history";
+import { resolveAuditNames } from "@/lib/audit-names";
 
 export const metadata: Metadata = { title: "Edit Staff" };
 
@@ -37,6 +38,7 @@ export default async function EditAgencyStaffPage({
     take: 50,
     select: { id: true, action: true, oldValue: true, newValue: true, createdAt: true, user: { select: { fullName: true, email: true } } },
   });
+  const nameMap = await resolveAuditNames(history);
 
   return (
     <div className="p-6 space-y-4 max-w-2xl">
@@ -66,7 +68,7 @@ export default async function EditAgencyStaffPage({
             : undefined
         }
       />
-      <ChangeHistory entries={history} title="Change history" />
+      <ChangeHistory entries={history} title="Change history" nameMap={nameMap} />
     </div>
   );
 }

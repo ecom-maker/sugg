@@ -11,6 +11,7 @@ import { ArrowLeft, Mail, Phone, GraduationCap, MapPin, History, Pencil } from "
 import { AgencyLeadActions } from "@/components/agency/agency-lead-actions";
 import { LeadActions } from "@/components/leads/lead-actions";
 import { ChangeHistory } from "@/components/shared/change-history";
+import { resolveAuditNames } from "@/lib/audit-names";
 import type { LeadStatus } from "@/types";
 
 export const metadata: Metadata = { title: "Lead" };
@@ -55,6 +56,7 @@ export default async function AgencyLeadDetailPage({ params }: { params: Promise
     take: 50,
     select: { id: true, action: true, oldValue: true, newValue: true, createdAt: true, user: { select: { fullName: true, email: true } } },
   });
+  const nameMap = await resolveAuditNames(history);
 
   // Counselor options for reassignment (owner/admin: whole agency; branch
   // manager: own branch). Counselors cannot reassign.
@@ -154,7 +156,7 @@ export default async function AgencyLeadDetailPage({ params }: { params: Promise
             )}
           </div>
 
-          <ChangeHistory entries={history} title="Change history" />
+          <ChangeHistory entries={history} title="Change history" nameMap={nameMap} />
 
           <div className="rounded-lg border bg-card p-5 space-y-3">
             <h2 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground">

@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import { UniversityDetailView } from "@/components/university/university-detail";
 import { ChangeHistory } from "@/components/shared/change-history";
+import { resolveAuditNames } from "@/lib/audit-names";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
@@ -50,6 +51,7 @@ export default async function UniversityDetailPage({
         select: { id: true, action: true, oldValue: true, newValue: true, createdAt: true, user: { select: { fullName: true, email: true } } },
       })
     : [];
+  const nameMap = await resolveAuditNames(history);
 
   return (
     <div className="p-6 space-y-4">
@@ -60,7 +62,7 @@ export default async function UniversityDetailPage({
         </Link>
       </Button>
       <UniversityDetailView university={university} canManage={canManage} />
-      {canManage && <ChangeHistory entries={history} />}
+      {canManage && <ChangeHistory entries={history} nameMap={nameMap} />}
     </div>
   );
 }
