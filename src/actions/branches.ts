@@ -27,24 +27,20 @@ interface CreateBranchData {
   phone?: string;
   email?: string;
   address?: string;
+  /** Super Admin specifies which agency the branch belongs to. */
+  agencyId?: string;
 }
 
 export async function createBranch(data: CreateBranchData) {
   const user = await getAuthUser();
-  if (!user || !["AGENCY_OWNER", "AGENCY_ADMIN", "SUPER_ADMIN"].includes(user.role)) {
+  // Only Super Admin can create agency branches.
+  if (!user || user.role !== "SUPER_ADMIN") {
     return { error: "Unauthorized" };
   }
 
-  const agency = await prisma.agency.findFirst({
-    where: {
-      OR: [
-        { owner: { supabaseId: user.supabaseId } },
-        { agencyUsers: { some: { user: { supabaseId: user.supabaseId } } } },
-      ],
-    },
-  });
-
-  if (!agency) return { error: "No agency found for your account" };
+  if (!data.agencyId) return { error: "No agency specified" };
+  const agency = await prisma.agency.findUnique({ where: { id: data.agencyId } });
+  if (!agency) return { error: "Agency not found" };
 
   const existing = await prisma.agencyBranch.findUnique({
     where: { branchCode: data.branchCode.toUpperCase() },
@@ -67,6 +63,7 @@ export async function createBranch(data: CreateBranchData) {
   });
 
   revalidatePath("/agency/branches");
+  revalidatePath(`/admin/agencies/${agency.id}`);
   return { branch };
 }
 

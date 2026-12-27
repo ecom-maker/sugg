@@ -5,7 +5,7 @@ import { requireRole } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Pencil, Mail, Phone, Globe, MapPin, Building2, Hash } from "lucide-react";
+import { ArrowLeft, Pencil, Mail, Phone, Globe, MapPin, Building2, Hash, Plus } from "lucide-react";
 import { MapToBranch } from "@/components/agencies/map-to-branch";
 import { AgencyApprovalActions } from "@/components/agencies/agency-approval-actions";
 import { AgencyLoginCredentials } from "@/components/agencies/agency-login-credentials";
@@ -214,6 +214,11 @@ export default async function AgencyDetailPage({
               <Building2 className="w-4 h-4 text-muted-foreground" />
               <h2 className="font-semibold">Agency branches</h2>
               <span className="text-xs text-muted-foreground">({agency.branches.length})</span>
+              <Button asChild size="sm" variant="outline" className="ml-auto gap-1">
+                <Link href={`/agency/branches/new?agencyId=${agency.id}`}>
+                  <Plus className="w-3.5 h-3.5" /> New branch
+                </Link>
+              </Button>
             </div>
             {agency.branches.length === 0 ? (
               <p className="text-sm text-muted-foreground py-2">No branches yet.</p>
