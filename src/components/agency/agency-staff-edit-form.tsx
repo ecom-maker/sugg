@@ -5,9 +5,21 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Loader2 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { updateAgencyStaff } from "@/actions/agency-staff";
+import { OWNER_ASSIGNABLE_ROLES, AGENCY_ROLE_LABELS, type AgencyAssignableRole } from "@/lib/agency-roles";
+
+const prettyRole = (r: string) =>
+  AGENCY_ROLE_LABELS[r as AgencyAssignableRole] ??
+  r.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
 
 export interface StaffEditData {
   userId: string;
@@ -29,7 +41,12 @@ export function AgencyStaffEditForm({ staff }: Props) {
   const [saving, setSaving] = useState(false);
   const [fullName, setFullName] = useState(staff.fullName);
   const [phone, setPhone] = useState(staff.phone ?? "");
+  const [role, setRole] = useState(staff.role);
   // Branch and status are managed elsewhere; preserve current values on save.
+
+  // Assignable roles, plus the member's current role if it isn't one of them
+  // (e.g. an existing Manager) so the dropdown shows where they stand.
+  const roleOptions = Array.from(new Set<string>([staff.role, ...OWNER_ASSIGNABLE_ROLES]));
 
   const save = async () => {
     if (fullName.trim().length < 2) {
@@ -44,6 +61,7 @@ export function AgencyStaffEditForm({ staff }: Props) {
         phone: phone.trim() || null,
         branchId: staff.branchId,
         isActive: staff.isActive,
+        role,
       });
       if (res?.error) {
         toast({ title: "Error", description: res.error, variant: "destructive" });
@@ -74,9 +92,23 @@ export function AgencyStaffEditForm({ staff }: Props) {
           <Input value={staff.email} readOnly disabled />
           <p className="text-xs text-muted-foreground">The login email can&apos;t be changed here.</p>
         </div>
-        <div className="space-y-1.5 sm:col-span-2">
+        <div className="space-y-1.5">
           <Label>Phone</Label>
           <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 98xxxxxxxx" />
+        </div>
+        <div className="space-y-1.5">
+          <Label>Role</Label>
+          <Select value={role} onValueChange={setRole} disabled={staff.isOwner}>
+            <SelectTrigger><SelectValue /></SelectTrigger>
+            <SelectContent>
+              {roleOptions.map((r) => (
+                <SelectItem key={r} value={r} disabled={!OWNER_ASSIGNABLE_ROLES.includes(r as AgencyAssignableRole)}>
+                  {prettyRole(r)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {staff.isOwner && <p className="text-xs text-muted-foreground">The agency owner&apos;s role can&apos;t be changed.</p>}
         </div>
       </div>
 
