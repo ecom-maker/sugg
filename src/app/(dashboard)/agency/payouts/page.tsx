@@ -4,7 +4,7 @@ import { requireRole } from "@/lib/auth";
 export const metadata: Metadata = { title: "Payouts" };
 
 export default async function AgencyPayoutsPage() {
-  await requireRole(["AGENCY_ADMIN"]);
+  await requireRole(["AGENCY_OWNER", "AGENCY_ADMIN"]);
 
   return (
     <div className="p-6 space-y-6">
