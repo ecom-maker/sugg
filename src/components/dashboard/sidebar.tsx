@@ -218,6 +218,7 @@ function getNavSections(role: AuthUser["role"]): NavSection[] {
         title: "Finance",
         items: [
           { title: "Commissions", href: "/agency/commissions", icon: DollarSign },
+          { title: "Counselor Commissions", href: "/agency/counselor-commissions", icon: DollarSign },
           { title: "Payouts", href: "/agency/payouts", icon: DollarSign },
         ],
       },
@@ -263,6 +264,7 @@ function getNavSections(role: AuthUser["role"]): NavSection[] {
         title: "Finance",
         items: [
           { title: "Commissions", href: "/agency/commissions", icon: DollarSign },
+          { title: "Counselor Commissions", href: "/agency/counselor-commissions", icon: DollarSign },
         ],
       },
       {

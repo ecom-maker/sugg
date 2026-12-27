@@ -102,6 +102,10 @@ export async function createCommissionTransaction(params: {
     data: {
       applicationId: params.applicationId,
       agencyId: application.student.referral?.agencyId ?? null,
+      // Credit the agency counselor who referred the student, for internal
+      // counselor-commission tracking.
+      counselorId: application.student.referral?.referredById ?? null,
+      branchId: application.student.branchId ?? null,
       collegeId: application.collegeId,
       type,
       tuitionAmount: params.tuitionAmount,
