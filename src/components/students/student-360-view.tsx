@@ -116,22 +116,53 @@ export function Student360View({
     <div className="space-y-6">
       {/* Header */}
       {embedded ? (
-        <div className="rounded-xl border bg-muted/30 p-4 space-y-3">
-          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
-              <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" aria-hidden="true" />
-                <dt className="sr-only">Region</dt>
-                <dd>{header.geoBreadcrumb.length > 0 ? header.geoBreadcrumb.join(" → ") : <span className="text-muted-foreground">Region not set</span>}</dd>
+        <div className="rounded-xl border bg-muted/30 p-4 space-y-4">
+          {/* Quick actions toolbar */}
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" size="sm" asChild>
+              <Link href={`/counselor/whatsapp?student=${studentId}`}><MessageSquare className="w-4 h-4 mr-1" aria-hidden="true" />WhatsApp</Link>
+            </Button>
+            <Button variant="outline" size="sm" asChild>
+              <a href={`tel:${header.mobile}`}><PhoneCall className="w-4 h-4 mr-1" aria-hidden="true" />Log Call</a>
+            </Button>
+            {noteHref ? (
+              <Button variant="outline" size="sm" asChild>
+                <a href={noteHref}><StickyNote className="w-4 h-4 mr-1" aria-hidden="true" />Add Note</a>
+              </Button>
+            ) : (
+              <Button variant="outline" size="sm"><StickyNote className="w-4 h-4 mr-1" aria-hidden="true" />Add Note</Button>
+            )}
+            {followUpLeadId ? (
+              <ScheduleFollowupDialog leadId={followUpLeadId} />
+            ) : followUpHref ? (
+              <Button variant="outline" size="sm" asChild>
+                <a href={followUpHref}><Calendar className="w-4 h-4 mr-1" aria-hidden="true" />Follow-up</a>
+              </Button>
+            ) : (
+              <Button variant="outline" size="sm"><Calendar className="w-4 h-4 mr-1" aria-hidden="true" />Follow-up</Button>
+            )}
+          </div>
+
+          {/* Key facts */}
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm border-t pt-4">
+            <div className="flex items-start gap-2">
+              <MapPin className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" aria-hidden="true" />
+              <div className="min-w-0">
+                <dt className="text-xs text-muted-foreground">Region</dt>
+                <dd className="break-words">{header.geoBreadcrumb.length > 0 ? header.geoBreadcrumb.join(" → ") : <span className="text-muted-foreground">Not set</span>}</dd>
               </div>
-              <div className="flex items-start gap-2">
-                <User className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" aria-hidden="true" />
-                <dt className="sr-only">Counselor</dt>
-                <dd>{header.counselor ? <>Counselor: <span className="font-medium">{header.counselor.fullName}</span></> : <span className="text-muted-foreground">No counselor on profile</span>}</dd>
+            </div>
+            <div className="flex items-start gap-2">
+              <User className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" aria-hidden="true" />
+              <div className="min-w-0">
+                <dt className="text-xs text-muted-foreground">Counselor</dt>
+                <dd className="break-words">{header.counselor ? <span className="font-medium">{header.counselor.fullName}</span> : <span className="text-muted-foreground">None</span>}</dd>
               </div>
-              <div className="flex items-start gap-2">
-                <Building2 className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" aria-hidden="true" />
-                <dt className="sr-only">Agency and branch</dt>
+            </div>
+            <div className="flex items-start gap-2">
+              <Building2 className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" aria-hidden="true" />
+              <div className="min-w-0">
+                <dt className="text-xs text-muted-foreground">Agency &amp; branch</dt>
                 <dd className="flex flex-wrap gap-1.5">
                   {header.agency || header.branch ? (
                     <>
@@ -143,39 +174,19 @@ export function Student360View({
                   )}
                 </dd>
               </div>
-              <div className="flex items-start gap-2">
-                <FileText className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" aria-hidden="true" />
-                <dt className="sr-only">Documents</dt>
-                <dd>{header.documentCount} document{header.documentCount === 1 ? "" : "s"} on file</dd>
-              </div>
-            </dl>
-            <div className="flex flex-wrap gap-2 shrink-0">
-              <Button variant="outline" size="sm" asChild>
-                <Link href={`/counselor/whatsapp?student=${studentId}`}><MessageSquare className="w-4 h-4 mr-1" aria-hidden="true" />WhatsApp</Link>
-              </Button>
-              <Button variant="outline" size="sm" asChild>
-                <a href={`tel:${header.mobile}`}><PhoneCall className="w-4 h-4 mr-1" aria-hidden="true" />Log Call</a>
-              </Button>
-              {noteHref ? (
-                <Button variant="outline" size="sm" asChild>
-                  <a href={noteHref}><StickyNote className="w-4 h-4 mr-1" aria-hidden="true" />Add Note</a>
-                </Button>
-              ) : (
-                <Button variant="outline" size="sm"><StickyNote className="w-4 h-4 mr-1" aria-hidden="true" />Add Note</Button>
-              )}
-              {followUpLeadId ? (
-                <ScheduleFollowupDialog leadId={followUpLeadId} />
-              ) : followUpHref ? (
-                <Button variant="outline" size="sm" asChild>
-                  <a href={followUpHref}><Calendar className="w-4 h-4 mr-1" aria-hidden="true" />Follow-up</a>
-                </Button>
-              ) : (
-                <Button variant="outline" size="sm"><Calendar className="w-4 h-4 mr-1" aria-hidden="true" />Follow-up</Button>
-              )}
             </div>
-          </div>
+            <div className="flex items-start gap-2">
+              <FileText className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" aria-hidden="true" />
+              <div className="min-w-0">
+                <dt className="text-xs text-muted-foreground">Documents</dt>
+                <dd>{header.documentCount} on file</dd>
+              </div>
+            </div>
+          </dl>
+
+          {/* Consents */}
           {Object.keys(header.consents).length > 0 && (
-            <div>
+            <div className="border-t pt-4">
               <p className="text-xs font-medium text-muted-foreground mb-1.5 flex items-center gap-1"><Shield className="w-3.5 h-3.5" aria-hidden="true" />Consents</p>
               <ul className="flex flex-wrap gap-1.5">
                 {Object.entries(header.consents).map(([key, ok]) => (
