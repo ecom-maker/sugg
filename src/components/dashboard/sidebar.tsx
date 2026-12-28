@@ -24,6 +24,7 @@ import {
   Briefcase,
   Contact,
   ChevronRight,
+  UserCog,
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -89,6 +90,7 @@ function getNavSections(role: AuthUser["role"]): NavSection[] {
       {
         title: "Platform",
         items: [
+          { title: "Users", href: "/admin/users", icon: UserCog },
           { title: "Analytics", href: "/admin/analytics", icon: BarChart3 },
           { title: "Hierarchy", href: "/admin/hierarchy", icon: GitBranch },
           { title: "Commission Report", href: "/admin/commission-report", icon: DollarSign },
