@@ -26,6 +26,7 @@ import {
   ChevronRight,
   UserCog,
   Bug,
+  ToggleRight,
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -97,6 +98,7 @@ function getNavSections(role: AuthUser["role"]): NavSection[] {
           { title: "Commission Report", href: "/admin/commission-report", icon: DollarSign },
           { title: "Notifications", href: "/admin/notifications", icon: Bell },
           { title: "Error Log", href: "/admin/errors", icon: Bug },
+          { title: "Feature Flags", href: "/admin/flags", icon: ToggleRight },
           { title: "Audit Logs", href: "/admin/audit-logs", icon: ClipboardList },
           { title: "Settings", href: "/admin/settings", icon: Settings },
         ],

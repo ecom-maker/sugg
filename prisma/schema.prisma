@@ -1658,3 +1658,19 @@ model ErrorLog {
   @@index([createdAt])
   @@map("error_logs")
 }
+
+// ─── Feature flags ──────────────────────────────────────────────────────────
+// Super Admin feature toggles. The canonical set of flags lives in code
+// (src/lib/feature-flags.ts); this table stores only each flag's on/off state
+// plus who last changed it. A missing row means "use the registry default", and
+// a missing table fails OPEN to the default, so a flag read never breaks a page.
+model FeatureFlag {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  enabled   Boolean  @default(false)
+  updatedBy String?  @map("updated_by")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("feature_flags")
+}
