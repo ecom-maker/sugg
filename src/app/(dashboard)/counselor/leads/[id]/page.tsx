@@ -27,5 +27,14 @@ export default async function CounselorLeadDetailPage({ params }: { params: Prom
   });
   const nameMap = await resolveAuditNames(history);
 
-  return <CounselorLeadDetailView lead={lead} history={history} nameMap={nameMap} canEdit={access.canEdit} />;
+  return (
+    <CounselorLeadDetailView
+      lead={lead}
+      history={history}
+      nameMap={nameMap}
+      canEdit={access.canEdit}
+      leadsHref="/counselor/leads"
+      whatsappHref={`/counselor/whatsapp?student=${lead.student.id}`}
+    />
+  );
 }

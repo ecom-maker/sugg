@@ -188,6 +188,9 @@ export function CounselorLeadDetailView({
   canEdit,
   now = new Date(),
   profileData,
+  leadsHref = "/counselor/leads",
+  whatsappHref,
+  headerExtra,
 }: {
   lead: LeadDetail;
   history: ChangeLogEntry[];
@@ -196,6 +199,13 @@ export function CounselorLeadDetailView({
   now?: Date;
   /** Optional pre-fetched student profile for the embedded 360 view. */
   profileData?: ProfileData;
+  /** Where the breadcrumb "Leads" link points (role-specific). */
+  leadsHref?: string;
+  /** Full WhatsApp href for the quick action; when omitted the button is hidden. */
+  whatsappHref?: string;
+  /** Role-specific control cards rendered in the sidebar, below the status card
+   * (e.g. admin branch-assignment, agency counselor reassignment). */
+  headerExtra?: React.ReactNode;
 }) {
   const access = { canEdit };
   const s = lead.student;
@@ -213,7 +223,7 @@ export function CounselorLeadDetailView({
     <div className="mx-auto max-w-7xl space-y-6 pb-16">
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-sm text-muted-foreground">
-        <Link href="/counselor/leads" className="hover:text-foreground hover:underline underline-offset-4">
+        <Link href={leadsHref} className="hover:text-foreground hover:underline underline-offset-4">
           Leads
         </Link>
         <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -258,11 +268,13 @@ export function CounselorLeadDetailView({
                     <PhoneCall className="w-4 h-4" aria-hidden="true" /> Call
                   </a>
                 </Button>
-                <Button size="sm" variant="outline" className="rounded-full gap-1.5" asChild>
-                  <Link href={`/counselor/whatsapp?student=${s.id}`}>
-                    <MessageSquare className="w-4 h-4" aria-hidden="true" /> WhatsApp
-                  </Link>
-                </Button>
+                {whatsappHref && (
+                  <Button size="sm" variant="outline" className="rounded-full gap-1.5" asChild>
+                    <Link href={whatsappHref}>
+                      <MessageSquare className="w-4 h-4" aria-hidden="true" /> WhatsApp
+                    </Link>
+                  </Button>
+                )}
                 {s.email && (
                   <Button size="sm" variant="outline" className="rounded-full gap-1.5" asChild>
                     <a href={`mailto:${s.email}`}>
@@ -347,6 +359,8 @@ export function CounselorLeadDetailView({
               <p className="text-sm text-muted-foreground">You can view this lead, but you can&apos;t change its status.</p>
             )}
           </section>
+
+          {headerExtra && <div className="space-y-6">{headerExtra}</div>}
 
           <section id="lead-details" aria-labelledby="details-heading" className="scroll-mt-6 rounded-2xl border bg-card p-6 shadow-sm">
             <h2 id="details-heading" className="text-lg font-semibold mb-4">Lead details</h2>
@@ -529,3 +543,6 @@ export function CounselorLeadDetailView({
     </div>
   );
 }
+
+// Shared lead-detail layout, used by the counselor, agency and admin lead pages.
+export { CounselorLeadDetailView as LeadDetailView };
