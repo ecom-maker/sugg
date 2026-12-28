@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { requireAuth } from "@/lib/auth";
 import { getAgencyApprovalState, isAgencyBlocked } from "@/lib/agency-access";
 import { DashboardLayout } from "@/components/dashboard/layout";
+import { ImpersonationBanner } from "@/components/dashboard/impersonation-banner";
 import { CollegeTermsGate } from "@/components/college/terms-gate";
 import { AgencyTermsGate } from "@/components/agency/terms-gate";
 import { prisma } from "@/lib/prisma";
@@ -43,6 +44,7 @@ export default async function DashboardRootLayout({
 
   return (
     <DashboardLayout user={user}>
+      {user.impersonatedBy && <ImpersonationBanner viewingAs={user.fullName} />}
       {children}
       {termsGate}
     </DashboardLayout>

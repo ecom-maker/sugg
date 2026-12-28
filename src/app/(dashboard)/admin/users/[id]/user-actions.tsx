@@ -2,10 +2,11 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { KeyRound, Ban, ShieldCheck } from "lucide-react";
+import { KeyRound, Ban, ShieldCheck, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/hooks/use-toast";
 import { sendPasswordReset, setUserBlocked } from "@/actions/admin-users";
+import { startImpersonation } from "@/actions/impersonation";
 
 export function UserActions({
   userId,
@@ -44,8 +45,22 @@ export function UserActions({
       router.refresh();
     });
 
+  const viewAs = () =>
+    startTransition(async () => {
+      const res = await startImpersonation(userId);
+      // On success the action redirects; a return value means it failed.
+      if (res && "error" in res) {
+        toast({ title: "Couldn't start", description: res.error, variant: "destructive" });
+      }
+    });
+
   return (
     <div className="flex flex-wrap items-center gap-2">
+      {!isSelf && (
+        <Button variant="outline" size="sm" className="gap-1.5" onClick={viewAs} disabled={pending}>
+          <Eye className="h-4 w-4" aria-hidden="true" /> View as (read-only)
+        </Button>
+      )}
       <Button variant="outline" size="sm" className="gap-1.5" onClick={reset} disabled={pending}>
         <KeyRound className="h-4 w-4" aria-hidden="true" /> Send password reset
       </Button>

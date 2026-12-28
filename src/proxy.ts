@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { IMPERSONATE_COOKIE } from "@/lib/impersonation";
 
 const publicRoutes = [
   "/login",
@@ -71,6 +72,24 @@ export async function proxy(request: NextRequest) {
   const user = claimsData?.claims?.sub ? { id: claimsData.claims.sub } : null;
 
   const { pathname } = request.nextUrl;
+
+  // Read-only enforcement for Super Admin "view as": while the impersonation
+  // cookie is set, reject every mutating request (server actions are POSTs;
+  // API writes are non-GET). Safe methods — including the GET exit route
+  // /api/impersonate/stop — pass through, so the admin can always leave. The
+  // cookie only ever exists in the impersonating admin's own browser, so this
+  // never affects other users or external webhooks.
+  if (request.cookies.get(IMPERSONATE_COOKIE)?.value) {
+    const method = request.method.toUpperCase();
+    if (method !== "GET" && method !== "HEAD" && method !== "OPTIONS") {
+      return new NextResponse(
+        JSON.stringify({
+          error: "Read-only: you are viewing as another user. Exit impersonation to make changes.",
+        }),
+        { status: 403, headers: { "content-type": "application/json" } }
+      );
+    }
+  }
 
   // API webhook routes - always allow
   if (pathname.startsWith("/api/whatsapp/webhook")) {
