@@ -1637,3 +1637,24 @@ model Employee {
   @@index([branchId])
   @@map("employees")
 }
+
+// ─── Platform error log ────────────────────────────────────────────────────
+// Server-side errors captured by instrumentation (onRequestError) plus any
+// explicitly reported errors. Stored standalone (no FK) with a denormalised
+// user_id / user_email so the Super Admin viewer can show "who hit it" without
+// a join and without ever touching the users table during error handling.
+model ErrorLog {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now()) @map("created_at")
+  message   String
+  stack     String?
+  digest    String?
+  url       String?
+  method    String?
+  source    String?  @default("server")
+  userId    String?  @map("user_id")
+  userEmail String?  @map("user_email")
+
+  @@index([createdAt])
+  @@map("error_logs")
+}
