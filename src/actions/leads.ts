@@ -21,7 +21,15 @@ import type { LeadStatus } from "@/types";
  */
 export async function updateLeadDetails(
   leadId: string,
-  input: { budget?: string | null; budgetMin?: string | null; interestedCourse?: string | null; preferredCollege?: string | null }
+  input: {
+    budget?: string | null;
+    budgetMin?: string | null;
+    interestedCourse?: string | null;
+    preferredCollege?: string | null;
+    email?: string | null;
+    city?: string | null;
+    qualification?: string | null;
+  }
 ) {
   const user = await requireAuth();
 
@@ -29,7 +37,7 @@ export async function updateLeadDetails(
     where: { id: leadId },
     select: {
       id: true, studentId: true, assignedToId: true, suggBranchId: true,
-      student: { select: { budget: true, budgetMin: true, interestedCourse: true, preferredCollege: true } },
+      student: { select: { budget: true, budgetMin: true, interestedCourse: true, preferredCollege: true, email: true, city: true, qualification: true } },
     },
   });
   if (!lead) return { error: "Lead not found" };
@@ -73,6 +81,31 @@ export async function updateLeadDetails(
       data.preferredCollege = next;
       oldValue.preferredCollege = lead.student.preferredCollege;
       newValue.preferredCollege = next;
+    }
+  }
+  if (input.email !== undefined) {
+    const next = input.email?.trim() || null;
+    if (next && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(next)) return { error: "Enter a valid email address" };
+    if (next !== (lead.student.email || null)) {
+      data.email = next;
+      oldValue.email = lead.student.email;
+      newValue.email = next;
+    }
+  }
+  if (input.city !== undefined) {
+    const next = input.city?.trim() || null;
+    if (next !== (lead.student.city || null)) {
+      data.city = next;
+      oldValue.city = lead.student.city;
+      newValue.city = next;
+    }
+  }
+  if (input.qualification !== undefined) {
+    const next = input.qualification?.trim() || null;
+    if (next !== (lead.student.qualification || null)) {
+      data.qualification = next;
+      oldValue.qualification = lead.student.qualification;
+      newValue.qualification = next;
     }
   }
 
