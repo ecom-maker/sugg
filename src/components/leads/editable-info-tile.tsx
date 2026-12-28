@@ -20,7 +20,7 @@ type Field = "email" | "city" | "qualification";
 export function EditableInfoTile({
   studentId,
   field,
-  icon: Icon,
+  icon,
   label,
   value,
   editValue,
@@ -32,7 +32,10 @@ export function EditableInfoTile({
 }: {
   studentId: string;
   field: Field;
-  icon: React.ElementType;
+  /** Pre-rendered icon element — must be a ReactNode, NOT a component function
+   * (a Server Component cannot pass a function/component across to this Client
+   * Component). Callers pass e.g. <Mail className="w-4 h-4 ..." />. */
+  icon: React.ReactNode;
   label: string;
   /** What to show when not editing (e.g. "Bangalore, India"). */
   value?: string | null;
@@ -75,7 +78,7 @@ export function EditableInfoTile({
   return (
     <div className="flex items-start gap-3 rounded-xl border p-4">
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted">
-        <Icon className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
+        {icon}
       </span>
       <div className="min-w-0 flex-1">
         <dt className="text-xs text-muted-foreground">{label}</dt>
