@@ -12,6 +12,7 @@ import { AgencyLeadActions } from "@/components/agency/agency-lead-actions";
 import { LeadActions } from "@/components/leads/lead-actions";
 import { ChangeHistory } from "@/components/shared/change-history";
 import { Student360View } from "@/components/students/student-360-view";
+import { EditableInfoTile } from "@/components/leads/editable-info-tile";
 import { resolveAuditNames } from "@/lib/audit-names";
 import type { LeadStatus } from "@/types";
 
@@ -118,16 +119,50 @@ export default async function AgencyLeadDetailPage({ params }: { params: Promise
         <div className="lg:col-span-2 space-y-6">
           <div className="rounded-lg border bg-card p-5 space-y-3">
             <h2 className="font-semibold">Student details</h2>
-            <div className="grid gap-3 sm:grid-cols-2 text-sm text-muted-foreground">
-              <div className="flex items-center gap-2"><Phone className="w-4 h-4" /> {lead.student.mobile}</div>
-              {lead.student.email && <div className="flex items-center gap-2"><Mail className="w-4 h-4" /> {lead.student.email}</div>}
-              {lead.student.interestedCourse && (
-                <div className="flex items-center gap-2"><GraduationCap className="w-4 h-4" /> {lead.student.interestedCourse}</div>
-              )}
-              {(lead.student.city || lead.student.country) && (
-                <div className="flex items-center gap-2"><MapPin className="w-4 h-4" /> {[lead.student.city, lead.student.country].filter(Boolean).join(", ")}</div>
-              )}
-            </div>
+            <dl className="grid gap-3 sm:grid-cols-2">
+              <div className="flex items-start gap-3 rounded-xl border p-4">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted">
+                  <Phone className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <dt className="text-xs text-muted-foreground">Mobile</dt>
+                  <dd className="mt-0.5 text-sm font-medium truncate">{lead.student.mobile}</dd>
+                </div>
+              </div>
+              <EditableInfoTile
+                studentId={lead.student.id}
+                field="email"
+                icon={Mail}
+                label="Email"
+                value={lead.student.email}
+                editValue={lead.student.email}
+                canEdit={canEdit}
+                href={lead.student.email ? `mailto:${lead.student.email}` : undefined}
+                inputType="email"
+                placeholder="name@example.com"
+                copy
+              />
+              <EditableInfoTile
+                studentId={lead.student.id}
+                field="city"
+                icon={MapPin}
+                label="City"
+                value={[lead.student.city, lead.student.country].filter(Boolean).join(", ") || null}
+                editValue={lead.student.city}
+                canEdit={canEdit}
+                placeholder="City"
+              />
+              <EditableInfoTile
+                studentId={lead.student.id}
+                field="qualification"
+                icon={GraduationCap}
+                label="Qualification"
+                value={lead.student.qualification}
+                editValue={lead.student.qualification}
+                canEdit={canEdit}
+                placeholder="e.g. 12th / B.Tech"
+              />
+            </dl>
           </div>
 
           <div className="rounded-lg border bg-card p-5 space-y-3">

@@ -10,6 +10,7 @@ import { ChatScroll } from "./chat-scroll";
 import { AssignControls } from "./assign-controls";
 import { LeadActions } from "@/components/leads/lead-actions";
 import { Student360View } from "@/components/students/student-360-view";
+import { EditableField } from "@/components/leads/editable-field";
 
 export const metadata: Metadata = { title: "Student & Lead" };
 
@@ -222,11 +223,11 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
   const studentRows: [string, React.ReactNode][] = [
     ["Name", fmt(s.name)],
     ["Mobile", fmt(s.mobile)],
-    ["Email", fmt(s.email)],
-    ["City", fmt(s.city)],
+    ["Email", <EditableField key="email" studentId={s.id} field="email" value={s.email} inputType="email" placeholder="name@example.com" />],
+    ["City", <EditableField key="city" studentId={s.id} field="city" value={s.city} placeholder="City" />],
     ["Country", fmt(s.country)],
     ["Education level", fmt(s.educationLevel)],
-    ["Qualification", fmt(s.qualification)],
+    ["Qualification", <EditableField key="qualification" studentId={s.id} field="qualification" value={s.qualification} placeholder="e.g. 12th / B.Tech" />],
     ["Interested course", fmt(s.interestedCourse)],
     ["Preferred college", fmt(s.preferredCollege)],
     ["Preferred country", fmt(s.preferredCountry)],
