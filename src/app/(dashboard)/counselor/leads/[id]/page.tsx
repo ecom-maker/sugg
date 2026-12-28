@@ -14,34 +14,18 @@ export default async function CounselorLeadDetailPage({ params }: { params: Prom
   ]);
   const { id } = await params;
 
-  let lead, history, nameMap, access;
-  try {
-    lead = await prisma.lead.findUnique({ where: { id }, include: leadDetailInclude });
-    if (!lead) notFound();
+  const lead = await prisma.lead.findUnique({ where: { id }, include: leadDetailInclude });
+  if (!lead) notFound();
 
-    access = await resolveLeadAccess(user, lead);
-    if (!access.canView) redirect("/counselor/leads");
+  const access = await resolveLeadAccess(user, lead);
+  if (!access.canView) redirect("/counselor/leads");
 
-    history = await prisma.auditLog.findMany({
-      where: { resource: "lead", resourceId: id },
-      orderBy: { createdAt: "desc" },
-      select: { id: true, action: true, oldValue: true, newValue: true, createdAt: true, user: { select: { fullName: true, email: true } } },
-    });
-    nameMap = await resolveAuditNames(history);
-  } catch (err) {
-    // `notFound()`/`redirect()` throw control-flow errors — let them propagate.
-    const digest = (err as { digest?: string })?.digest;
-    if (typeof digest === "string" && (digest === "NEXT_NOT_FOUND" || digest.startsWith("NEXT_REDIRECT"))) throw err;
-    // Temporary diagnostic: surface the real data-loading error message.
-    return (
-      <div className="mx-auto max-w-3xl p-6 space-y-3">
-        <h1 className="text-lg font-semibold text-destructive">Lead data error (diagnostic)</h1>
-        <pre className="max-h-96 overflow-auto whitespace-pre-wrap break-words rounded bg-muted p-3 text-xs">
-          {(err as Error)?.stack || String(err)}
-        </pre>
-      </div>
-    );
-  }
+  const history = await prisma.auditLog.findMany({
+    where: { resource: "lead", resourceId: id },
+    orderBy: { createdAt: "desc" },
+    select: { id: true, action: true, oldValue: true, newValue: true, createdAt: true, user: { select: { fullName: true, email: true } } },
+  });
+  const nameMap = await resolveAuditNames(history);
 
   return <CounselorLeadDetailView lead={lead} history={history} nameMap={nameMap} canEdit={access.canEdit} />;
 }

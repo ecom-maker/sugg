@@ -392,7 +392,7 @@ export function CounselorLeadDetailView({
               <EditableInfoTile
                 studentId={s.id}
                 field="email"
-                icon={Mail}
+                icon={<Mail className="w-4 h-4 text-muted-foreground" aria-hidden="true" />}
                 label="Email"
                 value={s.email}
                 editValue={s.email}
@@ -405,7 +405,7 @@ export function CounselorLeadDetailView({
               <EditableInfoTile
                 studentId={s.id}
                 field="city"
-                icon={MapPin}
+                icon={<MapPin className="w-4 h-4 text-muted-foreground" aria-hidden="true" />}
                 label="City"
                 value={location}
                 editValue={s.city}
@@ -415,7 +415,7 @@ export function CounselorLeadDetailView({
               <EditableInfoTile
                 studentId={s.id}
                 field="qualification"
-                icon={GraduationCap}
+                icon={<GraduationCap className="w-4 h-4 text-muted-foreground" aria-hidden="true" />}
                 label="Qualification"
                 value={s.qualification}
                 editValue={s.qualification}

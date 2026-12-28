@@ -132,7 +132,7 @@ export default async function AgencyLeadDetailPage({ params }: { params: Promise
               <EditableInfoTile
                 studentId={lead.student.id}
                 field="email"
-                icon={Mail}
+                icon={<Mail className="w-4 h-4 text-muted-foreground" aria-hidden="true" />}
                 label="Email"
                 value={lead.student.email}
                 editValue={lead.student.email}
@@ -145,7 +145,7 @@ export default async function AgencyLeadDetailPage({ params }: { params: Promise
               <EditableInfoTile
                 studentId={lead.student.id}
                 field="city"
-                icon={MapPin}
+                icon={<MapPin className="w-4 h-4 text-muted-foreground" aria-hidden="true" />}
                 label="City"
                 value={[lead.student.city, lead.student.country].filter(Boolean).join(", ") || null}
                 editValue={lead.student.city}
@@ -155,7 +155,7 @@ export default async function AgencyLeadDetailPage({ params }: { params: Promise
               <EditableInfoTile
                 studentId={lead.student.id}
                 field="qualification"
-                icon={GraduationCap}
+                icon={<GraduationCap className="w-4 h-4 text-muted-foreground" aria-hidden="true" />}
                 label="Qualification"
                 value={lead.student.qualification}
                 editValue={lead.student.qualification}
