@@ -30,6 +30,7 @@ import { LeadNoteComposer } from "@/components/leads/lead-note-composer";
 import { LeadPreferencesCard } from "@/components/leads/lead-preferences-card";
 import { LeadPipeline } from "@/components/leads/lead-pipeline";
 import { CopyButton } from "@/components/leads/copy-button";
+import { EditableInfoTile } from "@/components/leads/editable-info-tile";
 import { ExpectedClosingDateRow } from "@/components/leads/expected-closing-date-row";
 import { ChangeHistory, type ChangeLogEntry } from "@/components/shared/change-history";
 import { Student360View, type ProfileData } from "@/components/students/student-360-view";
@@ -388,9 +389,39 @@ export function CounselorLeadDetailView({
             <p className="text-sm text-muted-foreground mb-5">Contact and background</p>
             <dl className="grid gap-3 sm:grid-cols-2">
               <InfoTile icon={Phone} label="Mobile" value={s.mobile} href={`tel:${s.mobile}`} copy />
-              <InfoTile icon={Mail} label="Email" value={s.email} href={s.email ? `mailto:${s.email}` : undefined} copy />
-              <InfoTile icon={MapPin} label="City" value={location} />
-              <InfoTile icon={GraduationCap} label="Qualification" value={s.qualification} />
+              <EditableInfoTile
+                leadId={lead.id}
+                field="email"
+                icon={Mail}
+                label="Email"
+                value={s.email}
+                editValue={s.email}
+                canEdit={access.canEdit}
+                href={s.email ? `mailto:${s.email}` : undefined}
+                inputType="email"
+                placeholder="name@example.com"
+                copy
+              />
+              <EditableInfoTile
+                leadId={lead.id}
+                field="city"
+                icon={MapPin}
+                label="City"
+                value={location}
+                editValue={s.city}
+                canEdit={access.canEdit}
+                placeholder="City"
+              />
+              <EditableInfoTile
+                leadId={lead.id}
+                field="qualification"
+                icon={GraduationCap}
+                label="Qualification"
+                value={s.qualification}
+                editValue={s.qualification}
+                canEdit={access.canEdit}
+                placeholder="e.g. 12th / B.Tech"
+              />
             </dl>
           </section>
 
