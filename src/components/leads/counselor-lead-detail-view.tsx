@@ -390,7 +390,7 @@ export function CounselorLeadDetailView({
             <dl className="grid gap-3 sm:grid-cols-2">
               <InfoTile icon={Phone} label="Mobile" value={s.mobile} href={`tel:${s.mobile}`} copy />
               <EditableInfoTile
-                leadId={lead.id}
+                studentId={s.id}
                 field="email"
                 icon={Mail}
                 label="Email"
@@ -403,7 +403,7 @@ export function CounselorLeadDetailView({
                 copy
               />
               <EditableInfoTile
-                leadId={lead.id}
+                studentId={s.id}
                 field="city"
                 icon={MapPin}
                 label="City"
@@ -413,7 +413,7 @@ export function CounselorLeadDetailView({
                 placeholder="City"
               />
               <EditableInfoTile
-                leadId={lead.id}
+                studentId={s.id}
                 field="qualification"
                 icon={GraduationCap}
                 label="Qualification"

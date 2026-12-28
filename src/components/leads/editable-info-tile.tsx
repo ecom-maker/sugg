@@ -6,7 +6,7 @@ import { Pencil, Check, X, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/hooks/use-toast";
-import { updateLeadDetails } from "@/actions/leads";
+import { updateStudentContact } from "@/actions/student-profile";
 import { CopyButton } from "@/components/leads/copy-button";
 
 type Field = "email" | "city" | "qualification";
@@ -14,10 +14,11 @@ type Field = "email" | "city" | "qualification";
 /**
  * Contact / background tile that can be edited inline. Mirrors the read-only
  * InfoTile look, adding a pencil that swaps in an input + save/cancel. Writes
- * through updateLeadDetails (student-scoped, audited).
+ * through updateStudentContact (student-scoped, audited), so it works on the
+ * counselor, agency and admin lead pages alike.
  */
 export function EditableInfoTile({
-  leadId,
+  studentId,
   field,
   icon: Icon,
   label,
@@ -29,7 +30,7 @@ export function EditableInfoTile({
   inputType = "text",
   placeholder,
 }: {
-  leadId: string;
+  studentId: string;
   field: Field;
   icon: React.ElementType;
   label: string;
@@ -53,7 +54,7 @@ export function EditableInfoTile({
   const save = async () => {
     setSaving(true);
     try {
-      const res = await updateLeadDetails(leadId, { [field]: draft.trim() || null });
+      const res = await updateStudentContact(studentId, { [field]: draft.trim() || null });
       if (res?.error) {
         toast({ title: "Error", description: res.error, variant: "destructive" });
         return;
