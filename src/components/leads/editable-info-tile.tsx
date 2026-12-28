@@ -6,7 +6,7 @@ import { Pencil, Check, X, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/hooks/use-toast";
-import { updateStudentContact } from "@/actions/student-profile";
+import { updateStudentContact } from "@/actions/student-contact";
 import { CopyButton } from "@/components/leads/copy-button";
 
 type Field = "email" | "city" | "qualification";
