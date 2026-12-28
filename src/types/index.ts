@@ -106,6 +106,12 @@ export interface AuthUser {
   role: UserRole;
   capabilities: string[];
   isActive: boolean;
+  /**
+   * Set only while a Super Admin is "viewing as" this user. When present, the
+   * rest of this object is the IMPERSONATED user; `impersonatedBy` identifies
+   * the real admin. The session is read-only (enforced in middleware).
+   */
+  impersonatedBy?: { id: string; fullName: string };
 }
 
 export interface NavItem {

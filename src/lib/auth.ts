@@ -1,9 +1,23 @@
 import { cache } from "react";
+import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
 import type { AuthUser, UserRole } from "@/types";
 import { capabilitiesAllow, type Capability } from "@/lib/capabilities";
+import { IMPERSONATE_COOKIE, parseImpersonation } from "@/lib/impersonation";
+
+const AUTH_USER_SELECT = {
+  id: true,
+  supabaseId: true,
+  email: true,
+  phone: true,
+  fullName: true,
+  avatarUrl: true,
+  role: true,
+  capabilities: true,
+  isActive: true,
+} as const;
 
 // Memoized per request: the dashboard layout and the page both call
 // requireAuth()/requireRole(), which used to repeat the Supabase Auth round trip
@@ -23,22 +37,36 @@ export const getAuthUser = cache(async (): Promise<AuthUser | null> => {
 
   const dbUser = await prisma.user.findUnique({
     where: { supabaseId },
-    select: {
-      id: true,
-      supabaseId: true,
-      email: true,
-      phone: true,
-      fullName: true,
-      avatarUrl: true,
-      role: true,
-      capabilities: true,
-      isActive: true,
-    },
+    select: AUTH_USER_SELECT,
   });
 
   if (!dbUser || !dbUser.isActive) return null;
 
-  return dbUser as AuthUser;
+  const realUser = dbUser as AuthUser;
+
+  // "View as" — a Super Admin may impersonate another user READ-ONLY. The cookie
+  // only names the target; authority is the verified session above. We honour it
+  // only when the real session is a Super Admin matching the cookie's adminId, so
+  // a forged cookie on any other session is inert. Writes are blocked in
+  // middleware while the cookie is set.
+  if (realUser.role === "SUPER_ADMIN") {
+    const store = await cookies();
+    const imp = parseImpersonation(store.get(IMPERSONATE_COOKIE)?.value);
+    if (imp && imp.adminId === realUser.id && imp.targetUserId !== realUser.id) {
+      const target = await prisma.user.findUnique({
+        where: { id: imp.targetUserId },
+        select: AUTH_USER_SELECT,
+      });
+      if (target) {
+        return {
+          ...(target as AuthUser),
+          impersonatedBy: { id: realUser.id, fullName: realUser.fullName },
+        };
+      }
+    }
+  }
+
+  return realUser;
 });
 
 /** True if the user has been granted the given capability. */
