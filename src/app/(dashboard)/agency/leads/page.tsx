@@ -6,6 +6,8 @@ import { getAgencyLeadWhere } from "@/lib/agency-access";
 import { Button } from "@/components/ui/button";
 import { Plus, Users } from "lucide-react";
 import { leadStatusClass, leadStatusLabel, type LeadStatus } from "@/types";
+import { LeadsViewSwitch } from "@/components/leads/leads-view-switch";
+import { toKanbanLeads } from "@/lib/leads-board";
 
 export const metadata: Metadata = { title: "Leads" };
 
@@ -33,6 +35,8 @@ export default async function AgencyLeadsPage() {
     take: 200,
   });
 
+  const boardLeads = toKanbanLeads(leads, "/agency/leads");
+
   const scopeLabel =
     user.role === "AGENCY_OWNER" || user.role === "AGENCY_ADMIN"
       ? "across your agency"
@@ -56,6 +60,7 @@ export default async function AgencyLeadsPage() {
         </Button>
       </div>
 
+      <LeadsViewSwitch boardLeads={boardLeads}>
       <div className="rounded-lg border bg-card overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="bg-muted/50">
@@ -109,6 +114,7 @@ export default async function AgencyLeadsPage() {
           </tbody>
         </table>
       </div>
+      </LeadsViewSwitch>
     </div>
   );
 }

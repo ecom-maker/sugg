@@ -3,6 +3,8 @@ import { requireRole } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { Users } from "lucide-react";
 import { leadStatusClass, leadStatusLabel, type LeadStatus } from "@/types";
+import { LeadsViewSwitch } from "@/components/leads/leads-view-switch";
+import { toKanbanLeads } from "@/lib/leads-board";
 
 export const metadata: Metadata = { title: "Branch Leads" };
 
@@ -25,6 +27,8 @@ export default async function BranchLeadsPage() {
       })
     : [];
 
+  const boardLeads = toKanbanLeads(leads, "/branch/leads");
+
   return (
     <div className="p-6 space-y-6">
       <div>
@@ -32,6 +36,7 @@ export default async function BranchLeadsPage() {
         <p className="text-muted-foreground text-sm mt-1">{leads.length} leads in {branch?.branchName ?? "your branch"}</p>
       </div>
 
+      <LeadsViewSwitch boardLeads={boardLeads}>
       <div className="rounded-lg border bg-card overflow-hidden">
         <table className="w-full text-sm">
           <thead className="bg-muted/50">
@@ -72,6 +77,7 @@ export default async function BranchLeadsPage() {
           </tbody>
         </table>
       </div>
+      </LeadsViewSwitch>
     </div>
   );
 }

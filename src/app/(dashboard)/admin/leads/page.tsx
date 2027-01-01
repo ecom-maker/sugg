@@ -6,6 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Search, Plus, Filter } from "lucide-react";
 import Link from "next/link";
 import { leadStatusClass, leadStatusLabel, type LeadStatus } from "@/types";
+import { LeadsViewSwitch } from "@/components/leads/leads-view-switch";
+import { toKanbanLeads } from "@/lib/leads-board";
 
 export const metadata: Metadata = { title: "Students & Leads" };
 
@@ -21,6 +23,22 @@ export default async function AdminLeadsPage() {
     },
   });
 
+  const boardLeads = toKanbanLeads(
+    await prisma.lead.findMany({
+      take: 500,
+      orderBy: { createdAt: "desc" },
+      select: {
+        id: true,
+        code: true,
+        status: true,
+        student: { select: { name: true, mobile: true, interestedCourse: true } },
+        assignedTo: { select: { fullName: true } },
+        createdBy: { select: { fullName: true } },
+      },
+    }),
+    "/admin/leads"
+  );
+
   return (
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
@@ -33,6 +51,7 @@ export default async function AdminLeadsPage() {
         </Button>
       </div>
 
+      <LeadsViewSwitch boardLeads={boardLeads}>
       <div className="flex gap-3">
         <div className="relative flex-1 max-w-sm">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
@@ -41,7 +60,7 @@ export default async function AdminLeadsPage() {
         <Button variant="outline"><Filter className="w-4 h-4 mr-2" />Filter</Button>
       </div>
 
-      <div className="rounded-lg border bg-card overflow-hidden">
+      <div className="rounded-lg border bg-card overflow-hidden mt-4">
         <table className="w-full text-sm">
           <thead className="bg-muted/50">
             <tr>
@@ -85,6 +104,7 @@ export default async function AdminLeadsPage() {
           </tbody>
         </table>
       </div>
+      </LeadsViewSwitch>
     </div>
   );
 }
